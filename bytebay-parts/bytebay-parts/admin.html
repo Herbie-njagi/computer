@@ -579,6 +579,7 @@ tr:last-child td{border-bottom:none}
       <button type="button" class="tab-btn" role="tab" data-tab="products" aria-selected="true">Products &amp; Pricing</button>
       <button type="button" class="tab-btn" role="tab" data-tab="content" aria-selected="false">Site Content</button>
       <button type="button" class="tab-btn" role="tab" data-tab="store" aria-selected="false">Contact &amp; Delivery</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="logo" aria-selected="false">Brand Logo</button>
     </nav>
 
     <div class="nav-right">
@@ -836,6 +837,23 @@ tr:last-child td{border-bottom:none}
       </div>
     </form>
   </section>
+
+  <!-- TAB 4: BRAND LOGO -->
+  <section id="tab-logo" hidden>
+    <div class="page-head">
+      <div>
+        <h1>Brand Logo (Social Media)</h1>
+        <p>High-resolution square profile picture for WhatsApp, Facebook, and Instagram.</p>
+      </div>
+      <div>
+        <a href="/src/assets/images/herbie_social_logo_1796823745888.jpg" download="herbie-social-logo.jpg" class="btn primary">Download Logo (JPG)</a>
+      </div>
+    </div>
+
+    <div class="card-panel" style="display:grid;place-items:center;padding:32px">
+      <img src="/src/assets/images/herbie_social_logo_1796823745888.jpg" alt="Herbie Computer Spares and Repair Social Logo" referrerpolicy="no-referrer" style="width:min(360px,100%);height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,0.12);display:block">
+    </div>
+  </section>
 </main>
 
 <div class="shade" id="modalShade"></div>
@@ -1022,7 +1040,7 @@ function switchTab(name) {
   document.querySelectorAll('#adminNav .tab-btn').forEach((btn) => {
     btn.setAttribute('aria-selected', String(btn.dataset.tab === name));
   });
-  ['products', 'content', 'store'].forEach((t) => {
+  ['products', 'content', 'store', 'logo'].forEach((t) => {
     $(`#tab-${t}`).hidden = t !== name;
   });
 }

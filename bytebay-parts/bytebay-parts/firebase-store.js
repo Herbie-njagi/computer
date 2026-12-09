@@ -145,7 +145,7 @@ export const SVGS = {
 
 export const DEFAULT_SITE_CONTENT = {
   brandTagline: 'Genuine Parts. Precision Repairs.',
-  heroEyebrow: 'Reliance Centre, Moi Avenue · Nairobi',
+  heroEyebrow: '',
   heroTitle: 'Laptop spares, upgrades, and repairs under one roof.',
   heroSubtitle: 'Drop by our Nairobi CBD counter or order for delivery anywhere in Kenya. We stock tested RAM, SSDs, batteries, 3-pin chargers, screens, and everyday office gear—call or WhatsApp if you want us to check compatibility first.',
   heroPrimaryCta: 'Shop parts',
@@ -217,7 +217,10 @@ export const DEFAULT_PRODUCTS = [
   { id: '21', name: 'Webcam 1080p with Microphone', category: 2, price: 3200, spec: '1080p · 30fps · USB-A · privacy cover', sku: 'WC-1080', stock: 11, iconType: 'webcam', note: 'Clips onto any desktop monitor or laptop lid with a sliding lens cover.', box: '1080p USB webcam · Built-in privacy shutter · Monitor clip', active: true, sortOrder: 21 },
   { id: '22', name: 'TP-Link AC1200 Dual-Band Router', category: 3, price: 6500, spec: 'Wi-Fi 5 · 4 LAN ports · 5GHz + 2.4GHz', sku: 'RT-AC1200', stock: 13, iconType: 'router', note: 'Dual-band router with four Ethernet ports for home or small-office networks.', box: 'AC1200 router · Power adapter · 1m Ethernet patch cord', active: true, sortOrder: 22 },
   { id: '23', name: 'Cat6 Ethernet Cable 10 metre', category: 3, price: 900, spec: 'Cat6 · RJ45 · 1Gbps', sku: 'CB-C6-10', stock: 70, iconType: 'cat6', note: '10-metre terminated Cat6 cable for running wired gigabit between rooms.', box: '10m factory-terminated Cat6 cable', active: true, sortOrder: 23 },
-  { id: '24', name: 'HP 305A Black Toner Cartridge', category: 3, price: 7800, spec: 'Compatible · ~2,000 pages', sku: 'TN-305A', stock: 8, iconType: 'toner', note: 'Sharp black prints for HP LaserJet Pro 300 and 400 series printers.', box: 'Sealed HP 305A / CE410A black toner cartridge', active: true, sortOrder: 24 }
+  { id: '24', name: 'HP 305A Black Toner Cartridge', category: 3, price: 7800, spec: 'Compatible · ~2,000 pages', sku: 'TN-305A', stock: 8, iconType: 'toner', note: 'Sharp black prints for HP LaserJet Pro 300 and 400 series printers.', box: 'Sealed HP 305A / CE410A black toner cartridge', active: true, sortOrder: 24 },
+  { id: '25', name: 'Lenovo ThinkPad Laptop Battery', category: 1, price: 5800, spec: 'Li-ion · 11.25V · 45Wh · T470 / T480', sku: 'LB-LN-48', stock: 10, iconType: 'battery', note: 'New replacement battery compatible with Lenovo ThinkPad T470, T480, and A475 series.', box: '1× 45Wh Li-ion battery · ESD protective wrap', active: true, sortOrder: 25 },
+  { id: '26', name: 'ASUS VivoBook Replacement Battery', category: 1, price: 5400, spec: 'Li-ion · 7.7V · 37Wh · C21N1818', sku: 'LB-AS-38', stock: 8, iconType: 'battery', note: 'Compatible replacement battery for ASUS VivoBook 14 and 15 series laptops.', box: '1× 37Wh Li-ion battery · Anti-static wrap', active: true, sortOrder: 26 },
+  { id: '27', name: 'ASUS 45W Laptop Charger', category: 1, price: 2600, spec: '19V · 2.37A · 4.0×1.35mm pin', sku: 'LC-AS-45', stock: 15, iconType: 'charger', note: 'Compatible with ASUS ZenBook and VivoBook series with Type G 3-pin cable.', box: '45W charger brick · Fused Type G power lead · 4.0×1.35mm barrel tip', active: true, sortOrder: 27 }
 ];
 
 let cachedClient = null;
