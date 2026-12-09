@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin Portal — Herbie Computer Spares and Repair</title>
+<meta name="description" content="Admin portal for Herbie Computer Spares and Repair to manage site content, products, and KES pricing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f6f6f4;
+  --surface:#ffffff;
+  --surface-alt:#eeede9;
+  --ink:#16191f;
+  --muted:#555c68;
+  --line:#deddd7;
+  --accent:#1d3b72;
+  --accent-hover:#152c57;
+  --accent-ink:#ffffff;
+  --tint:#e8eef7;
+  --copper:#b45a14;
+  --copper-ink:#ffffff;
+  --copper-bg:#faefe6;
+  --ok:#1b6b3a;
+  --ok-bg:#eaf5ee;
+  --warn:#9a4906;
+  --warn-bg:#fdf3e8;
+  --danger:#a62620;
+  --danger-bg:#fdeceb;
+  --f-brand:'Fraunces',Georgia,serif;
+  --f-display:'Times New Roman',Times,Georgia,serif;
+  --f-body:'Times New Roman',Times,Georgia,serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1218;
+    --surface:#171b24;
+    --surface-alt:#1f2531;
+    --ink:#eef1f6;
+    --muted:#9ea6b5;
+    --line:#2b3242;
+    --accent:#6c95eb;
+    --accent-hover:#85a8f0;
+    --accent-ink:#0b1324;
+    --tint:#1b2438;
+    --copper:#e89149;
+    --copper-ink:#241103;
+    --copper-bg:#2b1e12;
+    --ok:#52c07a;
+    --ok-bg:#14291d;
+    --warn:#f0a85b;
+    --warn-bg:#2d2110;
+    --danger:#ff8b85;
+    --danger-bg:#331817;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1218;
+  --surface:#171b24;
+  --surface-alt:#1f2531;
+  --ink:#eef1f6;
+  --muted:#9ea6b5;
+  --line:#2b3242;
+  --accent:#6c95eb;
+  --accent-hover:#85a8f0;
+  --accent-ink:#0b1324;
+  --tint:#1b2438;
+  --copper:#e89149;
+  --copper-ink:#241103;
+  --copper-bg:#2b1e12;
+  --ok:#52c07a;
+  --ok-bg:#14291d;
+  --warn:#f0a85b;
+  --warn-bg:#2d2110;
+  --danger:#ff8b85;
+  --danger-bg:#331817;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:var(--f-display);
+  margin:0;
+  letter-spacing:-0.02em;
+}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{font-family:var(--f-body);font-variant-numeric:tabular-nums}
+.mono{font-family:var(--f-mono);font-size:12px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+header.top{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+}
+.bar{
+  max-width:1200px;
+  margin:0 auto;
+  padding:12px clamp(16px,4vw,40px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.brand-mark{width:42px;height:32px;display:block}
+.brand-wordmark{display:inline-flex;align-items:baseline;gap:8px}
+.brand-wordmark strong{
+  font-family:var(--f-brand);
+  font-style:italic;
+  font-weight:700;
+  font-size:22px;
+  letter-spacing:-0.02em;
+  color:var(--accent);
+}
+.brand-wordmark span{
+  font-size:13px;
+  font-weight:600;
+  color:var(--copper);
+}
+nav.tabs-nav{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.tab-btn{
+  padding:7px 14px;
+  border-radius:8px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--muted);
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.tab-btn:hover{color:var(--ink);background:var(--surface-alt)}
+.tab-btn[aria-selected="true"]{
+  background:var(--tint);
+  color:var(--accent);
+  border-color:var(--line);
+}
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:38px;
+  padding:7px 14px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background 140ms var(--ease),border-color 140ms var(--ease);
+}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--accent-ink);
+}
+.btn.primary:hover{
+  background:var(--accent-hover);
+  border-color:var(--accent-hover);
+}
+.btn.copper{
+  background:var(--copper);
+  border-color:var(--copper);
+  color:var(--copper-ink);
+}
+.btn.danger{
+  color:var(--danger);
+  border-color:var(--line);
+}
+.btn.danger:hover{
+  background:var(--danger-bg);
+  border-color:var(--danger);
+}
+.btn.ghost{
+  border-color:transparent;
+  background:transparent;
+  color:var(--muted);
+  padding:6px 10px;
+}
+.btn.ghost:hover{color:var(--ink);background:var(--surface-alt)}
+.btn:disabled{opacity:0.55;cursor:not-allowed}
+
+/* Auth gate */
+.auth-wrap{
+  min-height:calc(100vh - 120px);
+  display:grid;
+  place-items:center;
+  padding:32px 16px;
+}
+.auth-card{
+  width:min(460px,100%);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:32px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.auth-card h1{font-size:26px}
+.auth-card p{color:var(--muted);font-size:15px}
+
+/* Workspace */
+main.workspace{
+  padding:28px 0 64px;
+}
+.page-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.page-head h1{font-size:clamp(24px,3vw,32px)}
+.page-head p{color:var(--muted);font-size:14px;margin-top:4px}
+
+.banner{
+  background:var(--copper-bg);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 20px;
+  margin-bottom:22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.banner strong{display:block;font-size:15px;color:var(--ink)}
+.banner span{font-size:13.5px;color:var(--muted)}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:20px;
+}
+.stat-box{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 16px;
+}
+.stat-label{font-size:13px;color:var(--muted)}
+.stat-val{font-size:24px;font-weight:700;margin-top:4px;color:var(--ink)}
+
+.toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.toolbar-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex:1 1 320px;
+  flex-wrap:wrap;
+}
+.field,select,textarea{
+  padding:8px 12px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--surface);
+  color:var(--ink);
+  font-size:14px;
+  min-height:38px;
+}
+.field:focus,select:focus,textarea:focus{
+  outline:2px solid var(--accent);
+  outline-offset:1px;
+}
+textarea.field{
+  min-height:84px;
+  resize:vertical;
+  width:100%;
+  line-height:1.45;
+}
+.search-input{flex:1 1 220px;max-width:340px}
+
+.table-wrap{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow-x:auto;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  text-align:left;
+  font-size:14px;
+}
+th{
+  padding:12px 14px;
+  font-size:12.5px;
+  color:var(--muted);
+  border-bottom:1px solid var(--line);
+  background:var(--surface-alt);
+  white-space:nowrap;
+}
+td{
+  padding:12px 14px;
+  border-bottom:1px solid var(--line);
+  vertical-align:middle;
+}
+tr:last-child td{border-bottom:none}
+.prod-cell{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:240px;
+}
+.prod-icon{
+  width:46px;
+  height:34px;
+  border-radius:6px;
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  color:var(--copper);
+  padding:4px;
+  overflow:hidden;
+}
+.prod-icon.has-img{padding:0}
+.prod-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.prod-icon svg{width:100%;height:100%}
+.prod-name{font-weight:700;color:var(--ink)}
+.prod-spec{font-size:12px;color:var(--muted)}
+.inline-num{
+  width:104px;
+  min-height:34px;
+  padding:4px 8px;
+  text-align:right;
+}
+.inline-stock{width:72px}
+.status-label{
+  font-size:12.5px;
+  font-weight:700;
+}
+.status-label.live{color:var(--ok)}
+.status-label.hidden{color:var(--muted)}
+.row-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  justify-content:flex-end;
+  white-space:nowrap;
+}
+.row-actions .btn{min-height:32px;padding:4px 10px;font-size:13px}
+
+/* Content editor cards */
+.cms-grid{
+  display:grid;
+  gap:20px;
+}
+.card-panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:22px;
+}
+.card-panel h2{
+  font-size:19px;
+  margin-bottom:4px;
+}
+.card-panel .panel-sub{
+  font-size:13.5px;
+  color:var(--muted);
+  margin-bottom:16px;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px 18px;
+}
+.form-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.span-2{grid-column:1 / -1}
+.f-group{display:flex;flex-direction:column;gap:5px}
+.f-group label{font-size:13px;font-weight:700;color:var(--ink)}
+.f-group .field, .f-group select{width:100%}
+.save-bar{
+  margin-top:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+
+/* Toast / inline status */
+.alert{
+  padding:10px 14px;
+  border-radius:8px;
+  font-size:14px;
+  margin-bottom:16px;
+}
+.alert.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--line)}
+.alert.err{background:var(--danger-bg);color:var(--danger);border:1px solid var(--line)}
+
+/* Modal */
+.shade{
+  position:fixed;
+  inset:0;
+  background:rgba(15,18,16,0.52);
+  z-index:40;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 160ms var(--ease);
+}
+.shade.open{opacity:1;pointer-events:auto}
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:grid;
+  place-items:center;
+  padding:16px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 160ms var(--ease);
+}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-card{
+  width:min(680px,100%);
+  max-height:92vh;
+  overflow-y:auto;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:24px;
+}
+.modal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:16px;
+}
+.icon-preview-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.icon-preview-box{
+  width:64px;
+  height:42px;
+  border:1px solid var(--line);
+  background:var(--surface-alt);
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  padding:4px;
+  color:var(--copper);
+  flex-shrink:0;
+}
+.icon-preview-box svg{width:100%;height:100%}
+.img-upload-wrap{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.img-preview-box{
+  width:96px;
+  height:72px;
+  border:1px solid var(--line);
+  background:var(--surface-alt);
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  flex-shrink:0;
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  padding:4px;
+}
+.img-preview-box.has-img{padding:0}
+.img-preview-box img{width:100%;height:100%;object-fit:cover;display:block}
+.img-upload-controls{
+  flex:1 1 260px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.img-upload-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid,.form-grid.cols-3{grid-template-columns:1fr}
+  .bar{flex-wrap:wrap;gap:12px}
+}
+@media (max-width:600px){
+  .stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <a href="/" class="brand" aria-label="Back to Herbie storefront">
+      <svg class="brand-mark" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+        <path d="M23 26C16 10 34 2 60 13C43 9 26 12 23 26Z" fill="var(--copper)"/>
+        <path d="M46 49L53 19L105 7L96 49H46Z" fill="var(--accent)"/>
+        <path d="M106.5 9L109 11L99.5 50.5L97 49.5L106.5 9Z" fill="var(--accent)"/>
+        <circle cx="97" cy="49.5" r="2.2" fill="var(--accent)"/>
+        <path d="M49.5 46L55.5 21.8L100.5 11.4L92.6 46H49.5Z" fill="var(--surface)"/>
+        <rect x="44" y="23" width="8" height="14" fill="var(--surface)"/>
+        <path fill="var(--accent)" fill-rule="evenodd" d="M89.10,30.12 L92.15,30.43 L92.15,32.57 L89.10,32.88 L88.17,35.73 L90.46,37.78 L89.20,39.51 L86.55,37.96 L84.13,39.72 L84.77,42.73 L82.74,43.39 L81.50,40.58 L78.50,40.58 L77.26,43.39 L75.23,42.73 L75.87,39.72 L73.45,37.96 L70.80,39.51 L69.54,37.78 L71.83,35.73 L70.90,32.88 L67.85,32.57 L67.85,30.43 L70.90,30.12 L71.83,27.27 L69.54,25.22 L70.80,23.49 L73.45,25.04 L75.87,23.28 L75.23,20.27 L77.26,19.61 L78.50,22.42 L81.50,22.42 L82.74,19.61 L84.77,20.27 L84.13,23.28 L86.55,25.04 L89.20,23.49 L90.46,25.22 L88.17,27.27 Z M83.30,31.50 A3.3,3.3 0 1,0 76.70,31.50 A3.3,3.3 0 1,0 83.30,31.50 Z"/>
+        <path fill="var(--copper)" fill-rule="evenodd" d="M67.43,21.17 L69.27,21.34 L69.27,22.66 L67.43,22.83 L66.81,24.53 L68.11,25.84 L67.26,26.86 L65.74,25.81 L64.18,26.71 L64.33,28.55 L63.02,28.78 L62.53,27.00 L60.76,26.69 L59.69,28.19 L58.54,27.53 L59.31,25.85 L58.15,24.47 L56.37,24.94 L55.91,23.69 L57.58,22.90 L57.58,21.10 L55.91,20.31 L56.37,19.06 L58.15,19.53 L59.31,18.15 L58.54,16.47 L59.69,15.81 L60.76,17.31 L62.53,17.00 L63.02,15.22 L64.33,15.45 L64.18,17.29 L65.74,18.19 L67.26,17.14 L68.11,18.16 L66.81,19.47 Z M64.30,22.00 A1.8,1.8 0 1,0 60.70,22.00 A1.8,1.8 0 1,0 64.30,22.00 Z"/>
+        <path fill="var(--accent)" fill-rule="evenodd" d="M52.23,28.79 L53.67,28.93 L53.67,30.07 L52.23,30.21 L51.64,31.64 L52.56,32.75 L51.75,33.56 L50.64,32.64 L49.21,33.23 L49.07,34.67 L47.93,34.67 L47.79,33.23 L46.36,32.64 L45.25,33.56 L44.44,32.75 L45.36,31.64 L44.77,30.21 L43.33,30.07 L43.33,28.93 L44.77,28.79 L45.36,27.36 L44.44,26.25 L45.25,25.44 L46.36,26.36 L47.79,25.77 L47.93,24.33 L49.07,24.33 L49.21,25.77 L50.64,26.36 L51.75,25.44 L52.56,26.25 L51.64,27.36 Z M49.90,29.50 A1.4,1.4 0 1,0 47.10,29.50 A1.4,1.4 0 1,0 49.90,29.50 Z"/>
+        <path d="M18 59L45 49.5H95L73.5 59H18Z" fill="var(--accent)"/>
+        <path d="M36 52H89M29 54.6H83M22 57.2H77M49 49.5L32 59M57 49.5L41 59M65 49.5L50 59M73 49.5L59 59M81 49.5L68 59M89 49.5L76 59" stroke="var(--surface)" stroke-width="1.25"/>
+        <path d="M15.5 61.5H75L96.5 51" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M27 42.5C46 64 78 82 103 65" stroke="var(--surface)" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M25.5 27C28.5 28.2 31 31.5 30.8 35.8C30.7 37.3 31.2 38.8 32.3 40.1C48.5 59.5 76 77.5 96.5 71C100.5 69.7 103 67.5 104 64.5C105.2 71.5 100 78.5 90.5 79.5C72 81.5 47 64.5 27.2 43.2C25.8 41.7 24.3 41.2 22.4 41.2C17.8 41.2 13.8 37.8 13.2 33.2C12.9 30.8 13.6 28.4 15.1 26.7L18.4 31.8L24.2 31.2L25.5 27Z" fill="var(--copper)"/>
+      </svg>
+      <span class="brand-wordmark"><strong>Herbie</strong><span>Admin Portal</span></span>
+    </a>
+
+    <nav class="tabs-nav" id="adminNav" role="tablist" aria-label="Admin sections" hidden>
+      <button type="button" class="tab-btn" role="tab" data-tab="products" aria-selected="true">Products &amp; Pricing</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="content" aria-selected="false">Site Content</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="store" aria-selected="false">Contact &amp; Delivery</button>
+    </nav>
+
+    <div class="nav-right">
+      <a href="/" class="btn">View Storefront</a>
+      <button type="button" class="btn ghost" id="themeToggle" style="min-height:36px">Dark mode</button>
+      <button type="button" class="btn" id="signOutBtn" hidden>Sign out</button>
+    </div>
+  </div>
+</header>
+
+<section class="auth-wrap" id="authGate">
+  <div class="auth-card" id="authLoading">
+    <h1>Loading admin portal&hellip;</h1>
+    <p>Checking your session.</p>
+  </div>
+
+  <div class="auth-card" id="authSignedOut" hidden>
+    <h1>Herbie Admin Sign-In</h1>
+    <p>Sign in with your authorized store Google account to add products, adjust KES prices, and edit storefront text.</p>
+    <div class="alert err" id="authError" hidden></div>
+    <button type="button" class="btn primary" id="signInBtn">Sign in with Google</button>
+    <a href="/" class="btn ghost" style="align-self:flex-start;padding-left:0">Back to storefront</a>
+  </div>
+
+  <div class="auth-card" id="authDenied" hidden>
+    <h1>Access restricted</h1>
+    <p>Signed in as <strong id="deniedEmail"></strong>. This account does not have store admin permission.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn primary" id="switchAccountBtn">Try another Google account</button>
+      <a href="/" class="btn">Back to storefront</a>
+    </div>
+  </div>
+</section>
+
+<main class="workspace wrap" id="workspace" hidden>
+  <div class="alert ok" id="toastOk" hidden></div>
+  <div class="alert err" id="toastErr" hidden></div>
+
+  <div class="banner" id="seedBanner" hidden>
+    <div>
+      <strong>First-time database setup</strong>
+      <span>Your live catalog is currently empty. Publish the initial 24 parts and shop copy so you can edit them here.</span>
+    </div>
+    <button type="button" class="btn copper" id="seedBtn">Publish initial 24 parts &amp; copy</button>
+  </div>
+
+  <!-- TAB 1: PRODUCTS & PRICING -->
+  <section id="tab-products">
+    <div class="page-head">
+      <div>
+        <h1>Products &amp; Pricing</h1>
+        <p>Update KES prices, stock quantities, visibility, or add new spare parts to the storefront.</p>
+      </div>
+      <button type="button" class="btn primary" id="newProductBtn">+ Add product</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-label">Total products</div>
+        <div class="stat-val num" id="statTotal">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Visible on storefront</div>
+        <div class="stat-val num" id="statActive">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Low stock (&le; 3)</div>
+        <div class="stat-val num" id="statLow">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Average price</div>
+        <div class="stat-val num" id="statAvg">KES 0</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <input type="search" id="adminSearch" class="field search-input" placeholder="Search products by name, SKU, or spec">
+        <select id="adminCatFilter" aria-label="Filter by department">
+          <option value="-1">All departments</option>
+          <option value="0">Internal Parts</option>
+          <option value="1">Laptop Parts</option>
+          <option value="2">Accessories</option>
+          <option value="3">Networking &amp; Printing</option>
+        </select>
+      </div>
+      <span class="num" style="font-size:13px;color:var(--muted)" id="adminProdCount"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>SKU</th>
+            <th>Department</th>
+            <th>Price (KES)</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th style="text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="prodTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 2: SITE CONTENT -->
+  <section id="tab-content" hidden>
+    <div class="page-head">
+      <div>
+        <h1>Site Content</h1>
+        <p>Edit headlines, intro text, policy cards, and workshop copy shown on the homepage.</p>
+      </div>
+      <button type="button" class="btn primary" id="saveContentTopBtn">Save site content</button>
+    </div>
+
+    <form id="contentForm" class="cms-grid" novalidate>
+      <div class="card-panel">
+        <h2>Hero Banner</h2>
+        <p class="panel-sub">Top introduction visitors see when they open the storefront.</p>
+        <div class="form-grid">
+          <div class="f-group">
+            <label for="c-heroEyebrow">Location eyebrow</label>
+            <input class="field" id="c-heroEyebrow" maxlength="120" required>
+          </div>
+          <div class="f-group">
+            <label for="c-heroPrimaryCta">Primary button label</label>
+            <input class="field" id="c-heroPrimaryCta" maxlength="60" required>
+          </div>
+          <div class="f-group span-2">
+            <label for="c-heroTitle">Main headline</label>
+            <input class="field" id="c-heroTitle" maxlength="160" required>
+          </div>
+          <div class="f-group span-2">
+            <label for="c-heroSubtitle">Intro paragraph</label>
+            <textarea class="field" id="c-heroSubtitle" maxlength="600" required></textarea>
+          </div>
+          <div class="f-group">
+            <label for="c-heroSecondaryCta">Secondary link label</label>
+            <input class="field" id="c-heroSecondaryCta" maxlength="60" required>
+          </div>
+          <div class="f-group">
+            <label for="c-brandTagline">Brand tagline</label>
+            <input class="field" id="c-brandTagline" maxlength="100" placeholder="e.g. Genuine Parts. Precision Repairs." required>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <h2>Policy Strip (4 Columns)</h2>
+        <p class="panel-sub">Short service highlights right beneath the hero.</p>
+        <div class="form-grid">
+          <div class="f-group"><label for="c-trust1Label">Column 1 title</label><input class="field" id="c-trust1Label" maxlength="60"></div>
+          <div class="f-group"><label for="c-trust1Desc">Column 1 detail</label><input class="field" id="c-trust1Desc" maxlength="120"></div>
+          <div class="f-group"><label for="c-trust2Label">Column 2 title</label><input class="field" id="c-trust2Label" maxlength="60"></div>
+          <div class="f-group"><label for="c-trust2Desc">Column 2 detail</label><input class="field" id="c-trust2Desc" maxlength="120"></div>
+          <div class="f-group"><label for="c-trust3Label">Column 3 title</label><input class="field" id="c-trust3Label" maxlength="60"></div>
+          <div class="f-group"><label for="c-trust3Desc">Column 3 detail</label><input class="field" id="c-trust3Desc" maxlength="120"></div>
+          <div class="f-group"><label for="c-trust4Label">Column 4 title</label><input class="field" id="c-trust4Label" maxlength="60"></div>
+          <div class="f-group"><label for="c-trust4Desc">Column 4 detail</label><input class="field" id="c-trust4Desc" maxlength="120"></div>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <h2>Section Headings</h2>
+        <p class="panel-sub">Titles and subheadings for the Departments and Catalog sections.</p>
+        <div class="form-grid">
+          <div class="f-group"><label for="c-deptHeading">Departments heading</label><input class="field" id="c-deptHeading" maxlength="80"></div>
+          <div class="f-group"><label for="c-deptSub">Departments subtitle</label><input class="field" id="c-deptSub" maxlength="240"></div>
+          <div class="f-group"><label for="c-catalogHeading">Catalog heading</label><input class="field" id="c-catalogHeading" maxlength="80"></div>
+          <div class="f-group"><label for="c-catalogSub">Catalog subtitle</label><input class="field" id="c-catalogSub" maxlength="240"></div>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <h2>Workshop &amp; Services Section</h2>
+        <p class="panel-sub">Walk-in repair counter copy and the 3 service guide cards.</p>
+        <div class="form-grid">
+          <div class="f-group"><label for="c-workshopEyebrow">Section eyebrow</label><input class="field" id="c-workshopEyebrow" maxlength="80"></div>
+          <div class="f-group"><label for="c-workshopHeading">Workshop heading</label><input class="field" id="c-workshopHeading" maxlength="160"></div>
+          <div class="f-group span-2"><label for="c-workshopPara1">First paragraph</label><textarea class="field" id="c-workshopPara1" maxlength="600"></textarea></div>
+          <div class="f-group span-2"><label for="c-workshopPara2">Second paragraph</label><textarea class="field" id="c-workshopPara2" maxlength="600"></textarea></div>
+          <div class="f-group"><label for="c-bench1Title">Highlight 1 title</label><input class="field" id="c-bench1Title" maxlength="80"></div>
+          <div class="f-group"><label for="c-bench1Desc">Highlight 1 detail</label><input class="field" id="c-bench1Desc" maxlength="240"></div>
+          <div class="f-group"><label for="c-bench2Title">Highlight 2 title</label><input class="field" id="c-bench2Title" maxlength="80"></div>
+          <div class="f-group"><label for="c-bench2Desc">Highlight 2 detail</label><input class="field" id="c-bench2Desc" maxlength="240"></div>
+        </div>
+
+        <div class="form-grid cols-3" style="margin-top:18px;padding-top:18px;border-top:1px solid var(--line)">
+          <div class="f-group"><label for="c-guide1Title">Card 1 title</label><input class="field" id="c-guide1Title" maxlength="80"></div>
+          <div class="f-group"><label for="c-guide2Title">Card 2 title</label><input class="field" id="c-guide2Title" maxlength="80"></div>
+          <div class="f-group"><label for="c-guide3Title">Card 3 title</label><input class="field" id="c-guide3Title" maxlength="80"></div>
+          <div class="f-group"><label for="c-guide1Desc">Card 1 copy</label><textarea class="field" id="c-guide1Desc" maxlength="360"></textarea></div>
+          <div class="f-group"><label for="c-guide2Desc">Card 2 copy</label><textarea class="field" id="c-guide2Desc" maxlength="360"></textarea></div>
+          <div class="f-group"><label for="c-guide3Desc">Card 3 copy</label><textarea class="field" id="c-guide3Desc" maxlength="360"></textarea></div>
+        </div>
+
+        <div class="save-bar">
+          <span style="font-size:13px;color:var(--muted)">Changes go live on the storefront immediately after saving.</span>
+          <button type="submit" class="btn primary">Save site content</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- TAB 3: CONTACT & DELIVERY -->
+  <section id="tab-store" hidden>
+    <div class="page-head">
+      <div>
+        <h1>Contact &amp; Delivery Pricing</h1>
+        <p>Update shop phone, email, opening hours, and courier fee tiers used at checkout.</p>
+      </div>
+      <button type="button" class="btn primary" id="saveStoreTopBtn">Save store settings</button>
+    </div>
+
+    <form id="storeForm" class="cms-grid" novalidate>
+      <div class="card-panel">
+        <h2>Shop Contact &amp; Location</h2>
+        <p class="panel-sub">Displayed across the header intro, product modal, order receipts, and footer.</p>
+        <div class="form-grid">
+          <div class="f-group"><label for="s-phone">Phone / WhatsApp</label><input class="field" id="s-phone" maxlength="24" required></div>
+          <div class="f-group"><label for="s-email">Contact email</label><input class="field" id="s-email" type="email" maxlength="120" required></div>
+          <div class="f-group span-2"><label for="s-shopAddress">Physical shop address</label><textarea class="field" id="s-shopAddress" maxlength="260" required></textarea></div>
+          <div class="f-group span-2"><label for="s-shopHours">Opening hours</label><input class="field" id="s-shopHours" maxlength="160" required></div>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <h2>Delivery Fees &amp; Zones</h2>
+        <p class="panel-sub">Controls delivery fee calculations in the customer shopping bag and checkout.</p>
+        <div class="form-grid">
+          <div class="f-group"><label for="s-freeDeliveryOver">Free delivery threshold (KES)</label><input class="field num" id="s-freeDeliveryOver" type="number" min="0" max="1000000" step="100" required></div>
+          <div class="f-group span-2"><label for="s-deliverySummary">Footer delivery summary</label><textarea class="field" id="s-deliverySummary" maxlength="360" required></textarea></div>
+        </div>
+
+        <div class="form-grid cols-3" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+          <div class="f-group"><label for="s-zone1Name">Zone 1 name</label><input class="field" id="s-zone1Name" maxlength="100"></div>
+          <div class="f-group"><label for="s-zone1Fee">Zone 1 fee (KES)</label><input class="field num" id="s-zone1Fee" type="number" min="0" max="100000"></div>
+          <div class="f-group"><label for="s-zone1Eta">Zone 1 ETA</label><input class="field" id="s-zone1Eta" maxlength="80"></div>
+
+          <div class="f-group"><label for="s-zone2Name">Zone 2 name</label><input class="field" id="s-zone2Name" maxlength="100"></div>
+          <div class="f-group"><label for="s-zone2Fee">Zone 2 fee (KES)</label><input class="field num" id="s-zone2Fee" type="number" min="0" max="100000"></div>
+          <div class="f-group"><label for="s-zone2Eta">Zone 2 ETA</label><input class="field" id="s-zone2Eta" maxlength="80"></div>
+
+          <div class="f-group"><label for="s-zone3Name">Zone 3 name</label><input class="field" id="s-zone3Name" maxlength="100"></div>
+          <div class="f-group"><label for="s-zone3Fee">Zone 3 fee (KES)</label><input class="field num" id="s-zone3Fee" type="number" min="0" max="100000"></div>
+          <div class="f-group"><label for="s-zone3Eta">Zone 3 ETA</label><input class="field" id="s-zone3Eta" maxlength="80"></div>
+        </div>
+
+        <div class="save-bar">
+          <span style="font-size:13px;color:var(--muted)">Checkout totals and footer contact links update immediately.</span>
+          <button type="submit" class="btn primary">Save store settings</button>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<div class="shade" id="modalShade"></div>
+
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmHeading" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="pmHeading">Add product</h2>
+      <button type="button" class="btn ghost" id="pmCloseBtn">Close</button>
+    </div>
+
+    <div class="alert err" id="pmErr" hidden></div>
+
+    <form id="productForm" novalidate>
+      <div class="form-grid">
+        <div class="f-group span-2">
+          <label for="p-name">Product name</label>
+          <input class="field" id="p-name" maxlength="140" placeholder="e.g. Samsung 16GB DDR4 3200MHz SODIMM" required>
+        </div>
+
+        <div class="f-group">
+          <label for="p-cat">Department</label>
+          <select id="p-cat">
+            <option value="0">Internal Parts</option>
+            <option value="1">Laptop Parts</option>
+            <option value="2">Accessories</option>
+            <option value="3">Networking &amp; Printing</option>
+          </select>
+        </div>
+
+        <div class="f-group">
+          <label for="p-sku">SKU code</label>
+          <input class="field mono" id="p-sku" maxlength="32" placeholder="e.g. MEM-D4S-16" required>
+        </div>
+
+        <div class="f-group">
+          <label for="p-price">Price (KES)</label>
+          <input class="field num" id="p-price" type="number" min="0" max="10000000" step="50" required>
+        </div>
+
+        <div class="f-group">
+          <label for="p-stock">Stock count</label>
+          <input class="field num" id="p-stock" type="number" min="0" max="100000" step="1" required>
+        </div>
+
+        <div class="f-group span-2">
+          <label for="p-imageUrl">Product photo (optional)</label>
+          <div class="img-upload-wrap">
+            <div class="img-preview-box" id="p-img-preview">No photo</div>
+            <div class="img-upload-controls">
+              <div class="img-upload-actions">
+                <input type="file" id="p-image-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                <button type="button" class="btn" id="p-upload-btn">Upload photo</button>
+                <button type="button" class="btn ghost" id="p-clear-img" hidden>Remove photo</button>
+              </div>
+              <input class="field" id="p-imageUrl" maxlength="500" placeholder="Or paste an image URL (https://...)">
+            </div>
+          </div>
+        </div>
+
+        <div class="f-group span-2">
+          <label for="p-icon">Fallback technical icon</label>
+          <div class="icon-preview-row">
+            <div class="icon-preview-box" id="p-icon-preview"></div>
+            <select id="p-icon" style="flex:1"></select>
+          </div>
+        </div>
+
+        <div class="f-group span-2">
+          <label for="p-spec">Spec line</label>
+          <input class="field" id="p-spec" maxlength="220" placeholder="e.g. DDR4 · 3200MT/s · 260-pin laptop">
+        </div>
+
+        <div class="f-group span-2">
+          <label for="p-note">Fitment / shopkeeper note</label>
+          <textarea class="field" id="p-note" maxlength="400" placeholder="Plain-English note shown on the product card and quick view"></textarea>
+        </div>
+
+        <div class="f-group span-2">
+          <label for="p-box">What comes in the box</label>
+          <input class="field" id="p-box" maxlength="300" placeholder="e.g. 1× 16GB SODIMM stick · 6-month warranty">
+        </div>
+
+        <div class="f-group">
+          <label for="p-sort">Sort order (featured position)</label>
+          <input class="field num" id="p-sort" type="number" min="0" max="100000" step="1" value="100">
+        </div>
+
+        <div class="f-group" style="justify-content:flex-end">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px 0">
+            <input type="checkbox" id="p-active" checked>
+            <span>Visible on public storefront</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="save-bar">
+        <button type="button" class="btn" id="pmCancelBtn">Cancel</button>
+        <button type="submit" class="btn primary" id="pmSaveBtn">Save product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+import {
+  CATS,
+  ICON_TYPES,
+  ICON_LABELS,
+  SVGS,
+  DEFAULT_SITE_CONTENT,
+  subscribeAuth,
+  signInWithGoogle,
+  logOut,
+  checkIsAdmin,
+  loadAdminPortalData,
+  saveProduct,
+  removeProduct,
+  saveSiteContent,
+  seedInitialCatalogAndContent,
+  isSafeProductImageUrl,
+  uploadProductImage
+} from './firebase-store.js';
+
+const $ = (s) => document.querySelector(s);
+
+let currentUser = null;
+let siteData = { ...DEFAULT_SITE_CONTENT };
+let products = [];
+let editingProductId = null;
+let pendingDeleteId = null;
+
+function esc(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function kes(n) {
+  return 'KES ' + Number(n || 0).toLocaleString('en-KE');
+}
+
+/* Theme toggle */
+function currentTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem('bb-theme'); } catch (e) {}
+  if (saved === 'dark' || saved === 'light') return saved;
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem('bb-theme', t); } catch (e) {}
+  const btn = $('#themeToggle');
+  if (btn) btn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+}
+applyTheme(currentTheme());
+
+$('#themeToggle').addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+});
+
+/* Status banners */
+let toastTimer = null;
+function showOk(msg) {
+  clearTimeout(toastTimer);
+  $('#toastErr').hidden = true;
+  $('#toastOk').textContent = msg;
+  $('#toastOk').hidden = false;
+  toastTimer = setTimeout(() => { $('#toastOk').hidden = true; }, 4500);
+}
+function showErr(msg) {
+  clearTimeout(toastTimer);
+  $('#toastOk').hidden = true;
+  $('#toastErr').textContent = msg;
+  $('#toastErr').hidden = false;
+}
+
+/* Tabs */
+function switchTab(name) {
+  document.querySelectorAll('#adminNav .tab-btn').forEach((btn) => {
+    btn.setAttribute('aria-selected', String(btn.dataset.tab === name));
+  });
+  ['products', 'content', 'store'].forEach((t) => {
+    $(`#tab-${t}`).hidden = t !== name;
+  });
+}
+
+$('#adminNav').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab-btn');
+  if (btn) switchTab(btn.dataset.tab);
+});
+
+/* Icon select population */
+function initIconSelect() {
+  const sel = $('#p-icon');
+  sel.innerHTML = ICON_TYPES.map((k) => `<option value="${k}">${esc(ICON_LABELS[k] || k)}</option>`).join('');
+  sel.addEventListener('change', () => {
+    $('#p-icon-preview').innerHTML = SVGS[sel.value] || SVGS.dimm;
+  });
+  $('#p-icon-preview').innerHTML = SVGS[sel.value] || SVGS.dimm;
+}
+initIconSelect();
+
+/* Render stats & products */
+function renderProducts() {
+  const q = $('#adminSearch').value.trim().toLowerCase();
+  const catFilter = Number($('#adminCatFilter').value);
+
+  const total = products.length;
+  const activeCount = products.filter((p) => p.active !== false).length;
+  const lowCount = products.filter((p) => Number(p.stock) <= 3).length;
+  const avgPrice = total ? Math.round(products.reduce((s, p) => s + Number(p.price || 0), 0) / total) : 0;
+
+  $('#statTotal').textContent = total;
+  $('#statActive').textContent = activeCount;
+  $('#statLow').textContent = lowCount;
+  $('#statAvg').textContent = kes(avgPrice);
+
+  const filtered = products.filter((p) => {
+    const matchesCat = catFilter < 0 || Number(p.category) === catFilter;
+    const hay = `${p.name} ${p.sku} ${p.spec} ${p.note}`.toLowerCase();
+    return matchesCat && (!q || hay.includes(q));
+  });
+
+  $('#adminProdCount').textContent = `${filtered.length} shown`;
+
+  if (!filtered.length) {
+    $('#prodTableBody').innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--muted)">No products found. Click "+ Add product" or publish the initial 24 parts above.</td></tr>`;
+    return;
+  }
+
+  $('#prodTableBody').innerHTML = filtered.map((p) => {
+    const isConfirming = pendingDeleteId === p.id;
+    const hasImg = isSafeProductImageUrl(p.imageUrl);
+    const thumbHtml = hasImg
+      ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.name)}" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.parentElement.innerHTML=this.dataset.svg" data-svg="${esc(SVGS[p.iconType] || SVGS.dimm)}">`
+      : (SVGS[p.iconType] || SVGS.dimm);
+    return `
+      <tr data-pid="${esc(p.id)}">
+        <td>
+          <div class="prod-cell">
+            <div class="prod-icon${hasImg ? ' has-img' : ''}">${thumbHtml}</div>
+            <div>
+              <div class="prod-name">${esc(p.name)}</div>
+              <div class="prod-spec">${esc(p.spec)}</div>
+            </div>
+          </div>
+        </td>
+        <td class="mono">${esc(p.sku)}</td>
+        <td>${esc(CATS[p.category] || CATS[0])}</td>
+        <td>
+          <input type="number" min="0" max="10000000" step="50" class="field num inline-num js-quick-price" value="${Number(p.price)}" aria-label="Price for ${esc(p.name)}">
+        </td>
+        <td>
+          <input type="number" min="0" max="100000" step="1" class="field num inline-num inline-stock js-quick-stock" value="${Number(p.stock)}" aria-label="Stock for ${esc(p.name)}">
+        </td>
+        <td>
+          <button type="button" class="btn ghost js-toggle-active" style="min-height:30px;padding:3px 8px">
+            <span class="status-label ${p.active !== false ? 'live' : 'hidden'}">${p.active !== false ? 'Visible' : 'Hidden'}</span>
+          </button>
+        </td>
+        <td>
+          <div class="row-actions">
+            <button type="button" class="btn js-quick-save">Save</button>
+            <button type="button" class="btn js-edit-prod">Edit</button>
+            <button type="button" class="btn danger js-del-prod">${isConfirming ? 'Confirm?' : 'Delete'}</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+/* Populate CMS & Store forms */
+const CONTENT_FIELDS = [
+  'brandTagline',
+  'heroEyebrow', 'heroTitle', 'heroSubtitle', 'heroPrimaryCta', 'heroSecondaryCta',
+  'trust1Label', 'trust1Desc', 'trust2Label', 'trust2Desc',
+  'trust3Label', 'trust3Desc', 'trust4Label', 'trust4Desc',
+  'deptHeading', 'deptSub', 'catalogHeading', 'catalogSub',
+  'workshopEyebrow', 'workshopHeading', 'workshopPara1', 'workshopPara2',
+  'bench1Title', 'bench1Desc', 'bench2Title', 'bench2Desc',
+  'guide1Title', 'guide1Desc', 'guide2Title', 'guide2Desc', 'guide3Title', 'guide3Desc'
+];
+
+const STORE_FIELDS = [
+  'phone', 'email', 'shopAddress', 'shopHours',
+  'freeDeliveryOver', 'deliverySummary',
+  'zone1Name', 'zone1Fee', 'zone1Eta',
+  'zone2Name', 'zone2Fee', 'zone2Eta',
+  'zone3Name', 'zone3Fee', 'zone3Eta'
+];
+
+function populateForms() {
+  CONTENT_FIELDS.forEach((k) => {
+    const el = $(`#c-${k}`);
+    if (el) el.value = siteData[k] ?? '';
+  });
+  STORE_FIELDS.forEach((k) => {
+    const el = $(`#s-${k}`);
+    if (el) el.value = siteData[k] ?? '';
+  });
+}
+
+function collectSitePayloadFromForms() {
+  const next = { ...siteData };
+  CONTENT_FIELDS.forEach((k) => {
+    const el = $(`#c-${k}`);
+    if (el) next[k] = el.value;
+  });
+  STORE_FIELDS.forEach((k) => {
+    const el = $(`#s-${k}`);
+    if (el) next[k] = el.type === 'number' ? Number(el.value) : el.value;
+  });
+  return next;
+}
+
+/* Load admin data */
+async function refreshWorkspace() {
+  try {
+    const data = await loadAdminPortalData();
+    siteData = data.siteContent;
+    products = data.products;
+    $('#seedBanner').hidden = data.hasSiteDoc || products.length > 0;
+    populateForms();
+    renderProducts();
+  } catch (err) {
+    showErr(err.message || 'Could not load store records.');
+  }
+}
+
+function syncImagePreview(url) {
+  const box = $('#p-img-preview');
+  const clearBtn = $('#p-clear-img');
+  const clean = String(url || '').trim();
+  if (isSafeProductImageUrl(clean)) {
+    box.classList.add('has-img');
+    box.innerHTML = `<img src="${esc(clean)}" alt="Product preview" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.parentElement.textContent='Invalid image'">`;
+    clearBtn.hidden = false;
+  } else {
+    box.classList.remove('has-img');
+    box.textContent = clean ? 'Invalid URL' : 'No photo';
+    clearBtn.hidden = !clean;
+  }
+}
+
+/* Product modal */
+function openProductModal(prod = null) {
+  editingProductId = prod ? prod.id : null;
+  $('#pmErr').hidden = true;
+  $('#pmHeading').textContent = prod ? `Edit ${prod.name}` : 'Add product';
+  $('#p-name').value = prod ? prod.name : '';
+  $('#p-cat').value = prod ? String(prod.category) : '0';
+  $('#p-sku').value = prod ? prod.sku : '';
+  $('#p-price').value = prod ? String(prod.price) : '';
+  $('#p-stock').value = prod ? String(prod.stock) : '10';
+  $('#p-imageUrl').value = prod && prod.imageUrl ? prod.imageUrl : '';
+  $('#p-image-file').value = '';
+  syncImagePreview($('#p-imageUrl').value);
+  $('#p-icon').value = prod ? prod.iconType : 'dimm';
+  $('#p-icon-preview').innerHTML = SVGS[$('#p-icon').value] || SVGS.dimm;
+  $('#p-spec').value = prod ? prod.spec : '';
+  $('#p-note').value = prod ? prod.note : '';
+  $('#p-box').value = prod ? prod.box : '';
+  $('#p-sort').value = prod ? String(prod.sortOrder ?? 100) : String((products.length + 1) * 10);
+  $('#p-active').checked = prod ? prod.active !== false : true;
+
+  $('#modalShade').classList.add('open');
+  $('#productModal').classList.add('open');
+  $('#productModal').setAttribute('aria-hidden', 'false');
+  $('#p-name').focus();
+}
+
+function closeProductModal() {
+  $('#modalShade').classList.remove('open');
+  $('#productModal').classList.remove('open');
+  $('#productModal').setAttribute('aria-hidden', 'true');
+  editingProductId = null;
+}
+
+$('#newProductBtn').addEventListener('click', () => openProductModal(null));
+$('#pmCloseBtn').addEventListener('click', closeProductModal);
+$('#pmCancelBtn').addEventListener('click', closeProductModal);
+$('#modalShade').addEventListener('click', closeProductModal);
+
+$('#p-imageUrl').addEventListener('input', () => syncImagePreview($('#p-imageUrl').value));
+$('#p-clear-img').addEventListener('click', () => {
+  $('#p-imageUrl').value = '';
+  $('#p-image-file').value = '';
+  syncImagePreview('');
+});
+$('#p-upload-btn').addEventListener('click', () => $('#p-image-file').click());
+$('#p-image-file').addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const uploadBtn = $('#p-upload-btn');
+  const saveBtn = $('#pmSaveBtn');
+  $('#pmErr').hidden = true;
+  uploadBtn.disabled = true;
+  saveBtn.disabled = true;
+  uploadBtn.textContent = 'Uploading...';
+  try {
+    const uploadedUrl = await uploadProductImage(file);
+    $('#p-imageUrl').value = uploadedUrl;
+    syncImagePreview(uploadedUrl);
+  } catch (err) {
+    $('#pmErr').textContent = err.message || 'Could not upload photo.';
+    $('#pmErr').hidden = false;
+  } finally {
+    uploadBtn.disabled = false;
+    saveBtn.disabled = false;
+    uploadBtn.textContent = 'Upload photo';
+    $('#p-image-file').value = '';
+  }
+});
+
+$('#productForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('#pmErr').hidden = true;
+  const saveBtn = $('#pmSaveBtn');
+  saveBtn.disabled = true;
+  try {
+    const isNew = !editingProductId;
+    const raw = {
+      name: $('#p-name').value,
+      category: Number($('#p-cat').value),
+      sku: $('#p-sku').value,
+      price: Number($('#p-price').value),
+      stock: Number($('#p-stock').value),
+      imageUrl: $('#p-imageUrl').value,
+      iconType: $('#p-icon').value,
+      spec: $('#p-spec').value,
+      note: $('#p-note').value,
+      box: $('#p-box').value,
+      sortOrder: Number($('#p-sort').value),
+      active: $('#p-active').checked
+    };
+    const docId = editingProductId || `prod-${Date.now().toString(36)}`;
+    await saveProduct(docId, raw, isNew);
+    closeProductModal();
+    await refreshWorkspace();
+    showOk(isNew ? `Added "${raw.name}" to catalog.` : `Updated "${raw.name}".`);
+  } catch (err) {
+    $('#pmErr').textContent = err.message || 'Could not save product.';
+    $('#pmErr').hidden = false;
+  } finally {
+    saveBtn.disabled = false;
+  }
+});
+
+/* Table inline actions */
+$('#prodTableBody').addEventListener('click', async (e) => {
+  const row = e.target.closest('tr[data-pid]');
+  if (!row) return;
+  const pid = row.dataset.pid;
+  const prod = products.find((x) => String(x.id) === String(pid));
+  if (!prod) return;
+
+  if (e.target.closest('.js-edit-prod')) {
+    pendingDeleteId = null;
+    openProductModal(prod);
+    return;
+  }
+
+  if (e.target.closest('.js-toggle-active')) {
+    try {
+      await saveProduct(pid, { ...prod, active: prod.active === false }, false);
+      await refreshWorkspace();
+      showOk(`${prod.name} is now ${prod.active === false ? 'visible' : 'hidden'}.`);
+    } catch (err) {
+      showErr(err.message || 'Could not update visibility.');
+    }
+    return;
+  }
+
+  if (e.target.closest('.js-quick-save')) {
+    const priceVal = Number(row.querySelector('.js-quick-price').value);
+    const stockVal = Number(row.querySelector('.js-quick-stock').value);
+    try {
+      await saveProduct(pid, { ...prod, price: priceVal, stock: stockVal }, false);
+      await refreshWorkspace();
+      showOk(`Updated price & stock for ${prod.name}.`);
+    } catch (err) {
+      showErr(err.message || 'Could not save changes.');
+    }
+    return;
+  }
+
+  if (e.target.closest('.js-del-prod')) {
+    if (pendingDeleteId !== pid) {
+      pendingDeleteId = pid;
+      renderProducts();
+      return;
+    }
+    try {
+      await removeProduct(pid);
+      pendingDeleteId = null;
+      await refreshWorkspace();
+      showOk(`Deleted "${prod.name}".`);
+    } catch (err) {
+      showErr(err.message || 'Could not delete product.');
+    }
+  }
+});
+
+$('#adminSearch').addEventListener('input', renderProducts);
+$('#adminCatFilter').addEventListener('change', renderProducts);
+
+/* Save site content & store settings */
+async function handleSiteSave(e) {
+  if (e) e.preventDefault();
+  try {
+    const nextPayload = collectSitePayloadFromForms();
+    await saveSiteContent(nextPayload);
+    siteData = nextPayload;
+    showOk('Saved and published changes to the storefront.');
+  } catch (err) {
+    showErr(err.message || 'Could not save changes.');
+  }
+}
+
+$('#contentForm').addEventListener('submit', handleSiteSave);
+$('#saveContentTopBtn').addEventListener('click', handleSiteSave);
+$('#storeForm').addEventListener('submit', handleSiteSave);
+$('#saveStoreTopBtn').addEventListener('click', handleSiteSave);
+
+/* Seed initial 24 products & site copy */
+$('#seedBtn').addEventListener('click', async () => {
+  const btn = $('#seedBtn');
+  btn.disabled = true;
+  btn.textContent = 'Publishing...';
+  try {
+    await seedInitialCatalogAndContent();
+    await refreshWorkspace();
+    showOk('Published all 24 parts and site content to the live database.');
+  } catch (err) {
+    showErr(err.message || 'Could not publish initial catalog.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Publish initial 24 parts & copy';
+  }
+});
+
+/* Auth UI wiring */
+async function handleGoogleLogin() {
+  $('#authError').hidden = true;
+  try {
+    await signInWithGoogle();
+  } catch (err) {
+    $('#authError').textContent = err.message || 'Google sign-in failed.';
+    $('#authError').hidden = false;
+  }
+}
+
+$('#signInBtn').addEventListener('click', handleGoogleLogin);
+$('#switchAccountBtn').addEventListener('click', async () => {
+  await logOut();
+  await handleGoogleLogin();
+});
+$('#signOutBtn').addEventListener('click', () => logOut());
+
+subscribeAuth(async (user) => {
+  currentUser = user;
+  $('#authLoading').hidden = true;
+
+  if (!user) {
+    $('#authGate').hidden = false;
+    $('#authSignedOut').hidden = false;
+    $('#authDenied').hidden = true;
+    $('#workspace').hidden = true;
+    $('#adminNav').hidden = true;
+    $('#signOutBtn').hidden = true;
+    return;
+  }
+
+  let allowed = false;
+  try {
+    allowed = await checkIsAdmin(user);
+  } catch (err) {
+    allowed = false;
+  }
+
+  if (!allowed) {
+    $('#deniedEmail').textContent = user.email || user.uid;
+    $('#authGate').hidden = false;
+    $('#authSignedOut').hidden = true;
+    $('#authDenied').hidden = false;
+    $('#workspace').hidden = true;
+    $('#adminNav').hidden = true;
+    $('#signOutBtn').hidden = false;
+    return;
+  }
+
+  $('#authGate').hidden = true;
+  $('#workspace').hidden = false;
+  $('#adminNav').hidden = false;
+  $('#signOutBtn').hidden = false;
+  await refreshWorkspace();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "bytebay-parts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Online storefront prototype for a computer spare parts and accessories shop with nationwide delivery.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js && npx eslint firestore.rules"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "firebase-admin": "^14.6.0"
+  },
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "eslint": "^10.16.0"
+  }
+}
