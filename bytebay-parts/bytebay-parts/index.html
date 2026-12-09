@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Bytebay Parts</title>
+<meta name="claude:search" content="Online storefront prototype for a computer spare parts and accessories shop with nationwide delivery. Browse and search RAM, SSDs, power supplies, laptop batteries, screens, keyboards, mice and routers, add to a cart, pick a delivery region and payment method, and place a demo order. Looks like a light, clean parts catalogue; similar to a small e-commerce shop.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky header with search, compact intro band with delivery facts, category tabs, product grid, slide-in cart drawer that also holds checkout. */
+:root{
+  --bg:#f2f5f3; --surface:#ffffff; --ink:#13201b; --muted:#5b6b64; --line:#d9e1dc;
+  --accent:#0a7a58; --accent-ink:#ffffff; --tint:#e4efe9; --warn:#a85f00; --warn-bg:#fbefd9; --danger:#b3261e;
+  --f-display:'Space Grotesk',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1512; --surface:#162019; --ink:#e7efea; --muted:#93a39b; --line:#26352c;
+  --accent:#3ec79a; --accent-ink:#06150f; --tint:#1b2b23; --warn:#f0b35a; --warn-bg:#33270f; --danger:#ff8a80; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1512; --surface:#162019; --ink:#e7efea; --muted:#93a39b; --line:#26352c;
+  --accent:#3ec79a; --accent-ink:#06150f; --tint:#1b2b23; --warn:#f0b35a; --warn-bg:#33270f; --danger:#ff8a80; color-scheme:dark;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding:10px max(16px,env(safe-area-inset-left,0px)) 10px max(16px,env(safe-area-inset-right,0px))}
+.bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:700;font-size:20px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-block;width:22px;height:22px;border-radius:5px;background:var(--accent);position:relative}
+.brand i::after{content:"";position:absolute;inset:6px;border:2px solid var(--accent-ink);border-radius:2px}
+.search{flex:1 1 240px;min-width:0}
+.search input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cartbtn{display:flex;align-items:center;gap:8px}
+.cartbtn b{background:var(--accent);color:var(--accent-ink);border-radius:99px;padding:0 8px;font-size:12px;line-height:20px;min-width:20px;text-align:center}
+.intro{padding:22px 0 8px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:end}
+.intro h1{font-size:clamp(26px,4vw,38px);line-height:1.1;letter-spacing:-.02em}
+.intro p{color:var(--muted);margin:8px 0 0;max-width:52ch}
+.facts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.fact{background:var(--tint);border-radius:8px;padding:8px 12px;font-size:13px}
+.fact b{display:block;font-family:var(--f-mono);font-weight:500;font-size:12px;color:var(--accent)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 4px;align-items:center}
+.tab{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:99px;cursor:pointer;font-size:14px}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sort{margin-left:auto}
+.sort select{border:1px solid var(--line);background:var(--surface);padding:6px 8px;border-radius:8px}
+.count{color:var(--muted);font-size:13px;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding-bottom:40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.thumb{aspect-ratio:16/10;background:var(--tint);display:grid;place-items:center;color:var(--accent);position:relative}
+.thumb svg{width:46%;height:auto;max-height:70%}
+.sku{position:absolute;left:8px;bottom:6px;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:15px;line-height:1.3}
+.spec{font-family:var(--f-mono);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.price{font-family:var(--f-display);font-weight:700;font-size:17px;white-space:nowrap}
+.low{font-size:12px;color:var(--warn);background:var(--warn-bg);padding:1px 8px;border-radius:99px;width:fit-content}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:13px}
+/* drawer */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none}
+.shade.open{display:block}
+aside.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--surface);z-index:50;transform:translateX(100%);
+  transition:transform .22s ease;display:flex;flex-direction:column;border-left:1px solid var(--line);
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+aside.drawer.open{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:18px}
+.db{flex:1;overflow-y:auto;padding:12px 16px;min-height:0}
+.df{border-top:1px solid var(--line);padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .n{font-weight:500;min-width:0}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border:1px solid var(--line);background:var(--bg);border-radius:6px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;gap:10px}
+.tot.big{font-family:var(--f-display);font-weight:700;font-size:18px}
+.muted{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;font-weight:500;margin:10px 0 4px}
+.field{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.pay{display:grid;gap:6px}
+.pay label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0;font-weight:400;cursor:pointer}
+.pay label b{display:block;font-weight:600}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 10px;font-size:13px;margin-top:10px}
+.ok{text-align:center;padding:24px 8px}
+.ok h2{font-size:22px;margin-bottom:8px}
+.ok .id{font-family:var(--f-mono);background:var(--tint);padding:4px 10px;border-radius:6px;display:inline-block;margin:6px 0}
+@media (max-width:720px){.intro{grid-template-columns:1fr}.facts{justify-content:flex-start}.sort{margin-left:0}}
+@media (prefers-reduced-motion:reduce){aside.drawer{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <div class="brand"><i></i>Bytebay Parts</div>
+    <div class="search"><input id="q" type="search" placeholder="Search parts, e.g. DDR4, 120W charger, SSD" aria-label="Search products"></div>
+    <button class="btn cartbtn" id="openCart" aria-label="Open cart">Cart <b id="badge">0</b></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <h1>Computer parts and accessories, delivered countrywide.</h1>
+      <p>Memory, storage, power supplies, laptop replacements, peripherals and networking gear. Every part lists its specs so you can match it to your machine.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>NAIROBI</b>Next-day delivery</div>
+      <div class="fact"><b>OTHER REGIONS</b>1 to 4 days</div>
+      <div class="fact"><b>FREE DELIVERY</b>Orders over KES 15,000</div>
+    </div>
+  </section>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Categories"></div>
+  <div class="tabs" style="margin-top:0">
+    <span class="count" id="count" style="margin:0"></span>
+    <label class="sort" style="margin:0;display:flex;gap:6px;align-items:center">Sort
+      <select id="sort"><option value="feat">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="az">Name A to Z</option></select>
+    </label>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer><div class="wrap">Prototype storefront. Product names, prices and stock are example data, and no payment is taken when you place an order.</div></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Cart and checkout" aria-hidden="true">
+  <div class="dh"><h2 id="dtitle">Your cart</h2><button class="btn" id="closeCart">Close</button></div>
+  <div class="db" id="dbody"></div>
+  <div class="df" id="dfoot"></div>
+</aside>
+
+<script>
+var CATS=["Internal Parts","Laptop Parts","Accessories","Networking & Printing"];
+var P=[
+ {id:1,n:"Kingston 8GB DDR4 3200MHz DIMM",c:0,p:3800,s:"DDR4 · 3200MT/s · CL22 · 288-pin",k:"MEM-D4-08",st:40},
+ {id:2,n:"Crucial 16GB DDR4 3200MHz SODIMM",c:0,p:6200,s:"DDR4 · 3200MT/s · 260-pin laptop",k:"MEM-D4S-16",st:25},
+ {id:3,n:"Samsung 500GB SATA SSD",c:0,p:6900,s:"2.5in · SATA III · 560MB/s read",k:"SSD-S3-500",st:30},
+ {id:4,n:"WD Blue 1TB NVMe SSD",c:0,p:11500,s:"M.2 2280 · PCIe 3.0 x4 · 3,400MB/s",k:"SSD-NV-1T",st:18},
+ {id:5,n:"Seagate Barracuda 2TB HDD",c:0,p:8900,s:"3.5in · SATA III · 7200rpm",k:"HDD-35-2T",st:12},
+ {id:6,n:"Corsair 550W 80+ Bronze PSU",c:0,p:8400,s:"ATX · 550W · 80+ Bronze · 120mm fan",k:"PSU-550",st:3},
+ {id:7,n:"Cooler Master Hyper 212 CPU Cooler",c:0,p:5200,s:"Tower · 120mm · Intel LGA1700 / AM4 / AM5",k:"COOL-212",st:14},
+ {id:8,n:"MSI B450M Motherboard",c:0,p:11800,s:"mATX · AM4 · DDR4 · M.2 slot",k:"MB-B450M",st:6},
+ {id:9,n:"Thermal Paste 4g Syringe",c:0,p:650,s:"Non-conductive · 4g · 8.5W/mK",k:"THM-4G",st:90},
+ {id:10,n:"Dell Laptop Battery 11.1V 4400mAh",c:1,p:5600,s:"Li-ion · 11.1V · 48Wh · Inspiron series",k:"LB-DL-48",st:9},
+ {id:11,n:"65W Laptop Charger 19.5V 3.34A",c:1,p:2700,s:"19.5V · 3.34A · 4.5×3.0mm pin",k:"LC-65-45",st:35},
+ {id:12,n:"15.6in FHD Laptop Screen 30-pin",c:1,p:9800,s:"1920×1080 · eDP 30-pin · matte",k:"LS-156-FHD",st:7},
+ {id:13,n:"Laptop Keyboard, HP 250 G7",c:1,p:2400,s:"US layout · black · compatible HP 250/255 G7",k:"LK-HP250",st:16},
+ {id:14,n:"USB-C Docking Hub 7-in-1",c:1,p:4300,s:"HDMI 4K · 2×USB-A · SD · 100W PD",k:"HUB-7C",st:20},
+ {id:15,n:"Cooling Pad for 15.6in Laptops",c:1,p:1900,s:"2 fans · 5 height positions",k:"CP-156",st:2},
+ {id:16,n:"Logitech M185 Wireless Mouse",c:2,p:1500,s:"2.4GHz · nano receiver · 12-month battery",k:"MS-M185",st:60},
+ {id:17,n:"Wired USB Keyboard, Full Size",c:2,p:1200,s:"104 keys · USB-A · spill resistant",k:"KB-USB-104",st:45},
+ {id:18,n:"HDMI Cable 2.0, 2 metre",c:2,p:650,s:"4K@60Hz · gold-plated",k:"CB-HD-2M",st:120},
+ {id:19,n:"32GB USB 3.0 Flash Drive",c:2,p:900,s:"USB 3.0 · 100MB/s read",k:"FD-32",st:80},
+ {id:20,n:"USB Headset with Microphone",c:2,p:2100,s:"Over-ear · USB-A · noise-reducing mic",k:"HS-USB",st:22},
+ {id:21,n:"Webcam 1080p with Microphone",c:2,p:3200,s:"1080p · 30fps · USB-A · privacy cover",k:"WC-1080",st:11},
+ {id:22,n:"TP-Link AC1200 Dual-Band Router",c:3,p:6500,s:"Wi-Fi 5 · 4 LAN ports · 5GHz + 2.4GHz",k:"RT-AC1200",st:13},
+ {id:23,n:"Cat6 Ethernet Cable 10 metre",c:3,p:900,s:"Cat6 · RJ45 · 1Gbps",k:"CB-C6-10",st:70},
+ {id:24,n:"HP 305A Black Toner Cartridge",c:3,p:7800,s:"Compatible · ~2,000 pages",k:"TN-305A",st:8}
+];
+var ICON=[
+ '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/></svg>',
+ '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="10" width="30" height="21" rx="2"/><path d="M4 38h40l-3-7H7z"/></svg>',
+ '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="15" y="6" width="18" height="36" rx="9"/><path d="M24 6v13M15 19h18"/></svg>',
+ '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="6" y="26" width="36" height="12" rx="2"/><path d="M12 32h.01M18 32h.01M30 32h8M16 26L12 10M32 26l4-16"/></svg>'
+];
+var ZONES=[
+ {n:"Nairobi and environs",f:250,eta:"Next day"},
+ {n:"Mombasa, Kisumu, Nakuru, Eldoret",f:450,eta:"1 to 2 days"},
+ {n:"Other towns and counties",f:700,eta:"2 to 4 days"}
+];
+var FREE_OVER=15000;
+var $=function(s){return document.querySelector(s)};
+var cart={},cat=-1,view="cart",lastOrder=null;
+try{cart=JSON.parse(localStorage.getItem("bb-cart")||"{}")||{}}catch(e){cart={}}
+function save(){try{localStorage.setItem("bb-cart",JSON.stringify(cart))}catch(e){}}
+function kes(n){return "KES "+n.toLocaleString("en-KE")}
+function byId(id){return P.filter(function(x){return x.id==id})[0]}
+function count(){var t=0;for(var k in cart)t+=cart[k];return t}
+function sub(){var t=0;for(var k in cart){var p=byId(k);if(p)t+=p.p*cart[k]}return t}
+
+function tabs(){
+  var h='<button class="tab" aria-pressed="'+(cat<0)+'" data-cat="-1">All</button>';
+  CATS.forEach(function(c,i){h+='<button class="tab" aria-pressed="'+(cat==i)+'" data-cat="'+i+'">'+c+'</button>'});
+  $("#tabs").innerHTML=h;
+}
+function grid(){
+  var q=$("#q").value.trim().toLowerCase(),s=$("#sort").value;
+  var l=P.filter(function(p){return (cat<0||p.c==cat)&&(!q||(p.n+" "+p.s+" "+p.k).toLowerCase().indexOf(q)>-1)});
+  if(s=="lo")l.sort(function(a,b){return a.p-b.p});
+  if(s=="hi")l.sort(function(a,b){return b.p-a.p});
+  if(s=="az")l.sort(function(a,b){return a.n.localeCompare(b.n)});
+  $("#count").textContent=l.length+" product"+(l.length==1?"":"s");
+  $("#grid").innerHTML=l.length?l.map(function(p){
+    return '<article class="card"><div class="thumb">'+ICON[p.c]+'<span class="sku">'+p.k+'</span></div><div class="body"><h3>'+p.n+'</h3><div class="spec">'+p.s+'</div>'+
+      (p.st<=3?'<span class="low">Only '+p.st+' left</span>':'')+
+      '<div class="row"><span class="price">'+kes(p.p)+'</span><button class="btn primary" data-add="'+p.id+'">Add to cart</button></div></div></article>';
+  }).join(""):'<div class="empty">No parts match that search. Try a shorter term or another category.</div>';
+}
+function badge(){$("#badge").textContent=count()}
+
+function open_(){$("#drawer").classList.add("open");$("#shade").classList.add("open");$("#drawer").setAttribute("aria-hidden","false")}
+function close_(){$("#drawer").classList.remove("open");$("#shade").classList.remove("open");$("#drawer").setAttribute("aria-hidden","true");if(view=="done"){view="cart";lastOrder=null;drawer()}}
+
+function zoneFee(){var z=ZONES[+($("#zone")?$("#zone").value:0)];return sub()>=FREE_OVER?0:z.f}
+function drawer(){
+  var b=$("#dbody"),f=$("#dfoot");
+  if(view=="done"){
+    $("#dtitle").textContent="Order placed";
+    b.innerHTML='<div class="ok"><h2>Thank you, '+lastOrder.name+'.</h2><div>Your demo order number is</div><div class="id">'+lastOrder.id+'</div><p class="muted">Delivery to '+lastOrder.zone+' ('+lastOrder.eta+'). Total '+kes(lastOrder.total)+', payable by '+lastOrder.pay+'.</p><p class="muted">This is a prototype, so nothing was charged and no order was sent.</p></div>';
+    f.innerHTML='<button class="btn primary" id="again">Continue shopping</button>';return;
+  }
+  if(view=="cart"){
+    $("#dtitle").textContent="Your cart";
+    var ids=Object.keys(cart);
+    if(!ids.length){b.innerHTML='<p class="muted" style="padding:20px 0">Your cart is empty. Add a part to get started.</p>';f.innerHTML='';return}
+    b.innerHTML=ids.map(function(id){var p=byId(id);return '<div class="line"><div class="n">'+p.n+'<div class="spec">'+p.k+'</div></div><div class="price">'+kes(p.p*cart[id])+'</div>'+
+      '<div class="qty"><button data-dec="'+id+'" aria-label="Decrease">−</button><span>'+cart[id]+'</span><button data-inc="'+id+'" aria-label="Increase">+</button></div><button class="btn" data-rm="'+id+'" style="padding:4px 10px;font-size:13px;justify-self:end">Remove</button></div>'}).join("");
+    var left=FREE_OVER-sub();
+    f.innerHTML='<div class="tot"><span>Subtotal</span><b>'+kes(sub())+'</b></div><div class="muted">'+(left>0?'Add '+kes(left)+' more for free delivery. Delivery is priced at checkout.':'You qualify for free delivery.')+'</div><button class="btn primary" id="toCheckout">Checkout</button>';
+    return;
+  }
+  $("#dtitle").textContent="Checkout";
+  var zopts=ZONES.map(function(z,i){return '<option value="'+i+'">'+z.n+' · '+(sub()>=FREE_OVER?'free':kes(z.f))+' · '+z.eta+'</option>'}).join("");
+  var keep=function(id){var e=$("#"+id);return e?e.value:""};
+  var vals={name:keep("f-name"),phone:keep("f-phone"),addr:keep("f-addr"),zone:keep("zone")||"0"};
+  b.innerHTML='<form id="co" novalidate><label for="f-name">Full name</label><input class="field" id="f-name" autocomplete="name" value="'+vals.name+'">'+
+   '<label for="f-phone">Phone number (for the courier)</label><input class="field" id="f-phone" type="tel" autocomplete="tel" value="'+vals.phone+'">'+
+   '<label for="zone">Delivery region</label><select class="field" id="zone">'+zopts+'</select>'+
+   '<label for="f-addr">Town and delivery address</label><input class="field" id="f-addr" autocomplete="street-address" placeholder="Building, street, landmark" value="'+vals.addr+'">'+
+   '<label>Payment</label><div class="pay">'+
+   '<label><input type="radio" name="pay" value="M-Pesa" checked><span><b>M-Pesa</b>A payment prompt is sent to your phone.</span></label>'+
+   '<label><input type="radio" name="pay" value="card"><span><b>Card</b>Visa or Mastercard.</span></label>'+
+   '<label><input type="radio" name="pay" value="cash on delivery"><span><b>Cash on delivery</b>Pay the courier when the parcel arrives.</span></label></div>'+
+   '<div id="err" class="note" hidden></div></form>';
+  $("#zone").value=vals.zone;
+  foot();
+}
+function foot(){
+  var fee=zoneFee(),t=sub()+fee;
+  $("#dfoot").innerHTML='<div class="tot"><span>Subtotal</span><span>'+kes(sub())+'</span></div><div class="tot"><span>Delivery</span><span>'+(fee?kes(fee):"Free")+'</span></div><div class="tot big"><span>Total</span><span>'+kes(t)+'</span></div><button class="btn primary" id="place">Place order</button><button class="btn" id="back">Back to cart</button>';
+}
+function place(){
+  var name=$("#f-name").value.trim(),phone=$("#f-phone").value.trim(),addr=$("#f-addr").value.trim(),err=$("#err");
+  var msg="";
+  if(!name)msg="Enter your full name.";else if(phone.replace(/\D/g,"").length<9)msg="Enter a phone number the courier can call.";else if(!addr)msg="Enter the town and address to deliver to.";
+  if(msg){err.textContent=msg;err.hidden=false;return}
+  var z=ZONES[+$("#zone").value],pay=document.querySelector('input[name=pay]:checked').value;
+  lastOrder={name:name.split(" ")[0],id:"BB-"+Date.now().toString().slice(-6),zone:z.n,eta:z.eta.toLowerCase(),total:sub()+zoneFee(),pay:pay};
+  cart={};save();badge();view="done";drawer();
+}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();badge();if(!Object.keys(cart).length&&view=="checkout")view="cart";drawer()}
+
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t)return;
+  if(t.dataset.cat!==undefined){cat=+t.dataset.cat;tabs();grid();return}
+  if(t.dataset.add){change(t.dataset.add,1);var o=t.textContent;t.textContent="Added";setTimeout(function(){t.textContent=o},900);return}
+  if(t.dataset.inc)return change(t.dataset.inc,1);
+  if(t.dataset.dec)return change(t.dataset.dec,-1);
+  if(t.dataset.rm){delete cart[t.dataset.rm];save();badge();return drawer()}
+  if(t.id=="openCart"){view=count()||view!="done"?"cart":view;drawer();open_()}
+  if(t.id=="closeCart")close_();
+  if(t.id=="toCheckout"){view="checkout";drawer()}
+  if(t.id=="back"){view="cart";drawer()}
+  if(t.id=="place")place();
+  if(t.id=="again"){close_()}
+});
+$("#shade").addEventListener("click",close_);
+document.addEventListener("keydown",function(e){if(e.key=="Escape")close_()});
+document.addEventListener("change",function(e){if(e.target.id=="zone")foot()});
+$("#q").addEventListener("input",grid);
+$("#sort").addEventListener("change",grid);
+tabs();grid();badge();drawer();
+</script>
+
+</body>
+</html>
