@@ -137,6 +137,11 @@ app.get('*', (_req, res) => {
   res.sendFile(path.join(staticDir, 'index.html'));
 });
 
-app.listen(PORT, HOST, () => {
-  console.log(`Herbie Computer Spares and Repair listening on http://${HOST}:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, HOST, () => {
+    console.log(`Herbie Computer Spares and Repair listening on http://${HOST}:${PORT}`);
+  });
+}
+
+module.exports = app;
+
