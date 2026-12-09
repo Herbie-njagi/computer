@@ -396,7 +396,7 @@ section.band{
 /* Departments Showcase */
 .dept-grid{
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:20px;
 }
 .dept-card{
@@ -708,6 +708,82 @@ section.band{
   color:var(--muted);
 }
 .empty p{margin-bottom:14px}
+
+/* Featured and trending product rails */
+.product-rail{
+  display:grid;
+  grid-auto-columns:minmax(230px,1fr);
+  grid-auto-flow:column;
+  gap:16px;
+  overflow-x:auto;
+  padding:2px 2px 14px;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:thin;
+}
+.product-rail .card{scroll-snap-align:start}
+.rail-controls{display:flex;gap:8px}
+.rail-controls button{width:40px;height:40px;padding:0}
+.feature-band{
+  margin-top:clamp(36px,5vw,56px);
+  padding:clamp(24px,4vw,40px);
+  border-radius:16px;
+  background:var(--tint);
+}
+.feature-band .section-head{margin-bottom:20px}
+.trending-band{padding-bottom:8px}
+.filter-panel{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+  width:100%;
+}
+.filter-panel label{display:grid;gap:5px;font-size:12px;color:var(--muted)}
+.filter-panel input{
+  min-width:0;
+  min-height:40px;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--surface);
+}
+.filter-actions{display:flex;align-items:flex-end}
+.modal-card{width:min(900px,100%)}
+.modal-gallery{min-width:0}
+.gallery-main{
+  min-height:260px;
+  display:grid;
+  place-items:center;
+  padding:22px;
+}
+.gallery-main img{max-height:300px;width:100%;object-fit:contain}
+.gallery-thumbs{display:flex;gap:8px;padding:0 18px 18px}
+.gallery-thumb{
+  width:58px;height:58px;padding:5px;
+  border:1px solid var(--line);border-radius:8px;
+  background:var(--surface);cursor:pointer;
+}
+.gallery-thumb img{width:100%;height:100%;object-fit:contain}
+.spec-table{width:100%;border-collapse:collapse;font-size:13px}
+.spec-table th,.spec-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.spec-table th{width:38%;color:var(--muted);font-weight:500}
+.compat-check{padding-top:12px;border-top:1px solid var(--line)}
+.compat-check .field{margin-top:7px}
+.compat-result{margin-top:8px;font-size:13px;color:var(--muted)}
+.suggestions{
+  position:absolute;z-index:20;top:calc(100% + 4px);left:0;right:0;
+  max-height:260px;overflow:auto;background:var(--surface);
+  border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+.suggestions button{
+  display:block;width:100%;padding:10px 12px;border:0;border-bottom:1px solid var(--line);
+  background:transparent;text-align:left;cursor:pointer;font-size:13px;
+}
+.suggestions button:hover,.suggestions button:focus{background:var(--surface-alt)}
+.suggestions button:last-child{border-bottom:0}
+.order-card{padding:14px 0;border-bottom:1px solid var(--line)}
+.order-card:last-child{border-bottom:0}
+.order-card-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.order-status{display:inline-flex;padding:3px 8px;border-radius:999px;background:var(--tint);font-size:12px}
 
 /* Workshop & Human Proof Section */
 .workshop-split{
@@ -1061,6 +1137,7 @@ aside.drawer.open{transform:translateX(0)}
   .trust-strip{grid-template-columns:repeat(2,1fr)}
   .trust-item:nth-child(3){padding-left:0;border-left:none;border-top:1px solid var(--line)}
   .trust-item:nth-child(4){border-top:1px solid var(--line)}
+  .filter-panel{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:680px){
   .bar{gap:12px}
@@ -1070,6 +1147,9 @@ aside.drawer.open{transform:translateX(0)}
   .bench-points{grid-template-columns:1fr}
   .modal-card{grid-template-columns:1fr}
   .modal-visual{border-right:none;border-bottom:1px solid var(--line)}
+  .filter-panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .product-rail{grid-auto-columns:minmax(78vw,1fr)}
+  .feature-band{margin-left:-4px;margin-right:-4px;padding:20px 16px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -1112,7 +1192,9 @@ aside.drawer.open{transform:translateX(0)}
     </a>
     <nav class="navlinks" aria-label="Primary navigation">
       <a href="#departments">Departments</a>
+      <a href="#featured">Featured</a>
       <a href="#catalog">Catalog</a>
+      <a href="#trending">Trending</a>
       <a href="#workshop">Our Workshop</a>
       <a href="#delivery">Delivery</a>
     </nav>
@@ -1130,6 +1212,7 @@ aside.drawer.open{transform:translateX(0)}
           </a>
         </div>
         <button class="btn primary num" id="openCart" aria-label="Open shopping bag">Bag (<span id="badge">0</span>)</button>
+        <button class="btn" id="openAccount" aria-label="Open your account">Account</button>
       </div>
     </div>
   </div>
@@ -1177,6 +1260,23 @@ aside.drawer.open{transform:translateX(0)}
     </div>
   </section>
 
+  <section class="band" id="featured">
+    <div class="wrap feature-band">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Built for better setups</p>
+          <h2>Featured upgrades</h2>
+          <p>Workshop-picked essentials, with the specs and fit details up front.</p>
+        </div>
+        <div class="rail-controls" aria-label="Featured products controls">
+          <button type="button" class="btn" data-rail-scroll="featuredRail" data-direction="-1" aria-label="Previous featured products">&larr;</button>
+          <button type="button" class="btn" data-rail-scroll="featuredRail" data-direction="1" aria-label="Next featured products">&rarr;</button>
+        </div>
+      </div>
+      <div class="product-rail" id="featuredRail" aria-label="Featured products"></div>
+    </div>
+  </section>
+
   <section class="band" id="departments">
     <div class="wrap">
       <div class="section-head">
@@ -1186,6 +1286,20 @@ aside.drawer.open{transform:translateX(0)}
         </div>
       </div>
       <div class="dept-grid" id="deptGrid"></div>
+    </div>
+  </section>
+
+  <section class="band trending-band" id="trending">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Good picks for your next upgrade</p>
+          <h2>Trending now</h2>
+          <p>Popular parts and accessories selected by our workshop team.</p>
+        </div>
+        <a href="#catalog" class="text-link">Browse all parts</a>
+      </div>
+      <div class="product-rail" id="trendingRail" aria-label="Trending products"></div>
     </div>
   </section>
 
@@ -1203,6 +1317,7 @@ aside.drawer.open{transform:translateX(0)}
           <div class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input id="q" type="search" placeholder="Search by part, socket, wattage, or SKU (e.g. DDR4, 65W, NVMe)" aria-label="Search parts catalog">
+            <div class="suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions" hidden></div>
             <button type="button" class="clear-search" id="clearSearch" aria-label="Clear search" hidden>&times;</button>
           </div>
           <div class="sort-wrap">
@@ -1223,6 +1338,24 @@ aside.drawer.open{transform:translateX(0)}
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;padding-top:4px;border-top:1px dashed var(--line);">
             <span style="font-size:12.5px;font-weight:600;color:var(--muted);margin-right:4px;">Filter Brand:</span>
             <div class="seg-tabs" id="brandTabs" role="group" aria-label="Filter by laptop brand"></div>
+          </div>
+          <div class="filter-panel" aria-label="Advanced product filters">
+            <label for="filterCpu">CPU / platform
+              <input id="filterCpu" type="search" placeholder="e.g. Ryzen, LGA1700">
+            </label>
+            <label for="filterRam">RAM
+              <input id="filterRam" type="search" placeholder="e.g. DDR4, 16GB">
+            </label>
+            <label for="filterGpu">GPU
+              <input id="filterGpu" type="search" placeholder="e.g. RTX, Radeon">
+            </label>
+            <label for="filterMinPrice">Minimum price (KES)
+              <input id="filterMinPrice" type="number" min="0" step="100" inputmode="numeric" placeholder="Any">
+            </label>
+            <label for="filterMaxPrice">Maximum price (KES)
+              <input id="filterMaxPrice" type="number" min="0" step="100" inputmode="numeric" placeholder="Any">
+            </label>
+            <div class="filter-actions"><button type="button" class="btn" id="clearFilters">Clear filters</button></div>
           </div>
         </div>
       </div>
@@ -1346,7 +1479,7 @@ aside.drawer.open{transform:translateX(0)}
 
 <div class="modal" id="partModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
   <div class="modal-card">
-    <div class="modal-visual" id="pmVisual"></div>
+    <div class="modal-visual modal-gallery" id="pmVisual"></div>
     <div class="modal-body">
       <div class="modal-head">
         <div>
@@ -1355,9 +1488,16 @@ aside.drawer.open{transform:translateX(0)}
         </div>
         <button type="button" class="btn ghost" id="pmClose" aria-label="Close details">Close</button>
       </div>
-      <div class="spec" id="pmSpec"></div>
+      <table class="spec-table" aria-label="Technical specifications"><tbody id="pmSpec"></tbody></table>
       <p id="pmNote" style="font-size:14px;color:var(--ink);margin-top:4px"></p>
       <ul class="modal-list" id="pmTips"></ul>
+      <form class="compat-check" id="compatForm">
+        <strong>Compatibility check</strong>
+        <label class="field-label" for="compatModel">Your laptop, motherboard, or system model</label>
+        <input class="field" id="compatModel" autocomplete="off" placeholder="e.g. ThinkPad T480 or MSI B450M">
+        <button type="submit" class="btn" style="margin-top:8px">Check compatibility</button>
+        <p class="compat-result" id="compatResult" aria-live="polite"></p>
+      </form>
       <div class="modal-foot">
         <span class="price" id="pmPrice" style="font-size:18px"></span>
         <button type="button" class="btn primary" id="pmAdd">Add to bag</button>
@@ -1373,37 +1513,35 @@ import {
   DEFAULT_SITE_CONTENT,
   DEFAULT_PRODUCTS,
   loadPublicStorefrontData,
-  isSafeProductImageUrl
+  isSafeProductImageUrl,
+  createCustomerOrder,
+  loadCustomerOrders,
+  signInWithGoogle,
+  logOut,
+  subscribeAuth
 } from './firebase-store.js';
 
 var DEPTS = [
   {
-    idx: 0,
-    name: "Internal Parts",
-    sub: "DDR4 memory, NVMe & SATA drives, power supplies, cooling and boards",
+    categories: [0],
+    name: "Components",
+    sub: "Memory, storage, cooling, motherboards and power supplies",
     img: "/src/assets/images/cat_internal_parts_1796815544383.jpg",
     alt: "DDR4 desktop memory, NVMe SSD, and ATX power supply on stone surface"
   },
   {
-    idx: 1,
-    name: "Laptop Parts",
-    sub: "Replacement batteries, 65W chargers, 30-pin screens and USB-C hubs",
+    categories: [1],
+    name: "Systems",
+    sub: "Laptop batteries, chargers, screens, keyboards and docks",
     img: "/src/assets/images/cat_laptop_parts_1796815545075.jpg",
     alt: "Replacement laptop battery, 65W power adapter, and USB-C hub"
   },
   {
-    idx: 2,
-    name: "Accessories",
-    sub: "Wireless mice, spill-resistant keyboards, headsets, webcams and cables",
+    categories: [2, 3],
+    name: "Peripherals",
+    sub: "Mice, keyboards, displays, networking and everyday essentials",
     img: "/src/assets/images/cat_accessories_1796815545567.jpg",
     alt: "Ergonomic wireless mouse, keyboard, braided HDMI cable, and flash drive"
-  },
-  {
-    idx: 3,
-    name: "Networking & Printing",
-    sub: "Dual-band Wi-Fi routers, Cat6 patch leads and laser toner cartridges",
-    img: "/src/assets/images/cat_networking_1796815545362.jpg",
-    alt: "Dual-band Wi-Fi router with antennas and coiled Cat6 Ethernet cable"
   }
 ];
 
@@ -1422,6 +1560,11 @@ var cat = -1;
 var view = "cart";
 var lastOrder = null;
 var modalProductId = null;
+var modalGalleryImages = [];
+var currentUser = null;
+var customerOrders = [];
+var accountError = "";
+var accountReturnToCheckout = false;
 var BRANDS = [
   { id: "all", name: "All Brands" },
   { id: "hp", name: "HP" },
@@ -1565,10 +1708,12 @@ function renderDepartments(){
   var counts = [0, 0, 0, 0];
   P.forEach(function(p){ if (counts[p.category] !== undefined) counts[p.category]++; });
   $("#deptGrid").innerHTML = DEPTS.map(function(d){
-    return '<button type="button" class="dept-card" data-dept="' + d.idx + '" aria-pressed="' + (cat === d.idx) + '">' +
+    var selected = Array.isArray(cat) ? d.categories.every(function(i){ return cat.indexOf(i) > -1; }) : d.categories.length === 1 && cat === d.categories[0];
+    var total = d.categories.reduce(function(sum, i){ return sum + counts[i]; }, 0);
+    return '<button type="button" class="dept-card" data-dept="' + d.categories.join(",") + '" aria-pressed="' + selected + '">' +
       '<div class="dept-thumb"><img src="' + d.img + '" alt="' + d.alt + '" referrerpolicy="no-referrer" onerror="this.parentElement.style.display=\'none\'"></div>' +
       '<div class="dept-info">' +
-        '<span class="dept-meta num">' + counts[d.idx] + ' parts</span>' +
+        '<span class="dept-meta num">' + total + ' parts</span>' +
         '<span class="dept-title">' + esc(d.name) + '</span>' +
         '<span class="dept-sub">' + esc(d.sub) + '</span>' +
       '</div>' +
@@ -1577,11 +1722,72 @@ function renderDepartments(){
 }
 
 function tabs(){
-  var h = '<button type="button" class="seg-tab" aria-pressed="' + (cat < 0) + '" data-cat="-1">All parts</button>';
+  var h = '<button type="button" class="seg-tab" aria-pressed="' + (cat === -1) + '" data-cat="-1">All parts</button>';
   CATS.forEach(function(c, i){
-    h += '<button type="button" class="seg-tab" aria-pressed="' + (cat === i) + '" data-cat="' + i + '">' + esc(c) + '</button>';
+    var selected = Array.isArray(cat) ? cat.indexOf(i) > -1 : cat === i;
+    h += '<button type="button" class="seg-tab" aria-pressed="' + selected + '" data-cat="' + i + '">' + esc(c) + '</button>';
   });
   $("#tabs").innerHTML = h;
+}
+
+function productCard(p){
+  var stockMeta = p.stock <= 3
+    ? '<span aria-hidden="true">&middot;</span><span class="low-text">' + esc(p.stock) + ' left</span>'
+    : '<span aria-hidden="true">&middot;</span><span class="ready-text">In stock</span>';
+  var hasImg = isSafeProductImageUrl(p.imageUrl);
+  var media = hasImg
+    ? '<img class="thumb-img" src="' + esc(p.imageUrl) + '" alt="' + esc(p.name) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove(\'has-img\');this.outerHTML=this.dataset.svg" data-svg="' + esc(SVGS[p.iconType] || SVGS.dimm) + '">'
+    : (SVGS[p.iconType] || SVGS.dimm);
+  return '<article class="card">' +
+    '<div class="thumb' + (hasImg ? ' has-img' : '') + '" data-view="' + esc(p.id) + '" role="button" tabindex="0" aria-label="View specifications for ' + esc(p.name) + '">' +
+      media +
+      '<span class="sku">' + esc(p.sku) + '</span>' +
+    '</div>' +
+    '<div class="card-body">' +
+      '<div class="card-meta"><span>' + esc(CATS[p.category] || CATS[0]) + '</span>' + stockMeta + '</div>' +
+      '<button type="button" class="card-title" data-view="' + esc(p.id) + '">' + esc(p.name) + '</button>' +
+      '<div class="spec">' + esc(p.spec) + '</div>' +
+      '<div class="human-note">' + esc(p.note) + '</div>' +
+      '<div class="card-foot">' +
+        '<span class="price">' + kes(p.price) + '</span>' +
+        '<div class="card-actions">' +
+          '<button type="button" class="btn ghost" data-view="' + esc(p.id) + '">Specs</button>' +
+          '<button type="button" class="btn primary" data-add="' + esc(p.id) + '">Add to bag</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+
+function renderRails(){
+  var ordered = P.slice().sort(function(a, b){ return (a.sortOrder || 9999) - (b.sortOrder || 9999); });
+  var featured = ordered.slice(0, 6);
+  var trendingIds = ["4", "11", "16", "22", "2", "7"];
+  var trending = trendingIds.map(byId).filter(Boolean);
+  if (!trending.length) trending = ordered.slice(0, 6);
+  $("#featuredRail").innerHTML = featured.map(productCard).join("");
+  $("#trendingRail").innerHTML = trending.map(productCard).join("");
+}
+
+function searchableText(p){
+  return [p.name, p.spec, p.sku, p.note, p.cpu, p.ram, p.gpu].join(" ").toLowerCase();
+}
+
+function renderSuggestions(){
+  var input = $("#q");
+  var box = $("#searchSuggestions");
+  var q = input.value.trim().toLowerCase();
+  if (q.length < 2){
+    box.hidden = true;
+    box.innerHTML = "";
+    return;
+  }
+  var results = P.filter(function(p){ return searchableText(p).indexOf(q) > -1; }).slice(0, 6);
+  box.innerHTML = results.map(function(p){
+    return '<button type="button" role="option" data-suggest-id="' + esc(p.id) + '">' +
+      '<strong>' + esc(p.name) + '</strong><span class="muted"> · ' + esc(p.sku) + ' · ' + kes(p.price) + '</span></button>';
+  }).join("");
+  box.hidden = !results.length;
 }
 
 function grid(){
@@ -1589,44 +1795,24 @@ function grid(){
   var s = $("#sort").value;
   $("#clearSearch").hidden = !q;
   var l = P.filter(function(p){
-    var matchCat = (cat < 0 || p.category === cat);
-    var matchQuery = (!q || (p.name + " " + p.spec + " " + p.sku + " " + p.note).toLowerCase().indexOf(q) > -1);
-    var matchBrand = (currentBrand === "all" || (p.name + " " + p.spec + " " + p.sku + " " + p.note).toLowerCase().indexOf(currentBrand) > -1);
-    return matchCat && matchQuery && matchBrand;
+    var text = searchableText(p);
+    var matchCat = (cat === -1 || (Array.isArray(cat) ? cat.indexOf(p.category) > -1 : p.category === cat));
+    var matchQuery = (!q || text.indexOf(q) > -1);
+    var matchBrand = (currentBrand === "all" || text.indexOf(currentBrand) > -1);
+    var matchCpu = !$("#filterCpu").value.trim() || text.indexOf($("#filterCpu").value.trim().toLowerCase()) > -1;
+    var matchRam = !$("#filterRam").value.trim() || text.indexOf($("#filterRam").value.trim().toLowerCase()) > -1;
+    var matchGpu = !$("#filterGpu").value.trim() || text.indexOf($("#filterGpu").value.trim().toLowerCase()) > -1;
+    var min = $("#filterMinPrice").value === "" ? null : Number($("#filterMinPrice").value);
+    var max = $("#filterMaxPrice").value === "" ? null : Number($("#filterMaxPrice").value);
+    var matchPrice = (min === null || p.price >= min) && (max === null || p.price <= max);
+    return matchCat && matchQuery && matchBrand && matchCpu && matchRam && matchGpu && matchPrice;
   });
   if (s === "lo") l.sort(function(a, b){ return a.price - b.price; });
   if (s === "hi") l.sort(function(a, b){ return b.price - a.price; });
   if (s === "az") l.sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); });
 
   $("#count").textContent = l.length + " part" + (l.length === 1 ? "" : "s") + " available";
-  $("#grid").innerHTML = l.length ? l.map(function(p){
-    var stockMeta = p.stock <= 3
-      ? '<span aria-hidden="true">&middot;</span><span class="low-text">' + esc(p.stock) + ' left</span>'
-      : '<span aria-hidden="true">&middot;</span><span class="ready-text">In stock</span>';
-    var hasImg = isSafeProductImageUrl(p.imageUrl);
-    var media = hasImg
-      ? '<img class="thumb-img" src="' + esc(p.imageUrl) + '" alt="' + esc(p.name) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove(\'has-img\');this.outerHTML=this.dataset.svg" data-svg="' + esc(SVGS[p.iconType] || SVGS.dimm) + '">'
-      : (SVGS[p.iconType] || SVGS.dimm);
-    return '<article class="card">' +
-      '<div class="thumb' + (hasImg ? ' has-img' : '') + '" data-view="' + esc(p.id) + '" role="button" tabindex="0" aria-label="View specifications for ' + esc(p.name) + '">' +
-        media +
-        '<span class="sku">' + esc(p.sku) + '</span>' +
-      '</div>' +
-      '<div class="card-body">' +
-        '<div class="card-meta"><span>' + esc(CATS[p.category] || CATS[0]) + '</span>' + stockMeta + '</div>' +
-        '<button type="button" class="card-title" data-view="' + esc(p.id) + '">' + esc(p.name) + '</button>' +
-        '<div class="spec">' + esc(p.spec) + '</div>' +
-        '<div class="human-note">' + esc(p.note) + '</div>' +
-        '<div class="card-foot">' +
-          '<span class="price">' + kes(p.price) + '</span>' +
-          '<div class="card-actions">' +
-            '<button type="button" class="btn ghost" data-view="' + esc(p.id) + '">Specs</button>' +
-            '<button type="button" class="btn primary" data-add="' + esc(p.id) + '">Add to bag</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-    '</article>';
-  }).join("") : '<div class="empty"><p>No parts match "' + esc(q) + '". Try a shorter keyword like DDR4, 65W, or SATA.</p><button type="button" class="btn" id="resetFilters">Show all parts</button></div>';
+  $("#grid").innerHTML = l.length ? l.map(productCard).join("") : '<div class="empty"><p>No parts match "' + esc(q) + '". Try a shorter keyword like DDR4, 65W, or SATA.</p><button type="button" class="btn" id="resetFilters">Show all parts</button></div>';
 }
 
 function badge(){ $("#badge").textContent = count(); }
@@ -1652,22 +1838,51 @@ function openModal(id){
   var p = byId(id);
   if (!p) return;
   modalProductId = p.id;
-  var visual = isSafeProductImageUrl(p.imageUrl)
-    ? '<img class="modal-photo" src="' + esc(p.imageUrl) + '" alt="' + esc(p.name) + '" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.svg" data-svg="' + esc(SVGS[p.iconType] || SVGS.dimm) + '">'
-    : (SVGS[p.iconType] || SVGS.dimm);
+  modalGalleryImages = (Array.isArray(p.imageUrls) ? p.imageUrls : (Array.isArray(p.images) ? p.images : [p.imageUrl]))
+    .filter(isSafeProductImageUrl).slice(0, 6);
+  var visual = modalGalleryImages.length
+    ? '<div class="gallery-main"><img id="galleryMainImage" src="' + esc(modalGalleryImages[0]) + '" alt="' + esc(p.name) + '" referrerpolicy="no-referrer"></div>' +
+      (modalGalleryImages.length > 1 ? '<div class="gallery-thumbs">' + modalGalleryImages.map(function(src, index){
+        return '<button type="button" class="gallery-thumb" data-gallery-index="' + index + '" aria-label="View product image ' + (index + 1) + '">' +
+          '<img src="' + esc(src) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></button>';
+      }).join("") + '</div>' : '')
+    : '<div class="gallery-main">' + (SVGS[p.iconType] || SVGS.dimm) + '</div>';
   $("#pmVisual").innerHTML = visual + '<span class="num muted">' + esc(p.sku) + '</span>';
   $("#pmCat").textContent = (CATS[p.category] || CATS[0]) + (p.stock <= 3 ? " · " + p.stock + " left" : " · In stock");
   $("#pmTitle").textContent = p.name;
-  $("#pmSpec").textContent = p.spec;
+  var specRows = String(p.spec || "").split(/\s*[·|]\s*/).filter(Boolean);
+  specRows.push("SKU: " + p.sku, "Availability: " + (p.stock > 0 ? p.stock + " in stock" : "Currently unavailable"));
+  $("#pmSpec").innerHTML = specRows.map(function(row, index){
+    var separator = row.indexOf(":");
+    var label = separator > 0 ? row.slice(0, separator) : "Specification " + (index + 1);
+    var value = separator > 0 ? row.slice(separator + 1).trim() : row;
+    return '<tr><th scope="row">' + esc(label) + '</th><td>' + esc(value) + '</td></tr>';
+  }).join("");
   $("#pmNote").textContent = p.note;
   $("#pmTips").innerHTML =
     '<li><strong>In the box:</strong> ' + esc(p.box) + '</li>' +
     '<li><strong>Check before we pack:</strong> Put your laptop or board model in the order note, or call <a href="' + esc(phoneHref(siteContent.phone)) + '" class="text-link num">' + esc(siteContent.phone) + '</a> / email <a href="mailto:' + esc(siteContent.email) + '" class="text-link">' + esc(siteContent.email) + '</a>.</li>' +
     '<li><strong>Warranty &amp; swaps:</strong> Unopened parts can be exchanged within 14 days at our Moi Avenue counter.</li>';
+  $("#compatModel").value = "";
+  $("#compatResult").textContent = "Enter your laptop, motherboard, or system model to check the published compatibility notes.";
   $("#pmPrice").textContent = kes(p.price);
   $("#partModal").classList.add("open");
   $("#partModal").setAttribute("aria-hidden", "false");
   syncShade();
+}
+function checkCompatibility(){
+  var p = byId(modalProductId);
+  var model = $("#compatModel").value.trim();
+  var result = $("#compatResult");
+  if (!model){
+    result.textContent = "Enter a model to compare it with the published product details.";
+    return;
+  }
+  if (!p) return;
+  var published = [p.spec, p.note, p.box, p.name].join(" ").toLowerCase();
+  result.textContent = published.indexOf(model.toLowerCase()) > -1
+    ? "This model appears in the published product details. Please confirm the exact revision with our workshop before ordering."
+    : "No exact match found in the published details. Contact our workshop with your full model number to verify fit before ordering.";
 }
 function closeModal(){
   $("#partModal").classList.remove("open");
@@ -1683,6 +1898,36 @@ function zoneFee(){
 
 function drawer(){
   var b = $("#dbody"), f = $("#dfoot");
+  if (view === "account"){
+    $("#dtitle").textContent = "Your account";
+    if (!currentUser){
+      b.innerHTML = '<div class="ok"><h3>Track your orders</h3>' +
+        '<p class="muted">Sign in with a verified Google account to save orders securely and see their latest status here.</p>' +
+        (accountReturnToCheckout ? '<p class="note">Sign in to continue to checkout and save this order to your account.</p>' : '') +
+        (accountError ? '<p class="note">' + esc(accountError) + '</p>' : '') +
+        '</div>';
+      f.innerHTML = '<button type="button" class="btn primary" id="signInAccount">Sign in with Google</button>' +
+        '<button type="button" class="btn" id="closeAccount">Continue shopping</button>';
+      return;
+    }
+    b.innerHTML = '<div class="ok"><h3>Welcome back</h3><p class="muted">' + esc(currentUser.displayName || currentUser.email || "Signed-in customer") + '</p>' +
+      (accountError ? '<p class="note">' + esc(accountError) + '</p>' : '') +
+      '<h3 style="font-size:18px;margin-top:22px">Your orders</h3>' +
+      (customerOrders.length ? customerOrders.map(function(order){
+        var date = order.createdAt?.toDate ? order.createdAt.toDate().toLocaleDateString("en-KE") : "Recently placed";
+        return '<article class="order-card">' +
+          '<div class="order-card-head"><strong class="num">' + esc(order.id) + '</strong><span class="order-status">' + esc(order.status || "Received") + '</span></div>' +
+          '<p class="muted">' + esc(date) + ' · ' + kes(order.total) + '</p>' +
+          (order.trackingNumber ? '<p class="muted">Tracking: ' + esc(order.trackingNumber) + '</p>' : '') +
+          '<p class="muted">' + order.items.map(function(item){ return esc(item.name) + ' × ' + esc(item.quantity); }).join(", ") + '</p>' +
+        '</article>';
+      }).join("") : '<p class="muted" style="margin-top:10px">No saved orders yet. Orders placed while signed in will appear here.</p>') +
+      '</div>';
+    f.innerHTML = '<button type="button" class="btn" id="refreshOrders">Refresh orders</button>' +
+      '<button type="button" class="btn" id="signOutAccount">Sign out</button>' +
+      '<button type="button" class="btn primary" id="closeAccount">Continue shopping</button>';
+    return;
+  }
   if (view === "done"){
     $("#dtitle").textContent = "Order received";
     b.innerHTML = '<div class="ok">' +
@@ -1740,15 +1985,15 @@ function drawer(){
 
   b.innerHTML = '<form id="co" novalidate>' +
     '<label class="field-label" for="f-name">Your name</label>' +
-    '<input class="field" id="f-name" autocomplete="name" placeholder="e.g. Samuel Kamau" value="' + vals.name + '">' +
+    '<input class="field" id="f-name" autocomplete="name" maxlength="100" placeholder="e.g. Samuel Kamau" value="' + vals.name + '">' +
     '<label class="field-label" for="f-phone">Phone number (for courier or pickup updates)</label>' +
-    '<input class="field" id="f-phone" type="tel" autocomplete="tel" placeholder="e.g. 0712 345 678" value="' + vals.phone + '">' +
+    '<input class="field" id="f-phone" type="tel" autocomplete="tel" maxlength="24" placeholder="e.g. 0712 345 678" value="' + vals.phone + '">' +
     '<label class="field-label" for="zone">Delivery region</label>' +
     '<select class="field" id="zone">' + zopts + '</select>' +
     '<label class="field-label" for="f-addr">Town, street, or stage landmark</label>' +
-    '<input class="field" id="f-addr" autocomplete="street-address" placeholder="e.g. Westlands, Ring Rd, near Sarit" value="' + vals.addr + '">' +
+    '<input class="field" id="f-addr" autocomplete="street-address" maxlength="260" placeholder="e.g. Westlands, Ring Rd, near Sarit" value="' + vals.addr + '">' +
     '<label class="field-label" for="f-note">Laptop or motherboard model (optional)</label>' +
-    '<input class="field" id="f-note" placeholder="Helps us double-check fit before packing" value="' + vals.note + '">' +
+    '<input class="field" id="f-note" maxlength="400" placeholder="Helps us double-check fit before packing" value="' + vals.note + '">' +
     '<span class="field-label">How you would like to pay</span>' +
     '<div class="pay">' +
       '<label><input type="radio" name="pay" value="M-Pesa" checked><div><b>M-Pesa</b><span>Pay via M-Pesa Till or STK once we confirm stock.</span></div></label>' +
@@ -1772,7 +2017,7 @@ function foot(){
     '<button type="button" class="btn" id="back">Back to bag</button>';
 }
 
-function place(){
+async function place(){
   var name = $("#f-name").value.trim();
   var phone = $("#f-phone").value.trim();
   var addr = $("#f-addr").value.trim();
@@ -1783,20 +2028,58 @@ function place(){
   else if (phone.replace(/\D/g, "").length < 9) msg = "Please enter a phone number the courier can call on arrival.";
   else if (!addr) msg = "Please enter a town, building, or landmark for delivery.";
   if (msg){ err.textContent = msg; err.hidden = false; return; }
+  if (!currentUser || !currentUser.emailVerified){
+    accountReturnToCheckout = true;
+    view = "account";
+    drawer();
+    return;
+  }
   var z = ZONES[+$("#zone").value] || ZONES[0];
   var pay = document.querySelector('input[name="pay"]:checked').value;
-  lastOrder = {
-    name: name.split(" ")[0],
-    id: "HC-" + Date.now().toString().slice(-6),
-    zone: z.n,
-    eta: String(z.eta || "").toLowerCase(),
-    total: sub() + zoneFee(),
-    pay: pay,
-    note: note
-  };
+  var submitButton = $("#place");
+  submitButton.disabled = true;
+  submitButton.textContent = "Saving order…";
+  var subtotal = sub();
+  var deliveryFee = zoneFee();
+  try {
+    var orderId = await createCustomerOrder({
+      customerName: name,
+      phone: phone,
+      address: addr,
+      items: Object.keys(cart).map(function(id){
+        var p = byId(id);
+        return p ? { name: p.name, sku: p.sku, quantity: cart[id], unitPrice: p.price } : null;
+      }).filter(Boolean),
+      zone: z.n,
+      deliveryFee: deliveryFee,
+      subtotal: subtotal,
+      total: subtotal + deliveryFee,
+      paymentMethod: pay,
+      note: note
+    });
+    lastOrder = {
+      name: name.split(" ")[0],
+      id: orderId,
+      zone: z.n,
+      eta: String(z.eta || "").toLowerCase(),
+      total: subtotal + deliveryFee,
+      pay: pay,
+      note: note
+    };
+  } catch (error) {
+    var orderError = error instanceof Error ? error.message : String(error);
+    err.textContent = "We couldn't save your order. Your bag is unchanged. " + orderError;
+    err.hidden = false;
+    submitButton.disabled = false;
+    submitButton.textContent = "Confirm order";
+    return;
+  }
   cart = {};
   save();
   badge();
+  loadCustomerOrders().then(function(orders){ customerOrders = orders; }).catch(function(error){
+    console.error("Unable to refresh customer orders:", error);
+  });
   view = "done";
   drawer();
 }
@@ -1820,9 +2103,27 @@ function setCategory(nextCat){
 document.addEventListener("click", function(e){
   var deptBtn = e.target.closest("[data-dept]");
   if (deptBtn){
-    var idx = +deptBtn.dataset.dept;
-    setCategory(cat === idx ? -1 : idx);
+    var categories = deptBtn.dataset.dept.split(",").map(Number);
+    var selected = Array.isArray(cat) ? categories.every(function(i){ return cat.indexOf(i) > -1; }) : categories.length === 1 && cat === categories[0];
+    setCategory(selected ? -1 : (categories.length === 1 ? categories[0] : categories));
     $("#catalog").scrollIntoView({behavior:"smooth", block:"start"});
+    return;
+  }
+  var suggestion = e.target.closest("[data-suggest-id]");
+  if (suggestion){
+    var suggestedProduct = byId(suggestion.dataset.suggestId);
+    if (suggestedProduct){
+      $("#q").value = suggestedProduct.name;
+      $("#searchSuggestions").hidden = true;
+      grid();
+      openModal(suggestedProduct.id);
+    }
+    return;
+  }
+  var railControl = e.target.closest("[data-rail-scroll]");
+  if (railControl){
+    var rail = document.getElementById(railControl.dataset.railScroll);
+    if (rail) rail.scrollBy({left: Number(railControl.dataset.direction) * rail.clientWidth * 0.8, behavior:"smooth"});
     return;
   }
   var viewTrigger = e.target.closest("[data-view]");
@@ -1845,8 +2146,36 @@ document.addEventListener("click", function(e){
   if (t.dataset.dec){ change(t.dataset.dec, -1); return; }
   if (t.dataset.rm){ delete cart[t.dataset.rm]; save(); badge(); drawer(); return; }
   if (t.id === "openCart"){ view = count() || view !== "done" ? "cart" : view; drawer(); openDrawer(); return; }
+  if (t.id === "openAccount"){ view = "account"; accountError = ""; drawer(); openDrawer(); return; }
   if (t.id === "closeCart"){ closeDrawer(); return; }
-  if (t.id === "toCheckout"){ view = "checkout"; drawer(); return; }
+  if (t.id === "toCheckout"){
+    if (!currentUser || !currentUser.emailVerified){
+      accountReturnToCheckout = true;
+      view = "account";
+    } else {
+      view = "checkout";
+    }
+    drawer();
+    return;
+  }
+  if (t.id === "signInAccount"){
+    signInCustomer();
+    return;
+  }
+  if (t.id === "signOutAccount"){
+    signOutCustomer();
+    return;
+  }
+  if (t.id === "refreshOrders"){
+    refreshCustomerOrders();
+    return;
+  }
+  if (t.id === "closeAccount"){
+    accountReturnToCheckout = false;
+    view = "cart";
+    drawer();
+    return;
+  }
   if (t.id === "back"){ view = "cart"; drawer(); return; }
   if (t.id === "place"){ place(); return; }
   if (t.id === "again"){ closeDrawer(); return; }
@@ -1858,10 +2187,33 @@ document.addEventListener("click", function(e){
     setTimeout(function(){ t.textContent = oldTxt; }, 900);
     return;
   }
-  if (t.id === "clearSearch" || t.id === "resetFilters"){
+  if (t.id === "clearSearch"){
     $("#q").value = "";
-    setCategory(-1);
+    $("#searchSuggestions").hidden = true;
+    grid();
     $("#q").focus();
+    return;
+  }
+  if (t.id === "resetFilters"){
+    $("#q").value = "";
+    $("#searchSuggestions").hidden = true;
+    ["filterCpu", "filterRam", "filterGpu", "filterMinPrice", "filterMaxPrice"].forEach(function(id){ $("#" + id).value = ""; });
+    currentBrand = "all";
+    renderBrands();
+    setCategory(-1);
+    return;
+  }
+  if (t.id === "clearFilters"){
+    ["filterCpu", "filterRam", "filterGpu", "filterMinPrice", "filterMaxPrice"].forEach(function(id){ $("#" + id).value = ""; });
+    currentBrand = "all";
+    renderBrands();
+    grid();
+    return;
+  }
+  if (t.dataset.galleryIndex !== undefined){
+    var image = $("#galleryMainImage");
+    var galleryImage = modalGalleryImages[Number(t.dataset.galleryIndex)];
+    if (image && galleryImage) image.src = galleryImage;
     return;
   }
   if (t.id === "themeToggle"){
@@ -1880,6 +2232,13 @@ document.addEventListener("keydown", function(e){
     e.preventDefault();
     openModal(e.target.dataset.view);
   }
+  if (e.key === "Enter" && e.target.id === "q" && !$("#searchSuggestions").hidden){
+    var firstSuggestion = $("#searchSuggestions [data-suggest-id]");
+    if (firstSuggestion){
+      e.preventDefault();
+      firstSuggestion.click();
+    }
+  }
 });
 
 $("#shade").addEventListener("click", function(){
@@ -1887,15 +2246,83 @@ $("#shade").addEventListener("click", function(){
   closeDrawer();
 });
 document.addEventListener("change", function(e){ if (e.target.id === "zone") foot(); });
-$("#q").addEventListener("input", grid);
+$("#q").addEventListener("input", function(){ renderSuggestions(); grid(); });
+["filterCpu", "filterRam", "filterGpu", "filterMinPrice", "filterMaxPrice"].forEach(function(id){
+  $("#" + id).addEventListener("input", grid);
+});
 $("#sort").addEventListener("change", grid);
+$("#compatForm").addEventListener("submit", function(e){ e.preventDefault(); checkCompatibility(); });
+
+async function signInCustomer(){
+  accountError = "";
+  try {
+    var credential = await signInWithGoogle();
+    currentUser = credential.user;
+    if (!currentUser.emailVerified) throw new Error("Use a verified Google account to save and track orders.");
+    customerOrders = await loadCustomerOrders();
+    if (accountReturnToCheckout){
+      accountReturnToCheckout = false;
+      view = "checkout";
+    }
+    drawer();
+  } catch (error) {
+    accountError = error instanceof Error ? error.message : String(error);
+    drawer();
+  }
+}
+
+async function signOutCustomer(){
+  try {
+    await logOut();
+    currentUser = null;
+    customerOrders = [];
+    accountReturnToCheckout = false;
+    view = "account";
+    drawer();
+  } catch (error) {
+    accountError = error instanceof Error ? error.message : String(error);
+    drawer();
+  }
+}
+
+async function refreshCustomerOrders(){
+  accountError = "";
+  try {
+    customerOrders = await loadCustomerOrders();
+  } catch (error) {
+    accountError = error instanceof Error ? error.message : String(error);
+  }
+  drawer();
+}
 
 renderDepartments();
 tabs();
 renderBrands();
 grid();
+renderRails();
 badge();
 drawer();
+
+subscribeAuth(function(user){
+  currentUser = user;
+  var accountButton = $("#openAccount");
+  if (accountButton) accountButton.textContent = user ? "My account" : "Account";
+  if (user && user.emailVerified){
+    loadCustomerOrders().then(function(orders){
+      customerOrders = orders;
+      if (view === "account") drawer();
+    }).catch(function(error){
+      accountError = error instanceof Error ? error.message : String(error);
+      if (view === "account") drawer();
+    });
+  } else {
+    customerOrders = [];
+  }
+  if (view === "account") drawer();
+}).catch(function(error){
+  accountError = error instanceof Error ? error.message : String(error);
+  console.error("Unable to initialize customer account:", error);
+});
 
 // Hydrate storefront with live Firestore siteContent and products
 loadPublicStorefrontData().then(function(data){
@@ -1906,6 +2333,7 @@ loadPublicStorefrontData().then(function(data){
     tabs();
     renderBrands();
     grid();
+    renderRails();
     badge();
     drawer();
   }

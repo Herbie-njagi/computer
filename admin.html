@@ -577,6 +577,7 @@ tr:last-child td{border-bottom:none}
 
     <nav class="tabs-nav" id="adminNav" role="tablist" aria-label="Admin sections" hidden>
       <button type="button" class="tab-btn" role="tab" data-tab="products" aria-selected="true">Products &amp; Pricing</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="orders" aria-selected="false">Orders &amp; Tracking</button>
       <button type="button" class="tab-btn" role="tab" data-tab="content" aria-selected="false">Site Content</button>
       <button type="button" class="tab-btn" role="tab" data-tab="store" aria-selected="false">Contact &amp; Delivery</button>
       <button type="button" class="tab-btn" role="tab" data-tab="logo" aria-selected="false">Brand Logo</button>
@@ -683,6 +684,24 @@ tr:last-child td{border-bottom:none}
           </tr>
         </thead>
         <tbody id="prodTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-orders" hidden>
+    <div class="page-head">
+      <div>
+        <h1>Orders &amp; Tracking</h1>
+        <p>Update order status and courier references. Customers see these changes in their account dashboard.</p>
+      </div>
+      <button type="button" class="btn" id="refreshOrders">Refresh orders</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Order</th><th>Customer &amp; delivery</th><th>Items</th><th>Total</th><th>Tracking update</th></tr>
+        </thead>
+        <tbody id="adminOrderRows"></tbody>
       </table>
     </div>
   </section>
@@ -910,6 +929,8 @@ tr:last-child td{border-bottom:none}
                 <button type="button" class="btn ghost" id="p-clear-img" hidden>Remove photo</button>
               </div>
               <input class="field" id="p-imageUrl" maxlength="500" placeholder="Or paste an image URL (https://...)">
+              <label for="p-galleryUrls" style="display:block;margin-top:8px">Additional gallery images (up to 4, one URL per line)</label>
+              <textarea class="field" id="p-galleryUrls" maxlength="2500" rows="3" placeholder="https://..."></textarea>
             </div>
           </div>
         </div>
@@ -970,6 +991,8 @@ import {
   logOut,
   checkIsAdmin,
   loadAdminPortalData,
+  loadAdminOrders,
+  updateCustomerOrder,
   saveProduct,
   removeProduct,
   saveSiteContent,
@@ -983,6 +1006,7 @@ const $ = (s) => document.querySelector(s);
 let currentUser = null;
 let siteData = { ...DEFAULT_SITE_CONTENT };
 let products = [];
+let orders = [];
 let editingProductId = null;
 let pendingDeleteId = null;
 
@@ -1040,7 +1064,7 @@ function switchTab(name) {
   document.querySelectorAll('#adminNav .tab-btn').forEach((btn) => {
     btn.setAttribute('aria-selected', String(btn.dataset.tab === name));
   });
-  ['products', 'content', 'store', 'logo'].forEach((t) => {
+  ['products', 'orders', 'content', 'store', 'logo'].forEach((t) => {
     $(`#tab-${t}`).hidden = t !== name;
   });
 }
@@ -1131,6 +1155,45 @@ function renderProducts() {
   }).join('');
 }
 
+const ORDER_STATUSES = ['Received', 'Confirmed', 'Preparing', 'Dispatched', 'Delivered', 'Cancelled'];
+
+function renderOrders() {
+  const body = $('#adminOrderRows');
+  if (!orders.length) {
+    body.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--muted)">No customer orders yet.</td></tr>';
+    return;
+  }
+  body.innerHTML = orders.map((order) => {
+    const date = order.createdAt?.toDate ? order.createdAt.toDate().toLocaleString('en-KE') : 'Recently placed';
+    const items = Array.isArray(order.items)
+      ? order.items.map((item) => `${esc(item?.name || 'Product')} × ${esc(item?.quantity || 1)}`).join('<br>')
+      : '';
+    const statusOptions = ORDER_STATUSES.map((status) =>
+      `<option value="${status}"${order.status === status ? ' selected' : ''}>${status}</option>`
+    ).join('');
+    return `<tr>
+      <td><strong class="mono">${esc(order.id)}</strong><div class="muted">${esc(date)}</div></td>
+      <td>${esc(order.customerName)}<div class="muted">${esc(order.phone)}</div><div class="muted">${esc(order.address)}</div></td>
+      <td>${items}</td>
+      <td class="num">${kes(order.total)}</td>
+      <td>
+        <select class="field" data-order-status aria-label="Status for order ${esc(order.id)}">${statusOptions}</select>
+        <input class="field" data-order-tracking maxlength="80" placeholder="Courier reference" value="${esc(order.trackingNumber || '')}" aria-label="Tracking number for order ${esc(order.id)}">
+        <button type="button" class="btn primary js-save-order" data-order-id="${esc(order.id)}" style="margin-top:6px">Save update</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+async function refreshAdminOrders() {
+  try {
+    orders = await loadAdminOrders();
+    renderOrders();
+  } catch (err) {
+    showErr(err.message || 'Could not load customer orders.');
+  }
+}
+
 /* Populate CMS & Store forms */
 const CONTENT_FIELDS = [
   'brandTagline',
@@ -1184,6 +1247,7 @@ async function refreshWorkspace() {
     $('#seedBanner').hidden = data.hasSiteDoc || products.length > 0;
     populateForms();
     renderProducts();
+    await refreshAdminOrders();
   } catch (err) {
     showErr(err.message || 'Could not load store records.');
   }
@@ -1215,6 +1279,9 @@ function openProductModal(prod = null) {
   $('#p-price').value = prod ? String(prod.price) : '';
   $('#p-stock').value = prod ? String(prod.stock) : '10';
   $('#p-imageUrl').value = prod && prod.imageUrl ? prod.imageUrl : '';
+  $('#p-galleryUrls').value = prod && Array.isArray(prod.imageUrls)
+    ? prod.imageUrls.filter((url) => url !== prod.imageUrl).join('\n')
+    : '';
   $('#p-image-file').value = '';
   syncImagePreview($('#p-imageUrl').value);
   $('#p-icon').value = prod ? prod.iconType : 'dimm';
@@ -1288,6 +1355,7 @@ $('#productForm').addEventListener('submit', async (e) => {
       price: Number($('#p-price').value),
       stock: Number($('#p-stock').value),
       imageUrl: $('#p-imageUrl').value,
+      imageUrls: $('#p-galleryUrls').value.split(/\r?\n/).map((url) => url.trim()).filter(Boolean),
       iconType: $('#p-icon').value,
       spec: $('#p-spec').value,
       note: $('#p-note').value,
@@ -1365,6 +1433,24 @@ $('#prodTableBody').addEventListener('click', async (e) => {
 
 $('#adminSearch').addEventListener('input', renderProducts);
 $('#adminCatFilter').addEventListener('change', renderProducts);
+$('#refreshOrders').addEventListener('click', refreshAdminOrders);
+$('#adminOrderRows').addEventListener('click', async (e) => {
+  const button = e.target.closest('.js-save-order');
+  if (!button) return;
+  const row = button.closest('tr');
+  const status = row.querySelector('[data-order-status]').value;
+  const trackingNumber = row.querySelector('[data-order-tracking]').value;
+  button.disabled = true;
+  try {
+    await updateCustomerOrder(button.dataset.orderId, status, trackingNumber);
+    await refreshAdminOrders();
+    showOk(`Tracking updated for order ${button.dataset.orderId}.`);
+  } catch (err) {
+    showErr(err.message || 'Could not update order tracking.');
+  } finally {
+    button.disabled = false;
+  }
+});
 
 /* Save site content & store settings */
 async function handleSiteSave(e) {

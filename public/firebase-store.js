@@ -16,6 +16,7 @@ import {
   setDoc,
   updateDoc,
   deleteDoc,
+  deleteField,
   query,
   where,
   limit,
@@ -86,7 +87,8 @@ export const BLUEPRINT_LIMITS = {
     price: { min: 0, max: 10000000 },
     stock: { min: 0, max: 100000 },
     sortOrder: { min: 0, max: 100000 },
-    imageUrl: { min: 0, max: 500, pattern: /^(|https?:\/\/[^\s]+|\/src\/assets\/images\/[A-Za-z0-9_./\-]+)$/ }
+    imageUrl: { min: 0, max: 500, pattern: /^(|https?:\/\/[^\s]+|\/src\/assets\/images\/[A-Za-z0-9_./\-]+)$/ },
+    imageUrls: { max: 5 }
   },
   siteContent: {
     brandTagline: 100,
@@ -336,6 +338,92 @@ export async function loadPublicStorefrontData() {
   };
 }
 
+export async function createCustomerOrder(order) {
+  const { auth, db } = await getFirebaseClient();
+  const user = auth.currentUser;
+  if (!user || !user.emailVerified) {
+    throw new Error('Sign in with a verified account to save and track your order.');
+  }
+  const orderRef = doc(collection(db, 'orders'));
+  const payload = {
+    ...order,
+    customerId: user.uid,
+    status: 'Received',
+    createdAt: serverTimestamp()
+  };
+  try {
+    await setDoc(orderRef, payload);
+    return orderRef.id;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, `orders/${orderRef.id}`);
+  }
+}
+
+export async function loadCustomerOrders() {
+  const { auth, db } = await getFirebaseClient();
+  const user = auth.currentUser;
+  if (!user || !user.emailVerified) {
+    throw new Error('Sign in with a verified account to view your orders.');
+  }
+  try {
+    const ordersQuery = query(
+      collection(db, 'orders'),
+      where('customerId', '==', user.uid),
+      limit(50)
+    );
+    const snapshot = await getDocs(ordersQuery);
+    return snapshot.docs
+      .map((orderDoc) => ({ id: orderDoc.id, ...orderDoc.data() }))
+      .sort((a, b) => {
+        const timeA = a.createdAt?.toMillis?.() || 0;
+        const timeB = b.createdAt?.toMillis?.() || 0;
+        return timeB - timeA;
+      });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, 'orders');
+  }
+}
+
+export async function loadAdminOrders() {
+  const { db } = await getFirebaseClient();
+  try {
+    const snapshot = await getDocs(query(collection(db, 'orders'), limit(100)));
+    return snapshot.docs
+      .map((orderDoc) => ({ id: orderDoc.id, ...orderDoc.data() }))
+      .sort((a, b) => {
+        const timeA = a.createdAt?.toMillis?.() || 0;
+        const timeB = b.createdAt?.toMillis?.() || 0;
+        return timeB - timeA;
+      });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, 'orders');
+  }
+}
+
+export async function updateCustomerOrder(orderId, status, trackingNumber) {
+  const { auth, db } = await getFirebaseClient();
+  if (!(await checkIsAdmin(auth.currentUser))) {
+    throw new Error('Admin permission required to update order tracking.');
+  }
+  const allowedStatuses = ['Received', 'Confirmed', 'Preparing', 'Dispatched', 'Delivered', 'Cancelled'];
+  if (!allowedStatuses.includes(status)) {
+    throw new Error('Choose a valid order status.');
+  }
+  const payload = { status, updatedAt: serverTimestamp() };
+  const tracking = String(trackingNumber || '').trim();
+  if (tracking) {
+    if (tracking.length > 80) throw new Error('Tracking number must be 80 characters or fewer.');
+    payload.trackingNumber = tracking;
+  } else {
+    payload.trackingNumber = deleteField();
+  }
+  try {
+    await updateDoc(doc(db, 'orders', orderId), payload);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, `orders/${orderId}`);
+  }
+}
+
 export async function loadAdminPortalData() {
   const { db } = await getFirebaseClient();
   let siteContent = null;
@@ -464,6 +552,9 @@ export function sanitizeProductPayload(raw, uid) {
   const stock = Math.max(L.stock.min, Math.min(L.stock.max, Math.trunc(Number(raw.stock) || 0)));
   const iconType = ICON_TYPES.includes(raw.iconType) ? raw.iconType : 'dimm';
   const imageUrl = String(raw.imageUrl || '').trim().slice(0, L.imageUrl.max);
+  const additionalImageUrls = Array.isArray(raw.imageUrls)
+    ? raw.imageUrls.map((url) => String(url || '').trim().slice(0, L.imageUrl.max)).filter(Boolean)
+    : [];
   const note = String(raw.note || '').trim().slice(0, L.note.max);
   const box = String(raw.box || '').trim().slice(0, L.box.max);
   const active = Boolean(raw.active);
@@ -477,6 +568,16 @@ export function sanitizeProductPayload(raw, uid) {
   if (imageUrl && !L.imageUrl.pattern.test(imageUrl)) {
     throw new Error('Product image must be a valid https:// image link or uploaded shop image.');
   }
+  if (additionalImageUrls.length > L.imageUrls.max) {
+    throw new Error(`A product can have up to ${L.imageUrls.max} gallery images.`);
+  }
+  if (additionalImageUrls.some((url) => !L.imageUrl.pattern.test(url))) {
+    throw new Error('Every gallery image must be a valid https:// image link or uploaded shop image.');
+  }
+  const imageUrls = Array.from(new Set([imageUrl, ...additionalImageUrls].filter(Boolean)));
+  if (imageUrls.length > L.imageUrls.max) {
+    throw new Error(`A product can have up to ${L.imageUrls.max} gallery images, including the primary photo.`);
+  }
 
   return {
     name,
@@ -486,7 +587,8 @@ export function sanitizeProductPayload(raw, uid) {
     sku,
     stock,
     iconType,
-    imageUrl,
+    imageUrl: imageUrl || imageUrls[0] || '',
+    imageUrls,
     note,
     box,
     active,

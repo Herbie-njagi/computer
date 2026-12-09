@@ -75,6 +75,16 @@
           "pattern": "^(|https?://[^\\s]+|/src/assets/images/[A-Za-z0-9_./\\-]+)$",
           "description": "Optional product photo URL or uploaded shop image path."
         },
+        "imageUrls": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^(|https?://[^\\s]+|/src/assets/images/[A-Za-z0-9_./\\-]+)$"
+          },
+          "description": "Optional high-resolution image gallery URLs, including the primary product photo."
+        },
         "note": {
           "type": "string",
           "minLength": 0,

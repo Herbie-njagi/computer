@@ -59,6 +59,23 @@ service cloud.firestore {
         url.matches('^(|https?://[^\\s]+|/src/assets/images/[A-Za-z0-9_./\\-]+)$');
     }
 
+    function isValidGalleryImageUrl(url) {
+      return url is string && url.size() >= 1 && isValidImageUrl(url);
+    }
+
+    function validImageAt(images, index) {
+      return images.size() <= index || isValidGalleryImageUrl(images[index]);
+    }
+
+    function isValidImageList(images) {
+      return images is list && images.size() <= 5 &&
+        validImageAt(images, 0) &&
+        validImageAt(images, 1) &&
+        validImageAt(images, 2) &&
+        validImageAt(images, 3) &&
+        validImageAt(images, 4);
+    }
+
     // --- Validation Blueprints ---
     function isValidProduct(data) {
       return data.keys().hasAll([
@@ -67,7 +84,7 @@ service cloud.firestore {
         ]) &&
         data.keys().hasOnly([
           'name', 'category', 'price', 'spec', 'sku', 'stock', 'iconType',
-          'imageUrl', 'note', 'box', 'active', 'sortOrder', 'createdAt', 'updatedAt', 'updatedBy'
+          'imageUrl', 'imageUrls', 'note', 'box', 'active', 'sortOrder', 'createdAt', 'updatedAt', 'updatedBy'
         ]) &&
         validStr(data.name, 2, 140) &&
         data.category is int && data.category >= 0 && data.category <= 3 &&
@@ -77,6 +94,7 @@ service cloud.firestore {
         data.stock is int && data.stock >= 0 && data.stock <= 100000 &&
         isValidIconType(data.iconType) &&
         (!('imageUrl' in data) || isValidImageUrl(data.imageUrl)) &&
+        (!('imageUrls' in data) || isValidImageList(data.imageUrls)) &&
         validStr(data.note, 0, 400) &&
         validStr(data.box, 0, 300) &&
         data.active is bool &&
@@ -200,6 +218,32 @@ service cloud.firestore {
         data.addedBy.matches('^[a-zA-Z0-9_\\-]+$') && data.addedBy == request.auth.uid;
     }
 
+    function isValidCustomerOrder(data) {
+      return data.keys().hasAll([
+          'customerId', 'customerName', 'phone', 'address', 'items',
+          'zone', 'deliveryFee', 'subtotal', 'total', 'paymentMethod',
+          'note', 'status', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'customerId', 'customerName', 'phone', 'address', 'items',
+          'zone', 'deliveryFee', 'subtotal', 'total', 'paymentMethod',
+          'note', 'status', 'createdAt'
+        ]) &&
+        data.customerId == request.auth.uid &&
+        validStr(data.customerName, 1, 100) &&
+        validStr(data.phone, 9, 24) &&
+        validStr(data.address, 2, 260) &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 100 &&
+        validStr(data.zone, 2, 100) &&
+        data.deliveryFee is number && data.deliveryFee >= 0 && data.deliveryFee <= 100000 &&
+        data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 100000000 &&
+        data.total is number && data.total == data.subtotal + data.deliveryFee &&
+        data.paymentMethod in ['M-Pesa', 'Card', 'Cash on delivery'] &&
+        validStr(data.note, 0, 400) &&
+        data.status == 'Received' &&
+        data.createdAt == request.time;
+    }
+
     // --- Collection Rules ---
     match /products/{productId} {
       allow get: if isValidId(productId) && ((resource != null && existing().active == true) || isAdmin());
@@ -219,7 +263,7 @@ service cloud.firestore {
         incoming().updatedAt == request.time &&
         incoming().diff(existing()).affectedKeys().hasOnly([
           'name', 'category', 'price', 'spec', 'sku', 'stock',
-          'iconType', 'imageUrl', 'note', 'box', 'active', 'sortOrder', 'updatedAt', 'updatedBy'
+          'iconType', 'imageUrl', 'imageUrls', 'note', 'box', 'active', 'sortOrder', 'updatedAt', 'updatedBy'
         ]) &&
         isAdmin();
 
@@ -276,6 +320,24 @@ service cloud.firestore {
         incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'role']);
 
       allow delete: if isBootstrappedAdmin() && isValidId(userId);
+    }
+
+    match /orders/{orderId} {
+      allow get, list: if isVerifiedUser() &&
+        (resource.data.customerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedUser() &&
+        isValidId(orderId) &&
+        isValidCustomerOrder(incoming());
+
+      allow update: if isVerifiedUser() &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'trackingNumber', 'updatedAt']) &&
+        incoming().status in ['Received', 'Confirmed', 'Preparing', 'Dispatched', 'Delivered', 'Cancelled'] &&
+        incoming().updatedAt == request.time &&
+        (!('trackingNumber' in incoming()) || validStr(incoming().trackingNumber, 1, 80));
+
+      allow delete: if false;
     }
   }
 }
