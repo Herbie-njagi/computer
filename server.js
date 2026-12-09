@@ -195,7 +195,7 @@ app.use((err, _req, res, _next) => {
 
 if (require.main === module) {
   app.listen(PORT, HOST, () => {
-    console.log(`Herbie Computer Spares and Repair listening on http://${HOST}:${PORT}`);
+    console.log(`compfiti Computer Spares and Repair listening on http://${HOST}:${PORT}`);
   });
 }
 
