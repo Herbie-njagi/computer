@@ -1,49 +1,9 @@
 {
-  "version": 2,
-  "builds": [
+  "cleanUrls": true,
+  "rewrites": [
     {
-      "src": "server.js",
-      "use": "@vercel/node",
-      "config": {
-        "includeFiles": [
-          "bytebay-parts/**",
-          "src/**",
-          "public/**",
-          "firebase-applet-config.json",
-          "*.html",
-          "*.js"
-        ]
-      }
-    }
-  ],
-  "routes": [
-    {
-      "src": "/src/assets/images/(.*)",
-      "dest": "/src/assets/images/$1"
-    },
-    {
-      "src": "/admin",
-      "dest": "/admin.html"
-    },
-    {
-      "src": "/firebase-applet-config.json",
-      "dest": "/firebase-applet-config.json"
-    },
-    {
-      "src": "/firebase-store.js",
-      "dest": "/firebase-store.js"
-    },
-    {
-      "src": "/index.html",
-      "dest": "/index.html"
-    },
-    {
-      "src": "/api/(.*)",
-      "dest": "/server.js"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/server.js"
+      "source": "/admin",
+      "destination": "/admin.html"
     }
   ]
 }
