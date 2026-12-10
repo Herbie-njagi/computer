@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>compfiti Computers — Laptops &amp; Desktop PCs in Nairobi</title>
 <meta name="description" content="Shop laptops and desktop computers at compfiti Kenya. Delivery available across Kenya.">
 <meta property="og:title" content="compfiti Computers — Laptops &amp; Desktop PCs in Nairobi">
@@ -33,47 +34,7 @@
   --f-body:'Times New Roman',Times,Georgia,serif;
   --f-mono:'IBM Plex Mono',ui-monospace,monospace;
   --ease:cubic-bezier(0.16,1,0.3,1);
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0f1218;
-    --surface:#171b24;
-    --surface-alt:#1f2531;
-    --ink:#eef1f6;
-    --muted:#9ea6b5;
-    --line:#2b3242;
-    --accent:#6c95eb;
-    --accent-hover:#85a8f0;
-    --accent-ink:#0b1324;
-    --tint:#1b2438;
-    --copper:#e89149;
-    --copper-ink:#241103;
-    --copper-bg:#2b1e12;
-    --warn:#f0a85b;
-    --warn-bg:#2d2110;
-    --danger:#ff8b85;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0f1218;
-  --surface:#171b24;
-  --surface-alt:#1f2531;
-  --ink:#eef1f6;
-  --muted:#9ea6b5;
-  --line:#2b3242;
-  --accent:#6c95eb;
-  --accent-hover:#85a8f0;
-  --accent-ink:#0b1324;
-  --tint:#1b2438;
-  --copper:#e89149;
-  --copper-ink:#241103;
-  --copper-bg:#2b1e12;
-  --warn:#f0a85b;
-  --warn-bg:#2d2110;
-  --danger:#ff8b85;
-  color-scheme:dark;
+  color-scheme:light only;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -370,26 +331,6 @@ header.top{
   object-fit:contain;
   background:transparent;
   mix-blend-mode:multiply;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .hero-media{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:12px;
-  }
-  :root:not([data-theme="light"]) .hero-media .site-hero-image{
-    mix-blend-mode:normal;
-  }
-}
-:root[data-theme="dark"] .hero-media{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:12px;
-}
-:root[data-theme="dark"] .hero-media .site-hero-image{
-  mix-blend-mode:normal;
 }
 .media-frame .device-art{
   position:absolute;
