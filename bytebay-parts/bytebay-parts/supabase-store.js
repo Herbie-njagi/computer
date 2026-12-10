@@ -166,7 +166,7 @@ export const DEFAULT_SITE_CONTENT = {
   shopHours: 'Monday to Saturday, 8:30am – 6:00pm EAT. Closed Sundays and public holidays.',
   phone: '0705319250',
   email: 'herbiecomp@gmail.com',
-  deliverySummary: 'Nairobi & environs: KES 250 (same day or next morning). Mombasa, Kisumu, Nakuru & Eldoret: KES 450 (1–2 days). Other counties: KES 700 (2–4 days). Free delivery on orders over KES 15,000.',
+  deliverySummary: 'Contact the seller for the delivery and payment. Reach out to the seller directly via call/whatsapp',
   freeDeliveryOver: 15000,
   zone1Name: 'Nairobi and environs',
   zone1Fee: 250,
@@ -192,6 +192,8 @@ const STOREFRONT_COPY_FIELDS = [
 ];
 const LEGACY_STORE_COPY = /\b(?:spare\s+parts?|parts?|repairs?|workshop|components?|accessories|upgrades?|compatibility|checkout|ram|ssd|chargers?|batter(?:y|ies)|screens?)\b/i;
 
+const LEGACY_DELIVERY_SUMMARY = /Nairobi\s*&\s*environs:\s*KES\s*250/i;
+
 function normalizeSiteContent(raw) {
   const content = { ...DEFAULT_SITE_CONTENT, ...raw };
   STOREFRONT_COPY_FIELDS.forEach((key) => {
@@ -199,6 +201,9 @@ function normalizeSiteContent(raw) {
       content[key] = DEFAULT_SITE_CONTENT[key];
     }
   });
+  if (LEGACY_DELIVERY_SUMMARY.test(String(content.deliverySummary || ''))) {
+    content.deliverySummary = DEFAULT_SITE_CONTENT.deliverySummary;
+  }
   return content;
 }
 

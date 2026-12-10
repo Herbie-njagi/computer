@@ -60,7 +60,7 @@ app.use((err, _req, res, _next) => {
 
 if (require.main === module) {
   app.listen(PORT, HOST, () => {
-    console.log(`compfiti Laptops & Computers listening on http://${HOST}:${PORT}`);
+    console.log(`compfiti Kenya listening on http://${HOST}:${PORT}`);
   });
 }
 

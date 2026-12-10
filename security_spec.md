@@ -1,4 +1,4 @@
-# Security Specification — compfiti Laptops & Computers
+# Security Specification — compfiti Kenya
 
 ## Supabase Data Invariants
 
