@@ -130,6 +130,7 @@ header.top{
   height:35px;
   flex-shrink:0;
   display:block;
+  object-fit:contain;
 }
 .brand-wordmark{
   display:flex;
@@ -352,6 +353,18 @@ header.top{
   width:100%;
   height:100%;
   object-fit:cover;
+}
+.hero-media{
+  min-height:300px;
+  display:grid;
+  place-items:center;
+}
+.hero-media .site-hero-image{
+  display:block;
+  width:100%;
+  max-height:440px;
+  height:auto;
+  object-fit:contain;
 }
 .media-frame .device-art{
   position:absolute;
@@ -765,14 +778,34 @@ section.band{
 .product-rail .card{scroll-snap-align:start}
 .marketplace-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:20px;
 }
 .community-card img{
   width:100%;
   aspect-ratio:4/3;
-  object-fit:cover;
+  object-fit:contain;
   display:block;
+}
+.community-photo-button{
+  position:relative;
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:zoom-in;
+}
+.community-photo-count{
+  position:absolute;
+  right:10px;
+  bottom:10px;
+  padding:5px 8px;
+  border-radius:999px;
+  background:rgba(0,0,0,.72);
+  color:#fff;
+  font-size:12px;
+  line-height:1.2;
 }
 .community-card .card-body{gap:10px}
 .community-contact{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
@@ -819,6 +852,7 @@ section.band{
   padding:22px;
 }
 .gallery-main img{max-height:300px;width:100%;object-fit:contain}
+#listingGalleryVisual .gallery-main img{max-height:460px}
 .gallery-thumbs{display:flex;gap:8px;padding:0 18px 18px}
 .gallery-thumb{
   width:58px;height:58px;padding:5px;
@@ -1189,6 +1223,7 @@ aside.drawer.open{transform:translateX(0)}
   .hero-split,.buying-guide-split{grid-template-columns:1fr}
   .dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .marketplace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .guide-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr}
   .trust-strip{grid-template-columns:repeat(2,1fr)}
@@ -1199,6 +1234,7 @@ aside.drawer.open{transform:translateX(0)}
 @media (max-width:680px){
   .bar{gap:12px}
   .grid,.dept-grid{grid-template-columns:1fr}
+  .marketplace-grid{grid-template-columns:1fr}
   .trust-strip{grid-template-columns:1fr}
   .trust-item + .trust-item{padding-left:0;border-left:none;border-top:1px solid var(--line)}
   .bench-points{grid-template-columns:1fr}
@@ -1241,7 +1277,8 @@ aside.drawer.open{transform:translateX(0)}
         <!-- Open-end wrench + sweeping crescent swoosh -->
         <path d="M25.5 27C28.5 28.2 31 31.5 30.8 35.8C30.7 37.3 31.2 38.8 32.3 40.1C48.5 59.5 76 77.5 96.5 71C100.5 69.7 103 67.5 104 64.5C105.2 71.5 100 78.5 90.5 79.5C72 81.5 47 64.5 27.2 43.2C25.8 41.7 24.3 41.2 22.4 41.2C17.8 41.2 13.8 37.8 13.2 33.2C12.9 30.8 13.6 28.4 15.1 26.7L18.4 31.8L24.2 31.2L25.5 27Z" fill="var(--copper)"/>
       </svg>
-      <svg class="brand-mark" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+      <img class="brand-mark js-site-logo" data-fallback="defaultHeaderLogo" alt="compfiti Computers logo" hidden referrerpolicy="no-referrer">
+      <svg class="brand-mark" id="defaultHeaderLogo" viewBox="0 0 120 90" fill="none" aria-hidden="true">
         <rect x="30" y="10" width="60" height="43" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
         <circle cx="60" cy="49" r="1.8" fill="var(--copper)"/>
         <path d="M18 61h84l-8 11H26z" fill="var(--accent)"/>
@@ -1298,17 +1335,8 @@ aside.drawer.open{transform:translateX(0)}
             <a href="#shopping-guide" class="text-link" id="cmsHeroSecondaryCta">Contact our team</a>
           </div>
         </div>
-        <div class="media-frame">
-          <svg class="device-art" viewBox="0 0 640 420" fill="none" aria-label="Laptop and desktop computer">
-            <rect x="44" y="46" width="360" height="250" rx="14" stroke="currentColor" stroke-width="14"/>
-            <path d="M22 326h404l-34 34H58z" fill="currentColor"/>
-            <rect x="448" y="88" width="150" height="206" rx="12" stroke="currentColor" stroke-width="14"/>
-            <path d="M485 324h76M523 294v30" stroke="currentColor" stroke-width="14" stroke-linecap="round"/>
-            <circle cx="523" cy="254" r="8" fill="var(--copper)"/>
-          </svg>
-          <div class="media-fallback">
-            <span>Laptops &amp; desktop computers &middot; Nairobi</span>
-          </div>
+        <div class="hero-media">
+          <img class="site-hero-image" id="cmsHeroImage" alt="Laptop and desktop computers" hidden referrerpolicy="no-referrer">
         </div>
       </div>
 
@@ -1518,7 +1546,8 @@ aside.drawer.open{transform:translateX(0)}
             <path d="M27 42.5C46 64 78 82 103 65" stroke="var(--bg)" stroke-width="6.5" stroke-linecap="round"/>
             <path d="M25.5 27C28.5 28.2 31 31.5 30.8 35.8C30.7 37.3 31.2 38.8 32.3 40.1C48.5 59.5 76 77.5 96.5 71C100.5 69.7 103 67.5 104 64.5C105.2 71.5 100 78.5 90.5 79.5C72 81.5 47 64.5 27.2 43.2C25.8 41.7 24.3 41.2 22.4 41.2C17.8 41.2 13.8 37.8 13.2 33.2C12.9 30.8 13.6 28.4 15.1 26.7L18.4 31.8L24.2 31.2L25.5 27Z" fill="var(--copper)"/>
           </svg>
-          <svg width="64" height="48" viewBox="0 0 120 90" fill="none" aria-hidden="true" style="flex-shrink:0">
+          <img class="js-site-logo" data-fallback="defaultFooterLogo" width="64" height="48" alt="compfiti Computers logo" hidden referrerpolicy="no-referrer" style="flex-shrink:0;object-fit:contain">
+          <svg id="defaultFooterLogo" width="64" height="48" viewBox="0 0 120 90" fill="none" aria-hidden="true" style="flex-shrink:0">
             <rect x="30" y="10" width="60" height="43" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
             <circle cx="60" cy="49" r="1.8" fill="var(--copper)"/>
             <path d="M18 61h84l-8 11H26z" fill="var(--accent)"/>
@@ -1593,6 +1622,26 @@ aside.drawer.open{transform:translateX(0)}
   </div>
 </div>
 
+<div class="modal" id="listingGalleryModal" role="dialog" aria-modal="true" aria-labelledby="listingGalleryTitle" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-visual modal-gallery" id="listingGalleryVisual"></div>
+    <div class="modal-body">
+      <div class="modal-head">
+        <div>
+          <div class="muted" id="listingGalleryType"></div>
+          <h3 id="listingGalleryTitle" style="font-size:20px;margin-top:2px"></h3>
+        </div>
+        <button type="button" class="btn ghost" id="closeListingGallery" aria-label="Close listing photos">Close</button>
+      </div>
+      <p class="human-note" id="listingGallerySpecs"></p>
+      <div class="modal-foot">
+        <span class="price" id="listingGalleryPrice" style="font-size:18px"></span>
+        <div class="community-contact" id="listingGalleryContact"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script type="module">
 import {
   CATS,
@@ -1627,6 +1676,7 @@ var cat = -1;
 var view = "cart";
 var modalProductId = null;
 var modalGalleryImages = [];
+var listingGalleryImages = [];
 var currentUser = null;
 var sellerListings = [];
 var marketplaceError = "";
@@ -1710,8 +1760,38 @@ function applyTheme(t){
 }
 applyTheme(currentTheme());
 
+function applyManagedImage(image, url){
+  var fallback = document.getElementById(image.dataset.fallback);
+  var showFallback = function(){
+    image.hidden = true;
+    if (fallback) fallback.hidden = false;
+  };
+  var showImage = function(){
+    image.hidden = false;
+    if (fallback) fallback.hidden = true;
+  };
+  if (!isSafeProductImageUrl(url)){
+    image.removeAttribute("src");
+    showFallback();
+    return;
+  }
+  image.onload = showImage;
+  image.onerror = showFallback;
+  image.src = url;
+  image.hidden = false;
+  if (fallback) fallback.hidden = true;
+  if (image.complete){
+    if (image.naturalWidth > 0) showImage();
+    else showFallback();
+  }
+}
+
 function applySiteContent(c){
   siteContent = { ...DEFAULT_SITE_CONTENT, ...c };
+  applyManagedImage($("#cmsHeroImage"), siteContent.heroImageUrl);
+  document.querySelectorAll(".js-site-logo").forEach(function(image){
+    applyManagedImage(image, siteContent.brandLogoUrl);
+  });
 
   var setText = function(id, val){
     var el = $(id);
@@ -1858,10 +1938,14 @@ function renderMarketplace(){
     marketplace.innerHTML = '<div class="empty"><p>No community computer listings are available yet.</p></div>';
     return;
   }
-  marketplace.innerHTML = sellerListings.map(function(listing){
+  marketplace.innerHTML = sellerListings.map(function(listing, index){
     var type = listing.computerType === "desktop" ? "Desktop computer" : "Laptop";
-    var image = isSafeProductImageUrl(listing.imageUrl)
-      ? '<img src="' + esc(listing.imageUrl) + '" alt="' + esc(listing.title) + '" loading="lazy" referrerpolicy="no-referrer">'
+    var imageUrls = (Array.isArray(listing.imageUrls) && listing.imageUrls.length ? listing.imageUrls : [listing.imageUrl])
+      .filter(isSafeProductImageUrl).slice(0, 6);
+    var image = imageUrls.length
+      ? '<button type="button" class="community-photo-button" data-marketplace-index="' + index + '" aria-label="View ' + imageUrls.length + ' photos of ' + esc(listing.title) + '">' +
+        '<img src="' + esc(imageUrls[0]) + '" alt="' + esc(listing.title) + '" loading="lazy" referrerpolicy="no-referrer">' +
+        '<span class="community-photo-count">View ' + imageUrls.length + ' ' + (imageUrls.length === 1 ? 'photo' : 'photos') + '</span></button>'
       : '';
     return '<article class="card community-card">' +
       image +
@@ -1922,13 +2006,15 @@ function grid(){
   if (s === "az") l.sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); });
 
   $("#count").textContent = l.length + " computer" + (l.length === 1 ? "" : "s") + " available";
-  $("#grid").innerHTML = l.length ? l.map(productCard).join("") : '<div class="empty"><p>No computers match "' + esc(q) + '". Try another model or clear your filters.</p><button type="button" class="btn" id="resetFilters">Show all computers</button></div>';
+  $("#grid").innerHTML = l.map(productCard).join("");
 }
 
 function badge(){ $("#badge").textContent = count(); }
 
 function syncShade(){
-  var open = $("#drawer").classList.contains("open") || $("#productModal").classList.contains("open");
+  var open = $("#drawer").classList.contains("open") ||
+    $("#productModal").classList.contains("open") ||
+    $("#listingGalleryModal").classList.contains("open");
   $("#shade").classList.toggle("open", open);
 }
 
@@ -1984,6 +2070,37 @@ function closeModal(){
   syncShade();
 }
 
+function openListingGallery(index){
+  var listing = sellerListings[index];
+  if (!listing) return;
+  listingGalleryImages = (Array.isArray(listing.imageUrls) && listing.imageUrls.length ? listing.imageUrls : [listing.imageUrl])
+    .filter(isSafeProductImageUrl).slice(0, 6);
+  if (!listingGalleryImages.length) return;
+  $("#listingGalleryVisual").innerHTML =
+    '<div class="gallery-main"><img id="listingGalleryMainImage" src="' + esc(listingGalleryImages[0]) + '" alt="' + esc(listing.title) + ' photo 1" referrerpolicy="no-referrer"></div>' +
+    (listingGalleryImages.length > 1 ? '<div class="gallery-thumbs">' + listingGalleryImages.map(function(src, imageIndex){
+      return '<button type="button" class="gallery-thumb" data-listing-gallery-index="' + imageIndex + '" aria-label="View listing photo ' + (imageIndex + 1) + '">' +
+        '<img src="' + esc(src) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></button>';
+    }).join("") + '</div>' : '');
+  $("#listingGalleryType").textContent = (listing.computerType === "desktop" ? "Desktop computer" : "Laptop") + " · " + listing.location;
+  $("#listingGalleryTitle").textContent = listing.title;
+  $("#listingGallerySpecs").textContent = listing.specs;
+  $("#listingGalleryPrice").textContent = kes(listing.price);
+  $("#listingGalleryContact").innerHTML =
+    '<a class="btn primary" href="' + esc(phoneHref(listing.contactPhone)) + '">Call seller</a>' +
+    '<a class="btn" href="' + esc(whatsappHref(listing.contactPhone)) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>';
+  $("#listingGalleryModal").classList.add("open");
+  $("#listingGalleryModal").setAttribute("aria-hidden", "false");
+  syncShade();
+}
+
+function closeListingGallery(){
+  $("#listingGalleryModal").classList.remove("open");
+  $("#listingGalleryModal").setAttribute("aria-hidden", "true");
+  listingGalleryImages = [];
+  syncShade();
+}
+
 function drawer(){
   var b = $("#dbody"), f = $("#dfoot");
   if (view === "account"){
@@ -2024,8 +2141,9 @@ function drawer(){
         '<input class="field" id="sellerTitle" maxlength="120" required placeholder="e.g. Lenovo ThinkPad T14">' +
         '<label class="field-label" for="sellerType">Computer type</label>' +
         '<select class="field" id="sellerType" required><option value="laptop">Laptop</option><option value="desktop">Desktop computer</option></select>' +
-        '<label class="field-label" for="sellerImage">Computer photo</label>' +
-        '<input class="field" id="sellerImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>' +
+        '<label class="field-label" for="sellerImages">Computer photos (2–6)</label>' +
+        '<input class="field" id="sellerImages" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple required>' +
+        '<p class="muted">Select 2–6 photos. Show the front, back, screen, ports, and keyboard, plus a full-computer view. Upload clear photos from different angles.</p>' +
         '<label class="field-label" for="sellerSpecs">Specifications and condition</label>' +
         '<textarea class="field" id="sellerSpecs" minlength="5" maxlength="1000" required placeholder="Processor, RAM, storage, condition, and included items"></textarea>' +
         '<label class="field-label" for="sellerPrice">Asking price (KES)</label>' +
@@ -2231,6 +2349,11 @@ document.addEventListener("click", function(e){
     return;
   }
   if (t.id === "pmClose"){ closeModal(); return; }
+  if (t.id === "closeListingGallery"){ closeListingGallery(); return; }
+  if (t.dataset.marketplaceIndex !== undefined){
+    openListingGallery(Number(t.dataset.marketplaceIndex));
+    return;
+  }
   if (t.id === "pmAdd" && modalProductId){
     change(modalProductId, 1);
     var oldTxt = t.textContent;
@@ -2267,6 +2390,16 @@ document.addEventListener("click", function(e){
     if (image && galleryImage) image.src = galleryImage;
     return;
   }
+  if (t.dataset.listingGalleryIndex !== undefined){
+    var listingImage = $("#listingGalleryMainImage");
+    var selectedListingIndex = Number(t.dataset.listingGalleryIndex);
+    var selectedListingImage = listingGalleryImages[selectedListingIndex];
+    if (listingImage && selectedListingImage){
+      listingImage.src = selectedListingImage;
+      listingImage.alt = $("#listingGalleryTitle").textContent + " photo " + (selectedListingIndex + 1);
+    }
+    return;
+  }
   if (t.id === "themeToggle"){
     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     applyTheme(next);
@@ -2286,6 +2419,7 @@ document.addEventListener("submit", function(e){
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape"){
     if ($("#productModal").classList.contains("open")) closeModal();
+    if ($("#listingGalleryModal").classList.contains("open")) closeListingGallery();
     if ($("#drawer").classList.contains("open")) closeDrawer();
   }
   if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("thumb") && e.target.dataset.view){
@@ -2303,6 +2437,7 @@ document.addEventListener("keydown", function(e){
 
 $("#shade").addEventListener("click", function(){
   closeModal();
+  closeListingGallery();
   closeDrawer();
 });
 $("#q").addEventListener("input", function(){ renderSuggestions(); grid(); });
@@ -2416,14 +2551,19 @@ async function submitSellerListing(event){
   if (!form.reportValidity()) return;
   const errorBox = $("#sellerFormError");
   const submitButton = $("#submitSellerListing");
-  const imageFile = $("#sellerImage").files[0];
-  if (!imageFile){
-    errorBox.textContent = "Choose a photo of the computer.";
+  const imageFiles = Array.from($("#sellerImages").files || []);
+  if (imageFiles.length < 2){
+    errorBox.textContent = "Choose at least two photos of the computer, showing different angles.";
     errorBox.hidden = false;
     return;
   }
-  if (imageFile.size > 4 * 1024 * 1024){
-    errorBox.textContent = "Image must be 4 MB or smaller.";
+  if (imageFiles.length > 6){
+    errorBox.textContent = "Choose no more than six photos.";
+    errorBox.hidden = false;
+    return;
+  }
+  if (imageFiles.some(function(file){ return file.size > 4 * 1024 * 1024; })){
+    errorBox.textContent = "Each image must be 4 MB or smaller.";
     errorBox.hidden = false;
     return;
   }
@@ -2431,12 +2571,17 @@ async function submitSellerListing(event){
   submitButton.disabled = true;
   submitButton.textContent = "Uploading photo…";
   try {
-    const imageUrl = await uploadProductImage(imageFile);
+    const imageUrls = [];
+    for (let index = 0; index < imageFiles.length; index += 1){
+      submitButton.textContent = "Uploading photo " + (index + 1) + " of " + imageFiles.length + "…";
+      imageUrls.push(await uploadProductImage(imageFiles[index]));
+    }
     submitButton.textContent = "Submitting listing…";
     const listing = {
       title: $("#sellerTitle").value,
       computerType: $("#sellerType").value,
-      imageUrl,
+      imageUrl: imageUrls[0],
+      imageUrls,
       specs: $("#sellerSpecs").value,
       price: $("#sellerPrice").value,
       contactPhone: $("#sellerPhone").value,

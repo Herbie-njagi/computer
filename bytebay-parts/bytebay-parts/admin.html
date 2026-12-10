@@ -425,6 +425,27 @@ tr:last-child td{border-bottom:none}
 .f-group{display:flex;flex-direction:column;gap:5px}
 .f-group label{font-size:13px;font-weight:700;color:var(--ink)}
 .f-group .field, .f-group select{width:100%}
+.site-image-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+.site-image-preview{
+  height:220px;
+  margin-bottom:14px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--surface-alt);
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+}
+.site-image-preview img{display:block;width:100%;height:100%;max-height:260px;object-fit:contain}
+.site-image-preview.hero img{object-fit:cover}
+.site-image-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .save-bar{
   margin-top:20px;
   display:flex;
@@ -544,6 +565,7 @@ tr:last-child td{border-bottom:none}
 @media (max-width:900px){
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .form-grid,.form-grid.cols-3{grid-template-columns:1fr}
+  .site-image-grid{grid-template-columns:1fr}
   .bar{flex-wrap:wrap;gap:12px}
 }
 @media (max-width:600px){
@@ -588,7 +610,7 @@ tr:last-child td{border-bottom:none}
       <button type="button" class="tab-btn" id="analyticsTabBtn" role="tab" data-tab="analytics" aria-selected="false" hidden>Reports &amp; Analytics</button>
       <button type="button" class="tab-btn" role="tab" data-tab="content" aria-selected="false">Site Content</button>
       <button type="button" class="tab-btn" role="tab" data-tab="store" aria-selected="false">Contact &amp; Delivery</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="logo" aria-selected="false">Brand Logo</button>
+      <button type="button" class="tab-btn" id="siteImagesTabBtn" role="tab" data-tab="logo" aria-selected="false" hidden>Storefront Images</button>
     </nav>
 
     <div class="nav-right">
@@ -906,20 +928,54 @@ tr:last-child td{border-bottom:none}
     </form>
   </section>
 
-  <!-- TAB 4: BRAND LOGO -->
+  <!-- TAB 4: STOREFRONT IMAGES -->
   <section id="tab-logo" hidden>
     <div class="page-head">
       <div>
-        <h1>Computer Store Logo</h1>
-        <p>Square profile picture for the laptop and desktop computer store.</p>
-      </div>
-      <div>
-        <a href="/src/assets/images/compfiti_computers_logo.svg" download="compfiti-computers-logo.svg" class="btn primary">Download Logo (SVG)</a>
+        <h1>Storefront Images</h1>
+        <p>Change the homepage hero image and the logo used across the storefront. These controls are Superadmin-only.</p>
       </div>
     </div>
 
-    <div class="card-panel" style="display:grid;place-items:center;padding:32px">
-      <img src="/src/assets/images/compfiti_computers_logo.svg" alt="compfiti laptops and computers logo" style="width:min(360px,100%);height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,0.12);display:block">
+    <div class="site-image-grid">
+      <article class="card-panel">
+        <h2>Homepage hero</h2>
+        <p class="panel-sub">Shown beside the main headline. Clear the image to restore the built-in illustration.</p>
+        <div class="site-image-preview hero">
+          <img id="siteHeroPreview" alt="Homepage hero preview" hidden>
+          <span id="siteHeroPlaceholder">Using the built-in illustration</span>
+        </div>
+        <div class="f-group">
+          <label for="siteHeroUrl">Image URL</label>
+          <input class="field" id="siteHeroUrl" type="url" maxlength="500" placeholder="https://...">
+        </div>
+        <div class="site-image-actions">
+          <button type="button" class="btn" id="siteHeroUploadBtn">Upload image</button>
+          <button type="button" class="btn ghost" id="siteHeroClearBtn">Use default</button>
+          <input id="siteHeroFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+        </div>
+      </article>
+      <article class="card-panel">
+        <h2>Store logo</h2>
+        <p class="panel-sub">Used in the storefront header and footer. Clear the image to restore the built-in logo.</p>
+        <div class="site-image-preview">
+          <img id="siteLogoPreview" alt="Store logo preview" hidden>
+          <span id="siteLogoPlaceholder">Using the built-in logo</span>
+        </div>
+        <div class="f-group">
+          <label for="siteLogoUrl">Image URL</label>
+          <input class="field" id="siteLogoUrl" type="url" maxlength="500" placeholder="https://...">
+        </div>
+        <div class="site-image-actions">
+          <button type="button" class="btn" id="siteLogoUploadBtn">Upload image</button>
+          <button type="button" class="btn ghost" id="siteLogoClearBtn">Use default</button>
+          <input id="siteLogoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+        </div>
+      </article>
+    </div>
+    <div class="save-bar">
+      <span style="font-size:13px;color:var(--muted)">Image changes appear on the public storefront after saving.</span>
+      <button type="button" class="btn primary" id="saveSiteImagesBtn">Save storefront images</button>
     </div>
   </section>
 </main>
@@ -1117,6 +1173,7 @@ function showErr(msg) {
 /* Tabs */
 function switchTab(name) {
   if (name === 'analytics' && !isSuperadmin) return;
+  if (name === 'logo' && !isSuperadmin) return;
   document.querySelectorAll('#adminNav .tab-btn').forEach((btn) => {
     btn.setAttribute('aria-selected', String(btn.dataset.tab === name));
   });
@@ -1389,6 +1446,70 @@ function populateForms() {
     const el = $(`#s-${k}`);
     if (el) el.value = siteData[k] ?? '';
   });
+  populateSiteImageForms();
+}
+
+function syncSiteImagePreview(kind, value) {
+  const preview = $(`#site${kind}Preview`);
+  const placeholder = $(`#site${kind}Placeholder`);
+  const url = String(value || '').trim();
+  preview.onload = () => {
+    preview.hidden = false;
+    placeholder.hidden = true;
+  };
+  preview.onerror = () => {
+    preview.hidden = true;
+    placeholder.textContent = url ? 'Image preview unavailable' : `Using the built-in ${kind === 'Hero' ? 'illustration' : 'logo'}`;
+    placeholder.hidden = false;
+  };
+  if (!isSafeProductImageUrl(url)) {
+    preview.removeAttribute('src');
+    preview.hidden = true;
+    placeholder.textContent = url ? 'Enter a valid image URL' : `Using the built-in ${kind === 'Hero' ? 'illustration' : 'logo'}`;
+    placeholder.hidden = false;
+    return;
+  }
+  preview.src = url;
+}
+
+function populateSiteImageForms() {
+  $('#siteHeroUrl').value = siteData.heroImageUrl || '';
+  $('#siteLogoUrl').value = siteData.brandLogoUrl || '';
+  syncSiteImagePreview('Hero', siteData.heroImageUrl);
+  syncSiteImagePreview('Logo', siteData.brandLogoUrl);
+}
+
+async function uploadSiteImage(kind) {
+  const fileInput = $(`#site${kind}File`);
+  const uploadButton = $(`#site${kind}UploadBtn`);
+  const file = fileInput.files && fileInput.files[0];
+  if (!file) return;
+  uploadButton.disabled = true;
+  uploadButton.textContent = 'Uploading...';
+  try {
+    const url = await uploadProductImage(file);
+    $(`#site${kind}Url`).value = url;
+    syncSiteImagePreview(kind, url);
+    showOk('Image uploaded. Save storefront images to publish it.');
+  } catch (err) {
+    showErr(err.message || 'Could not upload the image.');
+  } finally {
+    fileInput.value = '';
+    uploadButton.disabled = false;
+    uploadButton.textContent = 'Upload image';
+  }
+}
+
+function bindSiteImageControls(kind) {
+  const urlInput = $(`#site${kind}Url`);
+  const fileInput = $(`#site${kind}File`);
+  $(`#site${kind}UploadBtn`).addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => uploadSiteImage(kind));
+  urlInput.addEventListener('input', () => syncSiteImagePreview(kind, urlInput.value));
+  $(`#site${kind}ClearBtn`).addEventListener('click', () => {
+    urlInput.value = '';
+    syncSiteImagePreview(kind, '');
+  });
 }
 
 function collectSitePayloadFromForms() {
@@ -1403,6 +1524,29 @@ function collectSitePayloadFromForms() {
   });
   return next;
 }
+
+bindSiteImageControls('Hero');
+bindSiteImageControls('Logo');
+
+$('#saveSiteImagesBtn').addEventListener('click', async () => {
+  if (!isSuperadmin) return;
+  const button = $('#saveSiteImagesBtn');
+  button.disabled = true;
+  try {
+    const nextPayload = {
+      ...siteData,
+      heroImageUrl: $('#siteHeroUrl').value.trim(),
+      brandLogoUrl: $('#siteLogoUrl').value.trim()
+    };
+    await saveSiteContent(nextPayload);
+    siteData = nextPayload;
+    showOk('Saved and published storefront images.');
+  } catch (err) {
+    showErr(err.message || 'Could not save storefront images.');
+  } finally {
+    button.disabled = false;
+  }
+});
 
 /* Load admin data */
 async function refreshWorkspace() {
@@ -1711,6 +1855,7 @@ subscribeAuth(async (user) => {
   if (!user) {
     isSuperadmin = false;
     $('#analyticsTabBtn').hidden = true;
+    $('#siteImagesTabBtn').hidden = true;
     $('#adminRoleLabel').textContent = 'Admin Portal';
     $('#authGate').hidden = false;
     $('#authSignedOut').hidden = false;
@@ -1731,6 +1876,7 @@ subscribeAuth(async (user) => {
   if (!allowed) {
     isSuperadmin = false;
     $('#analyticsTabBtn').hidden = true;
+    $('#siteImagesTabBtn').hidden = true;
     $('#adminRoleLabel').textContent = 'Admin Portal';
     $('#deniedEmail').textContent = user.email || user.uid;
     $('#authGate').hidden = false;
@@ -1748,6 +1894,7 @@ subscribeAuth(async (user) => {
   $('#signOutBtn').hidden = false;
   isSuperadmin = checkIsSuperadmin(user);
   $('#analyticsTabBtn').hidden = !isSuperadmin;
+  $('#siteImagesTabBtn').hidden = !isSuperadmin;
   $('#adminRoleLabel').textContent = isSuperadmin ? 'Superadmin' : 'Admin Portal';
   switchTab(isSuperadmin ? 'analytics' : 'products');
   await refreshWorkspace();

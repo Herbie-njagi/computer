@@ -80,6 +80,7 @@ create table if not exists public.seller_listings (
     char_length(image_url) between 1 and 500 and
     (image_url ~* '^https?://[^[:space:]]+$' or image_url ~ '^/src/assets/images/[A-Za-z0-9_./-]+$')
   ),
+  image_urls jsonb not null default '[]'::jsonb,
   specs text not null check (char_length(specs) between 5 and 1000),
   price numeric not null check (price between 1 and 10000000),
   contact_phone text not null check (char_length(contact_phone) between 9 and 24 and contact_phone ~ '^[0-9+() -]+$'),
@@ -89,6 +90,32 @@ create table if not exists public.seller_listings (
   updated_at timestamptz not null default now(),
   check (owner_email is null or owner_email = lower(owner_email))
 );
+
+alter table public.seller_listings
+  add column if not exists image_urls jsonb not null default '[]'::jsonb;
+update public.seller_listings
+set image_urls = jsonb_build_array(image_url)
+where image_urls = '[]'::jsonb;
+do $$
+begin
+  if not exists (
+    select 1
+    from pg_constraint
+    where conname = 'seller_listings_image_urls_check'
+      and conrelid = 'public.seller_listings'::regclass
+  ) then
+    alter table public.seller_listings
+      add constraint seller_listings_image_urls_check
+      check (
+        case
+          when jsonb_typeof(image_urls) = 'array'
+            then jsonb_array_length(image_urls) between 1 and 6
+              and image_urls ->> 0 = image_url
+          else false
+        end
+      );
+  end if;
+end $$;
 
 create index if not exists products_active_order_idx on public.products (active, sort_order, name);
 create index if not exists seller_listings_status_created_idx on public.seller_listings (status, created_at desc);
@@ -153,6 +180,48 @@ as $$
       and lower(user_record.email) = 'herbertnjagi4@gmail.com'
   );
 $$;
+
+create or replace function public.guard_site_image_changes()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  images_changed boolean;
+  trusted_service_request boolean;
+begin
+  trusted_service_request := coalesce((select auth.jwt() ->> 'role'), '') = 'service_role';
+
+  if tg_op = 'INSERT' then
+    images_changed :=
+      coalesce(new.content ->> 'heroImageUrl', '') <> ''
+      or coalesce(new.content ->> 'brandLogoUrl', '') <> '';
+  elsif tg_op = 'DELETE' then
+    images_changed :=
+      coalesce(old.content ->> 'heroImageUrl', '') <> ''
+      or coalesce(old.content ->> 'brandLogoUrl', '') <> '';
+  else
+    images_changed :=
+      coalesce(new.content ->> 'heroImageUrl', '') is distinct from coalesce(old.content ->> 'heroImageUrl', '')
+      or coalesce(new.content ->> 'brandLogoUrl', '') is distinct from coalesce(old.content ->> 'brandLogoUrl', '');
+  end if;
+
+  if images_changed and not public.is_superadmin() and not trusted_service_request then
+    raise exception 'Superadmin permission required to change storefront images.' using errcode = '42501';
+  end if;
+
+  if tg_op = 'DELETE' then
+    return old;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists protect_site_images_for_superadmin on public.site_content;
+create trigger protect_site_images_for_superadmin
+  before insert or update or delete on public.site_content
+  for each row execute function public.guard_site_image_changes();
 
 create or replace function public.get_superadmin_analytics()
 returns jsonb
@@ -352,7 +421,7 @@ revoke insert, update on public.seller_listings from authenticated;
 grant select on public.orders to authenticated;
 grant update (status, tracking_number, updated_at) on public.orders to authenticated;
 grant select on public.seller_listings to authenticated;
-grant insert (owner_id, owner_email, title, computer_type, image_url, specs, price, contact_phone, location, status)
+grant insert (owner_id, owner_email, title, computer_type, image_url, image_urls, specs, price, contact_phone, location, status)
   on public.seller_listings to authenticated;
 grant update (status, updated_at) on public.seller_listings to authenticated;
 

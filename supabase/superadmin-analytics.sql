@@ -54,6 +54,48 @@ as $$
   );
 $$;
 
+create or replace function public.guard_site_image_changes()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  images_changed boolean;
+  trusted_service_request boolean;
+begin
+  trusted_service_request := coalesce((select auth.jwt() ->> 'role'), '') = 'service_role';
+
+  if tg_op = 'INSERT' then
+    images_changed :=
+      coalesce(new.content ->> 'heroImageUrl', '') <> ''
+      or coalesce(new.content ->> 'brandLogoUrl', '') <> '';
+  elsif tg_op = 'DELETE' then
+    images_changed :=
+      coalesce(old.content ->> 'heroImageUrl', '') <> ''
+      or coalesce(old.content ->> 'brandLogoUrl', '') <> '';
+  else
+    images_changed :=
+      coalesce(new.content ->> 'heroImageUrl', '') is distinct from coalesce(old.content ->> 'heroImageUrl', '')
+      or coalesce(new.content ->> 'brandLogoUrl', '') is distinct from coalesce(old.content ->> 'brandLogoUrl', '');
+  end if;
+
+  if images_changed and not public.is_superadmin() and not trusted_service_request then
+    raise exception 'Superadmin permission required to change storefront images.' using errcode = '42501';
+  end if;
+
+  if tg_op = 'DELETE' then
+    return old;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists protect_site_images_for_superadmin on public.site_content;
+create trigger protect_site_images_for_superadmin
+  before insert or update or delete on public.site_content
+  for each row execute function public.guard_site_image_changes();
+
 create or replace function public.get_superadmin_analytics()
 returns jsonb
 language plpgsql

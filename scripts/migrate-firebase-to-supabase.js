@@ -215,6 +215,14 @@ async function main() {
   const listingRows = [];
   for (const listing of listings) {
     const legacyOwnerId = String(listing.ownerId || '');
+    const listingImageUrls = Array.isArray(listing.imageUrls) ? listing.imageUrls : [];
+    const migratedImageUrls = [];
+    for (const image of [listing.imageUrl, ...listingImageUrls].filter(Boolean).slice(0, 6)) {
+      const migratedImageUrl = await migrateImage(image, 'seller-listings', listing.id);
+      if (migratedImageUrl && !migratedImageUrls.includes(migratedImageUrl)) {
+        migratedImageUrls.push(migratedImageUrl);
+      }
+    }
     listingRows.push({
       id: String(listing.id),
       owner_id: null,
@@ -222,7 +230,8 @@ async function main() {
       legacy_owner_id: legacyOwnerId || null,
       title: String(listing.title || ''),
       computer_type: listing.computerType,
-      image_url: await migrateImage(listing.imageUrl, 'seller-listings', listing.id),
+      image_url: migratedImageUrls[0] || '',
+      image_urls: migratedImageUrls,
       specs: String(listing.specs || ''),
       price: Number(listing.price || 0),
       contact_phone: String(listing.contactPhone || ''),

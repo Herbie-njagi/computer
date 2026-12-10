@@ -67,7 +67,8 @@ export const BLUEPRINT_LIMITS = {
     specs: { min: 5, max: 1000 },
     price: { min: 1, max: 10000000 },
     contactPhone: { min: 9, max: 24, pattern: /^[0-9+\-\s()]+$/ },
-    location: { min: 2, max: 160 }
+    location: { min: 2, max: 160 },
+    imageUrls: { min: 2, max: 6 }
   },
   siteContent: {
     brandTagline: 100,
@@ -128,6 +129,8 @@ export const SVGS = {
 
 export const DEFAULT_SITE_CONTENT = {
   brandTagline: 'Computers for the way you work.',
+  heroImageUrl: '',
+  brandLogoUrl: '',
   heroEyebrow: '',
   heroTitle: 'Find the right laptop or desktop for your work.',
   heroSubtitle: 'Shop dependable laptops and desktop computers from our Nairobi CBD store, with delivery available across Kenya.',
@@ -282,6 +285,9 @@ function mapSellerListing(row) {
     title: row.title,
     computerType: row.computer_type,
     imageUrl: row.image_url,
+    imageUrls: Array.isArray(row.image_urls) && row.image_urls.length
+      ? row.image_urls
+      : (row.image_url ? [row.image_url] : []),
     specs: row.specs,
     price: Number(row.price),
     contactPhone: row.contact_phone,
@@ -439,7 +445,9 @@ export function sanitizeSellerListingPayload(raw, ownerId) {
   const limits = BLUEPRINT_LIMITS.sellerListing;
   const title = String(raw.title || '').trim().slice(0, limits.title.max);
   const computerType = String(raw.computerType || '');
-  const imageUrl = String(raw.imageUrl || '').trim().slice(0, BLUEPRINT_LIMITS.product.imageUrl.max);
+  const imageUrls = Array.isArray(raw.imageUrls)
+    ? Array.from(new Set(raw.imageUrls.map((url) => String(url || '').trim()).filter(Boolean)))
+    : [];
   const specs = String(raw.specs || '').trim().slice(0, limits.specs.max);
   const price = Number(raw.price);
   const contactPhone = String(raw.contactPhone || '').trim().slice(0, limits.contactPhone.max);
@@ -447,7 +455,15 @@ export function sanitizeSellerListingPayload(raw, ownerId) {
 
   if (title.length < limits.title.min) throw new Error('Enter a listing title of at least 2 characters.');
   if (!['laptop', 'desktop'].includes(computerType)) throw new Error('Choose a laptop or desktop computer.');
-  if (!isSafeProductImageUrl(imageUrl)) throw new Error('Upload a valid listing photo.');
+  if (imageUrls.length < limits.imageUrls.min) {
+    throw new Error(`Upload at least ${limits.imageUrls.min} photos of the computer.`);
+  }
+  if (imageUrls.length > limits.imageUrls.max) {
+    throw new Error(`Upload no more than ${limits.imageUrls.max} photos of the computer.`);
+  }
+  if (imageUrls.some((url) => !isSafeProductImageUrl(url))) {
+    throw new Error('Every listing photo must be a valid https:// image link or uploaded shop image.');
+  }
   if (specs.length < limits.specs.min) throw new Error('Add at least 5 characters of specifications.');
   if (!Number.isFinite(price) || price < limits.price.min || price > limits.price.max) {
     throw new Error('Enter a price between KES 1 and KES 10,000,000.');
@@ -461,7 +477,8 @@ export function sanitizeSellerListingPayload(raw, ownerId) {
     ownerId,
     title,
     computerType,
-    imageUrl,
+    imageUrl: imageUrls[0],
+    imageUrls,
     specs,
     price,
     contactPhone,
@@ -482,6 +499,7 @@ export async function createSellerListing(raw) {
         title: payload.title,
         computer_type: payload.computerType,
         image_url: payload.imageUrl,
+        image_urls: payload.imageUrls,
         specs: payload.specs,
         price: payload.price,
         contact_phone: payload.contactPhone,
@@ -831,6 +849,16 @@ export function sanitizeSiteContentPayload(raw, uid) {
     return out;
   };
   const num = (val, max) => Math.max(0, Math.min(max, Number(val) || 0));
+  const image = (val, label) => {
+    const out = String(val || '').trim();
+    if (out.length > BLUEPRINT_LIMITS.product.imageUrl.max) {
+      throw new Error(`${label} URL must be ${BLUEPRINT_LIMITS.product.imageUrl.max} characters or fewer.`);
+    }
+    if (out && !isSafeProductImageUrl(out)) {
+      throw new Error(`${label} must be a valid image URL or uploaded store image.`);
+    }
+    return out;
+  };
 
   const phone = str(raw.phone, L.phone.max, 'Phone number', L.phone.min);
   if (!L.phone.pattern.test(phone)) {
@@ -843,7 +871,9 @@ export function sanitizeSiteContentPayload(raw, uid) {
 
   return {
     brandTagline: str(raw.brandTagline || DEFAULT_SITE_CONTENT.brandTagline, L.brandTagline, 'Brand tagline', 2),
-    heroEyebrow: str(raw.heroEyebrow, L.heroEyebrow, 'Hero eyebrow'),
+    heroImageUrl: image(raw.heroImageUrl, 'Homepage hero image'),
+    brandLogoUrl: image(raw.brandLogoUrl, 'Store logo'),
+    heroEyebrow: str(raw.heroEyebrow, L.heroEyebrow, 'Hero eyebrow', 0),
     heroTitle: str(raw.heroTitle, L.heroTitle, 'Hero headline', 2),
     heroSubtitle: str(raw.heroSubtitle, L.heroSubtitle, 'Hero intro text', 2),
     heroPrimaryCta: str(raw.heroPrimaryCta, L.heroPrimaryCta, 'Primary button label'),
