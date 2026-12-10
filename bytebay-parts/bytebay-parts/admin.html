@@ -615,7 +615,6 @@ tr:last-child td{border-bottom:none}
 
     <div class="nav-right">
       <a href="/" class="btn">View Storefront</a>
-      <button type="button" class="btn ghost" id="themeToggle" style="min-height:36px">Dark mode</button>
       <button type="button" class="btn" id="signOutBtn" hidden>Sign out</button>
     </div>
   </div>
@@ -1135,24 +1134,7 @@ function kes(n) {
 }
 
 /* Theme toggle */
-function currentTheme() {
-  let saved = null;
-  try { saved = localStorage.getItem('bb-theme'); } catch (e) {}
-  if (saved === 'dark' || saved === 'light') return saved;
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-function applyTheme(t) {
-  document.documentElement.setAttribute('data-theme', t);
-  try { localStorage.setItem('bb-theme', t); } catch (e) {}
-  const btn = $('#themeToggle');
-  if (btn) btn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
-}
-applyTheme(currentTheme());
-
-$('#themeToggle').addEventListener('click', () => {
-  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  applyTheme(next);
-});
+try { localStorage.removeItem('bb-theme'); } catch (e) {}
 
 /* Status banners */
 let toastTimer = null;

@@ -1557,7 +1557,6 @@ aside.drawer.open{transform:translateX(0)}
       <span>&copy; 2026 compfiti Kenya</span>
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
         <button type="button" class="text-link" id="openAccountFooter" style="background:none;border:0;cursor:pointer;font:inherit">Log in or create an account</button>
-        <button type="button" class="btn ghost" id="themeToggle" style="min-height:32px;padding:4px 10px;font-size:13px">Dark mode</button>
       </div>
     </div>
   </div>
@@ -1724,20 +1723,7 @@ function cartInquiryHref(){
   return whatsappHref(siteContent.phone, message);
 }
 
-/* Theme Toggle */
-function currentTheme(){
-  var saved = null;
-  try { saved = localStorage.getItem("bb-theme"); } catch (e) {}
-  if (saved === "dark" || saved === "light") return saved;
-  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-function applyTheme(t){
-  document.documentElement.setAttribute("data-theme", t);
-  try { localStorage.setItem("bb-theme", t); } catch (e) {}
-  var btn = $("#themeToggle");
-  if (btn) btn.textContent = t === "dark" ? "Light mode" : "Dark mode";
-}
-applyTheme(currentTheme());
+try { localStorage.removeItem("bb-theme"); } catch (e) {}
 
 function applyManagedImage(image, url){
   var fallback = document.getElementById(image.dataset.fallback);
@@ -2381,11 +2367,6 @@ document.addEventListener("click", function(e){
       listingImage.src = selectedListingImage;
       listingImage.alt = $("#listingGalleryTitle").textContent + " photo " + (selectedListingIndex + 1);
     }
-    return;
-  }
-  if (t.id === "themeToggle"){
-    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
     return;
   }
 });
