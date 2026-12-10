@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Admin Portal — compfiti Computer Spares and Repair</title>
-<meta name="description" content="Admin portal for compfiti Computer Spares and Repair to manage site content, products, and KES pricing.">
+<title>Admin Portal — compfiti Laptops &amp; Computers</title>
+<meta name="description" content="Manage laptop and desktop computer listings, orders, and store information for compfiti.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -556,7 +556,7 @@ tr:last-child td{border-bottom:none}
 <header class="top">
   <div class="bar">
     <a href="/" class="brand" aria-label="Back to compfiti storefront">
-      <svg class="brand-mark" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+      <svg class="legacy-brand-mark" viewBox="0 0 120 90" fill="none" aria-hidden="true" style="display:none">
         <path d="M23 26C16 10 34 2 60 13C43 9 26 12 23 26Z" fill="var(--copper)"/>
         <path d="M46 49L53 19L105 7L96 49H46Z" fill="var(--accent)"/>
         <path d="M106.5 9L109 11L99.5 50.5L97 49.5L106.5 9Z" fill="var(--accent)"/>
@@ -572,12 +572,20 @@ tr:last-child td{border-bottom:none}
         <path d="M27 42.5C46 64 78 82 103 65" stroke="var(--surface)" stroke-width="6.5" stroke-linecap="round"/>
         <path d="M25.5 27C28.5 28.2 31 31.5 30.8 35.8C30.7 37.3 31.2 38.8 32.3 40.1C48.5 59.5 76 77.5 96.5 71C100.5 69.7 103 67.5 104 64.5C105.2 71.5 100 78.5 90.5 79.5C72 81.5 47 64.5 27.2 43.2C25.8 41.7 24.3 41.2 22.4 41.2C17.8 41.2 13.8 37.8 13.2 33.2C12.9 30.8 13.6 28.4 15.1 26.7L18.4 31.8L24.2 31.2L25.5 27Z" fill="var(--copper)"/>
       </svg>
-      <span class="brand-wordmark"><strong>compfiti</strong><span>Admin Portal</span></span>
+      <svg class="brand-mark" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+        <rect x="30" y="10" width="60" height="43" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
+        <circle cx="60" cy="49" r="1.8" fill="var(--copper)"/>
+        <path d="M18 61h84l-8 11H26z" fill="var(--accent)"/>
+        <path d="M42 64h36" stroke="var(--surface)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-wordmark"><strong>compfiti</strong><span id="adminRoleLabel">Admin Portal</span></span>
     </a>
 
     <nav class="tabs-nav" id="adminNav" role="tablist" aria-label="Admin sections" hidden>
       <button type="button" class="tab-btn" role="tab" data-tab="products" aria-selected="true">Products &amp; Pricing</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="sellerListings" aria-selected="false">Seller listings</button>
       <button type="button" class="tab-btn" role="tab" data-tab="orders" aria-selected="false">Orders &amp; Tracking</button>
+      <button type="button" class="tab-btn" id="analyticsTabBtn" role="tab" data-tab="analytics" aria-selected="false" hidden>Reports &amp; Analytics</button>
       <button type="button" class="tab-btn" role="tab" data-tab="content" aria-selected="false">Site Content</button>
       <button type="button" class="tab-btn" role="tab" data-tab="store" aria-selected="false">Contact &amp; Delivery</button>
       <button type="button" class="tab-btn" role="tab" data-tab="logo" aria-selected="false">Brand Logo</button>
@@ -599,9 +607,21 @@ tr:last-child td{border-bottom:none}
 
   <div class="auth-card" id="authSignedOut" hidden>
     <h1>compfiti Admin Sign-In</h1>
-    <p>Sign in with your authorized store Google account to add products, adjust KES prices, and edit storefront text.</p>
+    <p>Sign in with your authorized store account to manage computers, seller listings, orders, and store content.</p>
     <div class="alert err" id="authError" hidden></div>
-    <button type="button" class="btn primary" id="signInBtn">Sign in with Google</button>
+    <form id="adminEmailForm">
+      <div class="f-group">
+        <label for="adminEmail">Email</label>
+        <input class="field" id="adminEmail" type="email" autocomplete="username" required>
+      </div>
+      <div class="f-group">
+        <label for="adminPassword">Password</label>
+        <input class="field" id="adminPassword" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn primary">Sign in with email</button>
+    </form>
+    <p class="panel-sub">Or continue with Google.</p>
+    <button type="button" class="btn" id="signInBtn">Sign in with Google</button>
     <a href="/" class="btn ghost" style="align-self:flex-start;padding-left:0">Back to storefront</a>
   </div>
 
@@ -609,7 +629,7 @@ tr:last-child td{border-bottom:none}
     <h1>Access restricted</h1>
     <p>Signed in as <strong id="deniedEmail"></strong>. This account does not have store admin permission.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button type="button" class="btn primary" id="switchAccountBtn">Try another Google account</button>
+      <button type="button" class="btn primary" id="switchAccountBtn">Sign out and switch account</button>
       <a href="/" class="btn">Back to storefront</a>
     </div>
   </div>
@@ -622,9 +642,9 @@ tr:last-child td{border-bottom:none}
   <div class="banner" id="seedBanner" hidden>
     <div>
       <strong>First-time database setup</strong>
-      <span>Your live catalog is currently empty. Publish the initial 24 parts and shop copy so you can edit them here.</span>
+      <span>Publish the default store copy, then add your laptop and desktop computer listings.</span>
     </div>
-    <button type="button" class="btn copper" id="seedBtn">Publish initial 24 parts &amp; copy</button>
+    <button type="button" class="btn copper" id="seedBtn">Publish store copy</button>
   </div>
 
   <!-- TAB 1: PRODUCTS & PRICING -->
@@ -632,7 +652,7 @@ tr:last-child td{border-bottom:none}
     <div class="page-head">
       <div>
         <h1>Products &amp; Pricing</h1>
-        <p>Update KES prices, stock quantities, visibility, or add new spare parts to the storefront.</p>
+        <p>Manage laptop and desktop computer prices, stock, photos, and storefront visibility.</p>
       </div>
       <button type="button" class="btn primary" id="newProductBtn">+ Add product</button>
     </div>
@@ -661,10 +681,8 @@ tr:last-child td{border-bottom:none}
         <input type="search" id="adminSearch" class="field search-input" placeholder="Search products by name, SKU, or spec">
         <select id="adminCatFilter" aria-label="Filter by department">
           <option value="-1">All departments</option>
-          <option value="0">Internal Parts</option>
-          <option value="1">Laptop Parts</option>
-          <option value="2">Accessories</option>
-          <option value="3">Networking &amp; Printing</option>
+          <option value="4">Laptops</option>
+          <option value="5">Desktop computers</option>
         </select>
       </div>
       <span class="num" style="font-size:13px;color:var(--muted)" id="adminProdCount"></span>
@@ -676,7 +694,7 @@ tr:last-child td{border-bottom:none}
           <tr>
             <th>Product</th>
             <th>SKU</th>
-            <th>Department</th>
+            <th>Computer type</th>
             <th>Price (KES)</th>
             <th>Stock</th>
             <th>Status</th>
@@ -692,7 +710,7 @@ tr:last-child td{border-bottom:none}
     <div class="page-head">
       <div>
         <h1>Orders &amp; Tracking</h1>
-        <p>Update order status and courier references. Customers see these changes in their account dashboard.</p>
+        <p>Review existing order records and update delivery status or courier references.</p>
       </div>
       <button type="button" class="btn" id="refreshOrders">Refresh orders</button>
     </div>
@@ -706,12 +724,43 @@ tr:last-child td{border-bottom:none}
     </div>
   </section>
 
+  <section id="tab-analytics" hidden>
+    <div class="page-head">
+      <div>
+        <h1>Reports &amp; Analytics</h1>
+        <p>Superadmin overview of orders, product inventory, seller listings, and customer activity.</p>
+      </div>
+      <button type="button" class="btn" id="refreshAnalytics">Refresh reports</button>
+    </div>
+    <div id="analyticsContent">
+      <div class="alert ok">Loading reports and analytics&hellip;</div>
+    </div>
+  </section>
+
+  <section id="tab-sellerListings" hidden>
+    <div class="page-head">
+      <div>
+        <h1>Seller listing review</h1>
+        <p>Approve computer listings before they appear publicly, or reject submissions that need changes.</p>
+      </div>
+      <button type="button" class="btn" id="refreshSellerListings">Refresh listings</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Computer</th><th>Specifications</th><th>Price</th><th>Seller contact</th><th>Location</th><th>Review</th></tr>
+        </thead>
+        <tbody id="sellerListingRows"></tbody>
+      </table>
+    </div>
+  </section>
+
   <!-- TAB 2: SITE CONTENT -->
   <section id="tab-content" hidden>
     <div class="page-head">
       <div>
         <h1>Site Content</h1>
-        <p>Edit headlines, intro text, policy cards, and workshop copy shown on the homepage.</p>
+        <p>Edit the computer-focused homepage copy, store policies, and buying guide.</p>
       </div>
       <button type="button" class="btn primary" id="saveContentTopBtn">Save site content</button>
     </div>
@@ -743,7 +792,7 @@ tr:last-child td{border-bottom:none}
           </div>
           <div class="f-group">
             <label for="c-brandTagline">Brand tagline</label>
-            <input class="field" id="c-brandTagline" maxlength="100" placeholder="e.g. Genuine Parts. Precision Repairs." required>
+            <input class="field" id="c-brandTagline" maxlength="100" placeholder="e.g. Computers for the way you work." required>
           </div>
         </div>
       </div>
@@ -765,7 +814,7 @@ tr:last-child td{border-bottom:none}
 
       <div class="card-panel">
         <h2>Section Headings</h2>
-        <p class="panel-sub">Titles and subheadings for the Departments and Catalog sections.</p>
+        <p class="panel-sub">Titles and subheadings for the computer departments and catalog.</p>
         <div class="form-grid">
           <div class="f-group"><label for="c-deptHeading">Departments heading</label><input class="field" id="c-deptHeading" maxlength="80"></div>
           <div class="f-group"><label for="c-deptSub">Departments subtitle</label><input class="field" id="c-deptSub" maxlength="240"></div>
@@ -775,13 +824,13 @@ tr:last-child td{border-bottom:none}
       </div>
 
       <div class="card-panel">
-        <h2>Workshop &amp; Services Section</h2>
-        <p class="panel-sub">Walk-in repair counter copy and the 3 service guide cards.</p>
+        <h2>Computer Buying Guide</h2>
+        <p class="panel-sub">Computer selection information and the three buying guide cards.</p>
         <div class="form-grid">
-          <div class="f-group"><label for="c-workshopEyebrow">Section eyebrow</label><input class="field" id="c-workshopEyebrow" maxlength="80"></div>
-          <div class="f-group"><label for="c-workshopHeading">Workshop heading</label><input class="field" id="c-workshopHeading" maxlength="160"></div>
-          <div class="f-group span-2"><label for="c-workshopPara1">First paragraph</label><textarea class="field" id="c-workshopPara1" maxlength="600"></textarea></div>
-          <div class="f-group span-2"><label for="c-workshopPara2">Second paragraph</label><textarea class="field" id="c-workshopPara2" maxlength="600"></textarea></div>
+          <div class="f-group"><label for="c-workshopEyebrow">Guide eyebrow</label><input class="field" id="c-workshopEyebrow" maxlength="80"></div>
+          <div class="f-group"><label for="c-workshopHeading">Guide heading</label><input class="field" id="c-workshopHeading" maxlength="160"></div>
+          <div class="f-group span-2"><label for="c-workshopPara1">Guide introduction</label><textarea class="field" id="c-workshopPara1" maxlength="600"></textarea></div>
+          <div class="f-group span-2"><label for="c-workshopPara2">Product selection details</label><textarea class="field" id="c-workshopPara2" maxlength="600"></textarea></div>
           <div class="f-group"><label for="c-bench1Title">Highlight 1 title</label><input class="field" id="c-bench1Title" maxlength="80"></div>
           <div class="f-group"><label for="c-bench1Desc">Highlight 1 detail</label><input class="field" id="c-bench1Desc" maxlength="240"></div>
           <div class="f-group"><label for="c-bench2Title">Highlight 2 title</label><input class="field" id="c-bench2Title" maxlength="80"></div>
@@ -810,7 +859,7 @@ tr:last-child td{border-bottom:none}
     <div class="page-head">
       <div>
         <h1>Contact &amp; Delivery Pricing</h1>
-        <p>Update shop phone, email, opening hours, and courier fee tiers used at checkout.</p>
+        <p>Update shop contact details and delivery information shared with buyers.</p>
       </div>
       <button type="button" class="btn primary" id="saveStoreTopBtn">Save store settings</button>
     </div>
@@ -818,7 +867,7 @@ tr:last-child td{border-bottom:none}
     <form id="storeForm" class="cms-grid" novalidate>
       <div class="card-panel">
         <h2>Shop Contact &amp; Location</h2>
-        <p class="panel-sub">Displayed across the header intro, product modal, order receipts, and footer.</p>
+        <p class="panel-sub">Displayed in product details, enquiry links, and the storefront footer.</p>
         <div class="form-grid">
           <div class="f-group"><label for="s-phone">Phone / WhatsApp</label><input class="field" id="s-phone" maxlength="24" required></div>
           <div class="f-group"><label for="s-email">Contact email</label><input class="field" id="s-email" type="email" maxlength="120" required></div>
@@ -829,7 +878,7 @@ tr:last-child td{border-bottom:none}
 
       <div class="card-panel">
         <h2>Delivery Fees &amp; Zones</h2>
-        <p class="panel-sub">Controls delivery fee calculations in the customer shopping bag and checkout.</p>
+        <p class="panel-sub">Delivery details shown to buyers and confirmed with the store team.</p>
         <div class="form-grid">
           <div class="f-group"><label for="s-freeDeliveryOver">Free delivery threshold (KES)</label><input class="field num" id="s-freeDeliveryOver" type="number" min="0" max="1000000" step="100" required></div>
           <div class="f-group span-2"><label for="s-deliverySummary">Footer delivery summary</label><textarea class="field" id="s-deliverySummary" maxlength="360" required></textarea></div>
@@ -850,7 +899,7 @@ tr:last-child td{border-bottom:none}
         </div>
 
         <div class="save-bar">
-          <span style="font-size:13px;color:var(--muted)">Checkout totals and footer contact links update immediately.</span>
+          <span style="font-size:13px;color:var(--muted)">Storefront delivery information and contact links update after saving.</span>
           <button type="submit" class="btn primary">Save store settings</button>
         </div>
       </div>
@@ -861,16 +910,16 @@ tr:last-child td{border-bottom:none}
   <section id="tab-logo" hidden>
     <div class="page-head">
       <div>
-        <h1>Brand Logo (Social Media)</h1>
-        <p>High-resolution square profile picture for WhatsApp, Facebook, and Instagram.</p>
+        <h1>Computer Store Logo</h1>
+        <p>Square profile picture for the laptop and desktop computer store.</p>
       </div>
       <div>
-        <a href="/src/assets/images/compfiti_social_logo_1796846308149.jpg" download="compfiti-social-logo.jpg" class="btn primary">Download Logo (JPG)</a>
+        <a href="/src/assets/images/compfiti_computers_logo.svg" download="compfiti-computers-logo.svg" class="btn primary">Download Logo (SVG)</a>
       </div>
     </div>
 
     <div class="card-panel" style="display:grid;place-items:center;padding:32px">
-      <img src="/src/assets/images/compfiti_social_logo_1796846308149.jpg" alt="compfiti Computer Spares and Repair Social Logo" referrerpolicy="no-referrer" style="width:min(360px,100%);height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,0.12);display:block">
+      <img src="/src/assets/images/compfiti_computers_logo.svg" alt="compfiti laptops and computers logo" style="width:min(360px,100%);height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,0.12);display:block">
     </div>
   </section>
 </main>
@@ -894,18 +943,17 @@ tr:last-child td{border-bottom:none}
         </div>
 
         <div class="f-group">
-          <label for="p-cat">Department</label>
+          <label for="p-cat">Computer type</label>
           <select id="p-cat">
-            <option value="0">Internal Parts</option>
-            <option value="1">Laptop Parts</option>
-            <option value="2">Accessories</option>
-            <option value="3">Networking &amp; Printing</option>
+            <option value="" disabled>Select computer type</option>
+            <option value="4">Laptops</option>
+            <option value="5">Desktop computers</option>
           </select>
         </div>
 
         <div class="f-group">
           <label for="p-sku">SKU code</label>
-          <input class="field mono" id="p-sku" maxlength="32" placeholder="e.g. MEM-D4S-16" required>
+          <input class="field mono" id="p-sku" maxlength="32" placeholder="e.g. LAP-HP-001" required>
         </div>
 
         <div class="f-group">
@@ -945,17 +993,17 @@ tr:last-child td{border-bottom:none}
 
         <div class="f-group span-2">
           <label for="p-spec">Spec line</label>
-          <input class="field" id="p-spec" maxlength="220" placeholder="e.g. DDR4 · 3200MT/s · 260-pin laptop">
+          <input class="field" id="p-spec" maxlength="220" placeholder="e.g. Core i5 · 16GB RAM · 512GB SSD">
         </div>
 
         <div class="f-group span-2">
-          <label for="p-note">Fitment / shopkeeper note</label>
-          <textarea class="field" id="p-note" maxlength="400" placeholder="Plain-English note shown on the product card and quick view"></textarea>
+          <label for="p-note">Product description</label>
+          <textarea class="field" id="p-note" maxlength="400" placeholder="Key details to help customers choose this computer"></textarea>
         </div>
 
         <div class="f-group span-2">
           <label for="p-box">What comes in the box</label>
-          <input class="field" id="p-box" maxlength="300" placeholder="e.g. 1× 16GB SODIMM stick · 6-month warranty">
+          <input class="field" id="p-box" maxlength="300" placeholder="List included items and warranty details">
         </div>
 
         <div class="f-group">
@@ -988,25 +1036,32 @@ import {
   DEFAULT_SITE_CONTENT,
   subscribeAuth,
   signInWithGoogle,
+  signInWithEmail,
   logOut,
   checkIsAdmin,
+  checkIsSuperadmin,
   loadAdminPortalData,
   loadAdminOrders,
+  loadAdminPendingSellerListings,
+  loadSuperadminAnalytics,
   updateCustomerOrder,
+  reviewSellerListing,
   saveProduct,
   removeProduct,
   saveSiteContent,
-  seedInitialCatalogAndContent,
+  seedDefaultSiteContent,
   isSafeProductImageUrl,
   uploadProductImage
-} from './firebase-store.js';
+} from './supabase-store.js';
 
 const $ = (s) => document.querySelector(s);
 
 let currentUser = null;
+let isSuperadmin = false;
 let siteData = { ...DEFAULT_SITE_CONTENT };
 let products = [];
 let orders = [];
+let sellerListings = [];
 let editingProductId = null;
 let pendingDeleteId = null;
 
@@ -1061,10 +1116,11 @@ function showErr(msg) {
 
 /* Tabs */
 function switchTab(name) {
+  if (name === 'analytics' && !isSuperadmin) return;
   document.querySelectorAll('#adminNav .tab-btn').forEach((btn) => {
     btn.setAttribute('aria-selected', String(btn.dataset.tab === name));
   });
-  ['products', 'orders', 'content', 'store', 'logo'].forEach((t) => {
+  ['products', 'sellerListings', 'orders', 'analytics', 'content', 'store', 'logo'].forEach((t) => {
     $(`#tab-${t}`).hidden = t !== name;
   });
 }
@@ -1079,9 +1135,9 @@ function initIconSelect() {
   const sel = $('#p-icon');
   sel.innerHTML = ICON_TYPES.map((k) => `<option value="${k}">${esc(ICON_LABELS[k] || k)}</option>`).join('');
   sel.addEventListener('change', () => {
-    $('#p-icon-preview').innerHTML = SVGS[sel.value] || SVGS.dimm;
+    $('#p-icon-preview').innerHTML = SVGS[sel.value] || SVGS.laptop;
   });
-  $('#p-icon-preview').innerHTML = SVGS[sel.value] || SVGS.dimm;
+  $('#p-icon-preview').innerHTML = SVGS[sel.value] || SVGS.laptop;
 }
 initIconSelect();
 
@@ -1109,16 +1165,17 @@ function renderProducts() {
   $('#adminProdCount').textContent = `${filtered.length} shown`;
 
   if (!filtered.length) {
-    $('#prodTableBody').innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--muted)">No products found. Click "+ Add product" or publish the initial 24 parts above.</td></tr>`;
+    $('#prodTableBody').innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--muted)">No computer listings found. Add a laptop or desktop computer to get started.</td></tr>`;
     return;
   }
 
   $('#prodTableBody').innerHTML = filtered.map((p) => {
     const isConfirming = pendingDeleteId === p.id;
+    const isLegacyListing = !CATS[p.category];
     const hasImg = isSafeProductImageUrl(p.imageUrl);
     const thumbHtml = hasImg
-      ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.name)}" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.parentElement.innerHTML=this.dataset.svg" data-svg="${esc(SVGS[p.iconType] || SVGS.dimm)}">`
-      : (SVGS[p.iconType] || SVGS.dimm);
+      ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.name)}" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-img');this.parentElement.innerHTML=this.dataset.svg" data-svg="${esc(SVGS[p.iconType] || SVGS.laptop)}">`
+      : (SVGS[p.iconType] || SVGS.laptop);
     return `
       <tr data-pid="${esc(p.id)}">
         <td>
@@ -1131,22 +1188,22 @@ function renderProducts() {
           </div>
         </td>
         <td class="mono">${esc(p.sku)}</td>
-        <td>${esc(CATS[p.category] || CATS[0])}</td>
+        <td>${esc(CATS[p.category] || 'Legacy listing (hidden from storefront)')}</td>
         <td>
-          <input type="number" min="0" max="10000000" step="50" class="field num inline-num js-quick-price" value="${Number(p.price)}" aria-label="Price for ${esc(p.name)}">
+          <input type="number" min="0" max="10000000" step="50" class="field num inline-num js-quick-price" value="${Number(p.price)}" aria-label="Price for ${esc(p.name)}"${isLegacyListing ? ' disabled' : ''}>
         </td>
         <td>
-          <input type="number" min="0" max="100000" step="1" class="field num inline-num inline-stock js-quick-stock" value="${Number(p.stock)}" aria-label="Stock for ${esc(p.name)}">
+          <input type="number" min="0" max="100000" step="1" class="field num inline-num inline-stock js-quick-stock" value="${Number(p.stock)}" aria-label="Stock for ${esc(p.name)}"${isLegacyListing ? ' disabled' : ''}>
         </td>
         <td>
-          <button type="button" class="btn ghost js-toggle-active" style="min-height:30px;padding:3px 8px">
-            <span class="status-label ${p.active !== false ? 'live' : 'hidden'}">${p.active !== false ? 'Visible' : 'Hidden'}</span>
+          <button type="button" class="btn ghost js-toggle-active" style="min-height:30px;padding:3px 8px"${isLegacyListing ? ' disabled' : ''}>
+            <span class="status-label ${!isLegacyListing && p.active !== false ? 'live' : 'hidden'}">${isLegacyListing ? 'Not public' : (p.active !== false ? 'Visible' : 'Hidden')}</span>
           </button>
         </td>
         <td>
           <div class="row-actions">
-            <button type="button" class="btn js-quick-save">Save</button>
-            <button type="button" class="btn js-edit-prod">Edit</button>
+            <button type="button" class="btn js-quick-save"${isLegacyListing ? ' disabled' : ''}>Save</button>
+            <button type="button" class="btn js-edit-prod"${isLegacyListing ? ' disabled' : ''}>Edit</button>
             <button type="button" class="btn danger js-del-prod">${isConfirming ? 'Confirm?' : 'Delete'}</button>
           </div>
         </td>
@@ -1164,7 +1221,9 @@ function renderOrders() {
     return;
   }
   body.innerHTML = orders.map((order) => {
-    const date = order.createdAt?.toDate ? order.createdAt.toDate().toLocaleString('en-KE') : 'Recently placed';
+    const dateValue = order.createdAt?.toDate ? order.createdAt.toDate() : order.createdAt;
+    const dateObject = dateValue ? new Date(dateValue) : null;
+    const date = dateObject && !Number.isNaN(dateObject.getTime()) ? dateObject.toLocaleString('en-KE') : 'Recently placed';
     const items = Array.isArray(order.items)
       ? order.items.map((item) => `${esc(item?.name || 'Product')} × ${esc(item?.quantity || 1)}`).join('<br>')
       : '';
@@ -1191,6 +1250,113 @@ async function refreshAdminOrders() {
     renderOrders();
   } catch (err) {
     showErr(err.message || 'Could not load customer orders.');
+  }
+}
+
+function renderSellerListings() {
+  const body = $('#sellerListingRows');
+  if (!sellerListings.length) {
+    body.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--muted)">No listings are waiting for review.</td></tr>';
+    return;
+  }
+  body.innerHTML = sellerListings.map((listing) => {
+    const dateValue = listing.createdAt?.toDate ? listing.createdAt.toDate() : listing.createdAt;
+    const dateObject = dateValue ? new Date(dateValue) : null;
+    const date = dateObject && !Number.isNaN(dateObject.getTime()) ? dateObject.toLocaleString('en-KE') : 'Recently submitted';
+    const image = isSafeProductImageUrl(listing.imageUrl)
+      ? `<a href="${esc(listing.imageUrl)}" target="_blank" rel="noopener noreferrer"><img src="${esc(listing.imageUrl)}" alt="${esc(listing.title)}" style="width:72px;height:56px;object-fit:cover;border-radius:6px"></a>`
+      : '';
+    return `<tr>
+      <td><div class="prod-cell">${image}<div><strong>${esc(listing.title)}</strong><div class="muted">${listing.computerType === 'desktop' ? 'Desktop computer' : 'Laptop'}</div><div class="muted">${esc(date)}</div></div></div></td>
+      <td>${esc(listing.specs)}</td>
+      <td class="num">${kes(listing.price)}</td>
+      <td>${esc(listing.contactPhone)}</td>
+      <td>${esc(listing.location)}</td>
+      <td><div class="row-actions">
+        <button type="button" class="btn primary js-review-listing" data-listing-id="${esc(listing.id)}" data-listing-status="approved">Approve</button>
+        <button type="button" class="btn danger js-review-listing" data-listing-id="${esc(listing.id)}" data-listing-status="rejected">Reject</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+async function refreshAdminSellerListings() {
+  try {
+    sellerListings = await loadAdminPendingSellerListings();
+    renderSellerListings();
+    return true;
+  } catch (err) {
+    showErr(err.message || 'Could not load seller listings.');
+    return false;
+  }
+}
+
+function renderAnalytics(data) {
+  const ordersData = data.orders || {};
+  const productData = data.products || {};
+  const listingData = data.sellerListings || {};
+  const customerData = data.customers || {};
+  const number = (value) => new Intl.NumberFormat('en-KE').format(Number(value) || 0);
+  const card = (label, value) => `<div class="stat-box"><div class="stat-label">${label}</div><div class="stat-val num">${value}</div></div>`;
+  const statuses = Object.entries(ordersData.byStatus || {}).sort(([a], [b]) => a.localeCompare(b));
+  const monthlyOrders = Array.isArray(data.monthlyOrders) ? data.monthlyOrders : [];
+
+  $('#analyticsContent').innerHTML = `
+    <h2 style="font-size:21px;margin:12px 0">Orders &amp; value</h2>
+    <div class="stats">
+      ${card('Total orders', number(ordersData.total))}
+      ${card('Order value (excl. cancelled)', kes(ordersData.orderValue))}
+      ${card('Average order value', kes(ordersData.averageOrderValue))}
+      ${card('Verified customers', number(customerData.verified))}
+    </div>
+    <h2 style="font-size:21px;margin:24px 0 12px">Products &amp; inventory</h2>
+    <div class="stats">
+      ${card('Total computers', number(productData.total))}
+      ${card('Visible on storefront', number(productData.active))}
+      ${card('Low stock (1–3)', number(productData.lowStock))}
+      ${card('Out of stock', number(productData.outOfStock))}
+    </div>
+    <p class="muted" style="margin-top:8px">Units in stock: <strong>${number(productData.unitsInStock)}</strong></p>
+    <h2 style="font-size:21px;margin:24px 0 12px">Seller listings</h2>
+    <div class="stats">
+      ${card('Total listings', number(listingData.total))}
+      ${card('Pending review', number(listingData.pending))}
+      ${card('Approved', number(listingData.approved))}
+      ${card('Rejected', number(listingData.rejected))}
+    </div>
+    <h2 style="font-size:21px;margin:24px 0 12px">Customer activity</h2>
+    <div class="stats">
+      ${card('Registered customers', number(customerData.registered))}
+      ${card('Email verified', number(customerData.verified))}
+      ${card('New in the last 30 days', number(customerData.newLast30Days))}
+    </div>
+    <h2 style="font-size:21px;margin:24px 0 12px">Order trend — last 6 months</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Month</th><th>Orders</th><th>Order value (excl. cancelled)</th></tr></thead>
+        <tbody>${monthlyOrders.length ? monthlyOrders.map((month) => `
+          <tr><td>${esc(month.month)}</td><td class="num">${number(month.orders)}</td><td class="num">${kes(month.orderValue)}</td></tr>
+        `).join('') : '<tr><td colspan="3" style="text-align:center;padding:24px;color:var(--muted)">No order history yet.</td></tr>'}</tbody>
+      </table>
+    </div>
+    <h2 style="font-size:21px;margin:24px 0 12px">Orders by status</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Status</th><th>Orders</th></tr></thead>
+        <tbody>${statuses.length ? statuses.map(([status, total]) => `
+          <tr><td>${esc(status)}</td><td class="num">${number(total)}</td></tr>
+        `).join('') : '<tr><td colspan="2" style="text-align:center;padding:24px;color:var(--muted)">No order history yet.</td></tr>'}</tbody>
+      </table>
+    </div>`;
+}
+
+async function refreshSuperadminAnalytics() {
+  if (!isSuperadmin) return;
+  try {
+    const data = await loadSuperadminAnalytics();
+    renderAnalytics(data);
+  } catch (err) {
+    showErr(err.message || 'Could not load reports and analytics.');
   }
 }
 
@@ -1248,6 +1414,7 @@ async function refreshWorkspace() {
     populateForms();
     renderProducts();
     await refreshAdminOrders();
+    await refreshAdminSellerListings();
   } catch (err) {
     showErr(err.message || 'Could not load store records.');
   }
@@ -1274,7 +1441,11 @@ function openProductModal(prod = null) {
   $('#pmErr').hidden = true;
   $('#pmHeading').textContent = prod ? `Edit ${prod.name}` : 'Add product';
   $('#p-name').value = prod ? prod.name : '';
-  $('#p-cat').value = prod ? String(prod.category) : '0';
+  $('#p-cat').value = prod && CATS[prod.category] ? String(prod.category) : (prod ? '' : '4');
+  if (prod && !CATS[prod.category]) {
+    $('#pmErr').textContent = 'This older listing is hidden from the storefront. Choose a laptop or desktop type before saving it.';
+    $('#pmErr').hidden = false;
+  }
   $('#p-sku').value = prod ? prod.sku : '';
   $('#p-price').value = prod ? String(prod.price) : '';
   $('#p-stock').value = prod ? String(prod.stock) : '10';
@@ -1284,8 +1455,8 @@ function openProductModal(prod = null) {
     : '';
   $('#p-image-file').value = '';
   syncImagePreview($('#p-imageUrl').value);
-  $('#p-icon').value = prod ? prod.iconType : 'dimm';
-  $('#p-icon-preview').innerHTML = SVGS[$('#p-icon').value] || SVGS.dimm;
+  $('#p-icon').value = prod && ICON_TYPES.includes(prod.iconType) ? prod.iconType : 'laptop';
+  $('#p-icon-preview').innerHTML = SVGS[$('#p-icon').value] || SVGS.laptop;
   $('#p-spec').value = prod ? prod.spec : '';
   $('#p-note').value = prod ? prod.note : '';
   $('#p-box').value = prod ? prod.box : '';
@@ -1434,6 +1605,8 @@ $('#prodTableBody').addEventListener('click', async (e) => {
 $('#adminSearch').addEventListener('input', renderProducts);
 $('#adminCatFilter').addEventListener('change', renderProducts);
 $('#refreshOrders').addEventListener('click', refreshAdminOrders);
+$('#refreshSellerListings').addEventListener('click', refreshAdminSellerListings);
+$('#refreshAnalytics').addEventListener('click', refreshSuperadminAnalytics);
 $('#adminOrderRows').addEventListener('click', async (e) => {
   const button = e.target.closest('.js-save-order');
   if (!button) return;
@@ -1448,6 +1621,23 @@ $('#adminOrderRows').addEventListener('click', async (e) => {
   } catch (err) {
     showErr(err.message || 'Could not update order tracking.');
   } finally {
+    button.disabled = false;
+  }
+});
+
+$('#sellerListingRows').addEventListener('click', async (e) => {
+  const button = e.target.closest('.js-review-listing');
+  if (!button) return;
+  button.disabled = true;
+  try {
+    await reviewSellerListing(button.dataset.listingId, button.dataset.listingStatus);
+    sellerListings = sellerListings.filter((listing) => String(listing.id) !== button.dataset.listingId);
+    renderSellerListings();
+    if (await refreshAdminSellerListings()) {
+      showOk(button.dataset.listingStatus === 'approved' ? 'Listing approved and published.' : 'Listing rejected.');
+    }
+  } catch (err) {
+    showErr(err.message || 'Could not update seller listing.');
     button.disabled = false;
   }
 });
@@ -1476,14 +1666,14 @@ $('#seedBtn').addEventListener('click', async () => {
   btn.disabled = true;
   btn.textContent = 'Publishing...';
   try {
-    await seedInitialCatalogAndContent();
+    await seedDefaultSiteContent();
     await refreshWorkspace();
-    showOk('Published all 24 parts and site content to the live database.');
+    showOk('Published the default store copy.');
   } catch (err) {
     showErr(err.message || 'Could not publish initial catalog.');
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Publish initial 24 parts & copy';
+    btn.textContent = 'Publish store copy';
   }
 });
 
@@ -1499,9 +1689,18 @@ async function handleGoogleLogin() {
 }
 
 $('#signInBtn').addEventListener('click', handleGoogleLogin);
+$('#adminEmailForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  $('#authError').hidden = true;
+  try {
+    await signInWithEmail($('#adminEmail').value, $('#adminPassword').value);
+  } catch (err) {
+    $('#authError').textContent = err.message || 'Email sign-in failed.';
+    $('#authError').hidden = false;
+  }
+});
 $('#switchAccountBtn').addEventListener('click', async () => {
   await logOut();
-  await handleGoogleLogin();
 });
 $('#signOutBtn').addEventListener('click', () => logOut());
 
@@ -1510,6 +1709,9 @@ subscribeAuth(async (user) => {
   $('#authLoading').hidden = true;
 
   if (!user) {
+    isSuperadmin = false;
+    $('#analyticsTabBtn').hidden = true;
+    $('#adminRoleLabel').textContent = 'Admin Portal';
     $('#authGate').hidden = false;
     $('#authSignedOut').hidden = false;
     $('#authDenied').hidden = true;
@@ -1527,6 +1729,9 @@ subscribeAuth(async (user) => {
   }
 
   if (!allowed) {
+    isSuperadmin = false;
+    $('#analyticsTabBtn').hidden = true;
+    $('#adminRoleLabel').textContent = 'Admin Portal';
     $('#deniedEmail').textContent = user.email || user.uid;
     $('#authGate').hidden = false;
     $('#authSignedOut').hidden = true;
@@ -1541,7 +1746,12 @@ subscribeAuth(async (user) => {
   $('#workspace').hidden = false;
   $('#adminNav').hidden = false;
   $('#signOutBtn').hidden = false;
+  isSuperadmin = checkIsSuperadmin(user);
+  $('#analyticsTabBtn').hidden = !isSuperadmin;
+  $('#adminRoleLabel').textContent = isSuperadmin ? 'Superadmin' : 'Admin Portal';
+  switchTab(isSuperadmin ? 'analytics' : 'products');
   await refreshWorkspace();
+  if (isSuperadmin) await refreshSuperadminAnalytics();
 });
 </script>
 </body>

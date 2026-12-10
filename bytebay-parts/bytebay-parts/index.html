@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>compfiti Computer Spares and Repair — Nairobi CBD</title>
-<meta name="description" content="Laptop batteries, chargers, screens, RAM, SSDs, and walk-in repairs at Reliance Centre, Moi Avenue, Nairobi. Delivery across Kenya.">
-<meta property="og:title" content="compfiti Computer Spares and Repair — Nairobi CBD">
-<meta property="og:description" content="Computer spares, upgrades, and laptop repairs at Reliance Centre, Moi Avenue, Nairobi, with delivery across Kenya.">
+<title>compfiti Computers — Laptops &amp; Desktop PCs in Nairobi</title>
+<meta name="description" content="Shop laptops and desktop computers at compfiti, Reliance Centre, Moi Avenue, Nairobi. Delivery available across Kenya.">
+<meta property="og:title" content="compfiti Computers — Laptops &amp; Desktop PCs in Nairobi">
+<meta property="og:description" content="Shop laptops and desktop computers at compfiti in Nairobi, with delivery available across Kenya.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -201,24 +201,50 @@ header.top{
   height:15px;
   fill:#ffffff;
 }
-nav.navlinks{
-  display:flex;
-  align-items:center;
-  gap:22px;
+.nav-menu{position:relative;flex-shrink:0}
+.nav-menu-toggle{
+  width:40px;
+  height:40px;
+  padding:0;
+  border-radius:8px;
 }
-nav.navlinks a{
+.nav-menu-toggle svg{width:20px;height:20px;fill:currentColor}
+.nav-menu-panel{
+  position:absolute;
+  top:calc(100% + 10px);
+  right:0;
+  z-index:40;
+  display:grid;
+  gap:2px;
+  width:min(240px,calc(100vw - 32px));
+  padding:8px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface);
+  box-shadow:0 12px 32px rgba(0,0,0,0.16);
+}
+.nav-menu-panel a{
+  padding:10px 12px;
+  border-radius:8px;
+  color:var(--muted);
   font-size:14px;
   font-weight:500;
-  color:var(--muted);
-  white-space:nowrap;
-  flex-shrink:0;
-  padding:4px 0;
-  border-bottom:1px solid transparent;
-  transition:color 150ms var(--ease),border-color 150ms var(--ease);
+  transition:background 150ms var(--ease),color 150ms var(--ease);
 }
-nav.navlinks a:hover{
+.nav-menu-panel a:hover{
+  background:var(--surface-alt);
   color:var(--ink);
-  border-bottom-color:var(--ink);
+}
+.nav-menu-actions{
+  display:grid;
+  gap:4px;
+  margin-top:4px;
+  padding-top:8px;
+  border-top:1px solid var(--line);
+}
+.nav-menu-actions .btn{
+  width:100%;
+  justify-content:flex-start;
 }
 .nav-cta{flex-shrink:0}
 
@@ -327,6 +353,14 @@ nav.navlinks a:hover{
   height:100%;
   object-fit:cover;
 }
+.media-frame .device-art{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  padding:12%;
+  color:var(--accent);
+}
 .media-fallback{
   position:absolute;
   inset:0;
@@ -431,6 +465,14 @@ section.band{
   height:100%;
   object-fit:cover;
 }
+.dept-icon{
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+  color:var(--accent);
+}
+.dept-icon svg{width:44%;height:auto;max-height:70%}
 .dept-info{
   padding:14px 16px 16px;
   display:flex;
@@ -712,7 +754,7 @@ section.band{
 /* Featured and trending product rails */
 .product-rail{
   display:grid;
-  grid-auto-columns:minmax(230px,1fr);
+  grid-auto-columns:minmax(220px,260px);
   grid-auto-flow:column;
   gap:16px;
   overflow-x:auto;
@@ -721,6 +763,27 @@ section.band{
   scrollbar-width:thin;
 }
 .product-rail .card{scroll-snap-align:start}
+.marketplace-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+.community-card img{
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  display:block;
+}
+.community-card .card-body{gap:10px}
+.community-contact{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.listing-status{
+  display:inline-flex;
+  padding:4px 8px;
+  border-radius:999px;
+  background:var(--surface-alt);
+  color:var(--muted);
+  font-size:12px;
+}
 .rail-controls{display:flex;gap:8px}
 .rail-controls button{width:40px;height:40px;padding:0}
 .feature-band{
@@ -766,9 +829,6 @@ section.band{
 .spec-table{width:100%;border-collapse:collapse;font-size:13px}
 .spec-table th,.spec-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .spec-table th{width:38%;color:var(--muted);font-weight:500}
-.compat-check{padding-top:12px;border-top:1px solid var(--line)}
-.compat-check .field{margin-top:7px}
-.compat-result{margin-top:8px;font-size:13px;color:var(--muted)}
 .suggestions{
   position:absolute;z-index:20;top:calc(100% + 4px);left:0;right:0;
   max-height:260px;overflow:auto;background:var(--surface);
@@ -785,24 +845,24 @@ section.band{
 .order-card-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .order-status{display:inline-flex;padding:3px 8px;border-radius:999px;background:var(--tint);font-size:12px}
 
-/* Workshop & Human Proof Section */
-.workshop-split{
+/* Computer Buying Guide */
+.buying-guide-split{
   display:grid;
   grid-template-columns:1fr 1.1fr;
   gap:clamp(24px,4vw,48px);
   align-items:stretch;
 }
-.workshop-copy{
+.buying-guide-copy{
   display:flex;
   flex-direction:column;
   justify-content:center;
   gap:14px;
 }
-.workshop-copy h2{
+.buying-guide-copy h2{
   font-size:clamp(24px,3vw,32px);
   line-height:1.18;
 }
-.workshop-copy p{
+.buying-guide-copy p{
   color:var(--muted);
   font-size:15px;
   max-width:56ch;
@@ -885,7 +945,7 @@ footer.site-foot{
   color:var(--muted);
 }
 
-/* Shade, Slide-Over Bag Drawer, and Part Detail Modal */
+/* Shade, Slide-Over Bag Drawer, and Product Detail Modal */
 .shade{
   position:fixed;
   inset:0;
@@ -1125,11 +1185,8 @@ aside.drawer.open{transform:translateX(0)}
   .whatsapp-fab svg{width:20px;height:20px}
 }
 
-@media (max-width:1040px){
-  nav.navlinks{display:none}
-}
 @media (max-width:960px){
-  .hero-split,.workshop-split{grid-template-columns:1fr}
+  .hero-split,.buying-guide-split{grid-template-columns:1fr}
   .dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .guide-grid{grid-template-columns:1fr}
@@ -1148,7 +1205,6 @@ aside.drawer.open{transform:translateX(0)}
   .modal-card{grid-template-columns:1fr}
   .modal-visual{border-right:none;border-bottom:1px solid var(--line)}
   .filter-panel{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .product-rail{grid-auto-columns:minmax(78vw,1fr)}
   .feature-band{margin-left:-4px;margin-right:-4px;padding:20px 16px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -1161,8 +1217,8 @@ aside.drawer.open{transform:translateX(0)}
 
 <header class="top">
   <div class="bar">
-    <a href="#top" class="brand" aria-label="compfiti Computer Spares and Repair home">
-      <svg class="brand-mark" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+    <a href="#top" class="brand" aria-label="compfiti Computers home">
+      <svg class="legacy-brand-mark" viewBox="0 0 120 90" fill="none" aria-hidden="true" style="display:none">
         <!-- Back sweeping orbit -->
         <path d="M23 26C16 10 34 2 60 13C43 9 26 12 23 26Z" fill="var(--copper)"/>
         <!-- Laptop screen frame -->
@@ -1185,22 +1241,19 @@ aside.drawer.open{transform:translateX(0)}
         <!-- Open-end wrench + sweeping crescent swoosh -->
         <path d="M25.5 27C28.5 28.2 31 31.5 30.8 35.8C30.7 37.3 31.2 38.8 32.3 40.1C48.5 59.5 76 77.5 96.5 71C100.5 69.7 103 67.5 104 64.5C105.2 71.5 100 78.5 90.5 79.5C72 81.5 47 64.5 27.2 43.2C25.8 41.7 24.3 41.2 22.4 41.2C17.8 41.2 13.8 37.8 13.2 33.2C12.9 30.8 13.6 28.4 15.1 26.7L18.4 31.8L24.2 31.2L25.5 27Z" fill="var(--copper)"/>
       </svg>
+      <svg class="brand-mark" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+        <rect x="30" y="10" width="60" height="43" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
+        <circle cx="60" cy="49" r="1.8" fill="var(--copper)"/>
+        <path d="M18 61h84l-8 11H26z" fill="var(--accent)"/>
+        <path d="M42 64h36" stroke="var(--surface)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
       <span class="brand-wordmark">
-        <span class="brand-name-row"><strong>compfiti</strong><span class="brand-sub">Computer Spares &amp; Repair</span></span>
-        <span class="brand-tagline js-brand-tagline">Genuine Parts. Precision Repairs.</span>
+        <span class="brand-name-row"><strong>compfiti</strong><span class="brand-sub">Laptops &amp; Computers</span></span>
+        <span class="brand-tagline js-brand-tagline">Computers for the way you work.</span>
       </span>
     </a>
-    <nav class="navlinks" aria-label="Primary navigation">
-      <a href="#departments">Departments</a>
-      <a href="#featured">Featured</a>
-      <a href="#catalog">Catalog</a>
-      <a href="#trending">Trending</a>
-      <a href="#workshop">Our Workshop</a>
-      <a href="#delivery">Delivery</a>
-    </nav>
     <div class="nav-cta">
-      <div style="display:flex;align-items:center;gap:12px">
-        <div class="top-socials" aria-label="Social media channels">
+      <div class="top-socials" aria-label="Social media channels">
           <a href="https://wa.me/254705319250" class="social-icon-btn wa js-wa-link" target="_blank" rel="noopener noreferrer" title="WhatsApp">
             <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.482 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
           </a>
@@ -1210,10 +1263,24 @@ aside.drawer.open{transform:translateX(0)}
           <a href="https://instagram.com" class="social-icon-btn ig" target="_blank" rel="noopener noreferrer" title="Instagram">
             <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
           </a>
-        </div>
-        <button class="btn primary num" id="openCart" aria-label="Open shopping bag">Bag (<span id="badge">0</span>)</button>
-        <button class="btn" id="openAccount" aria-label="Open your account">Account</button>
       </div>
+    </div>
+    <div class="nav-menu">
+      <button class="btn ghost nav-menu-toggle" id="navMenuToggle" type="button" aria-label="Open navigation menu" aria-controls="primaryMenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+      </button>
+      <nav class="nav-menu-panel" id="primaryMenu" aria-label="Primary navigation" hidden>
+        <a href="#departments">Shop computers</a>
+        <a href="#featured">Featured</a>
+        <a href="#catalog">All computers</a>
+        <a href="#trending">Popular</a>
+        <a href="#shopping-guide">Buying guide</a>
+        <a href="#delivery">Delivery</a>
+        <div class="nav-menu-actions">
+          <button class="btn primary num" id="openCart" type="button" aria-label="Open shopping bag">Bag (<span id="badge">0</span>)</button>
+          <button class="btn" id="openAccount" type="button" aria-label="Log in or create an account">Log in / Sign up</button>
+        </div>
+      </nav>
     </div>
   </div>
 </header>
@@ -1224,17 +1291,23 @@ aside.drawer.open{transform:translateX(0)}
       <div class="hero-split">
         <div class="hero-copy">
           <p class="eyebrow" id="cmsHeroEyebrow">Reliance Centre, Moi Avenue &middot; Nairobi</p>
-          <h1 id="cmsHeroTitle">Laptop spares, upgrades, and repairs under one roof.</h1>
-          <p id="cmsHeroSubtitle">Drop by our Nairobi CBD counter or order for delivery anywhere in Kenya. We stock tested RAM, SSDs, batteries, 3-pin chargers, screens, and everyday office gear&mdash;call or WhatsApp <a href="tel:+254705319250" class="text-link num js-phone-link">0705319250</a> if you want us to check compatibility first.</p>
+          <h1 id="cmsHeroTitle">Find the right laptop or desktop for your work.</h1>
+          <p id="cmsHeroSubtitle">Shop dependable laptops and desktop computers from our Nairobi CBD store, with delivery available across Kenya. Contact us for help choosing.</p>
           <div class="hero-actions">
-            <a href="#catalog" class="btn primary" id="cmsHeroPrimaryCta">Shop parts</a>
-            <a href="#workshop" class="text-link" id="cmsHeroSecondaryCta">Walk-in repairs &amp; checks</a>
+            <a href="#catalog" class="btn primary" id="cmsHeroPrimaryCta">Shop computers</a>
+            <a href="#shopping-guide" class="text-link" id="cmsHeroSecondaryCta">Contact our team</a>
           </div>
         </div>
         <div class="media-frame">
-          <img src="/src/assets/images/hero_nairobi_workbench_1796815545225.jpg" alt="Laptop memory, NVMe drive, and tools on our repair bench in Nairobi" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-broken')">
+          <svg class="device-art" viewBox="0 0 640 420" fill="none" aria-label="Laptop and desktop computer">
+            <rect x="44" y="46" width="360" height="250" rx="14" stroke="currentColor" stroke-width="14"/>
+            <path d="M22 326h404l-34 34H58z" fill="currentColor"/>
+            <rect x="448" y="88" width="150" height="206" rx="12" stroke="currentColor" stroke-width="14"/>
+            <path d="M485 324h76M523 294v30" stroke="currentColor" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="523" cy="254" r="8" fill="var(--copper)"/>
+          </svg>
           <div class="media-fallback">
-            <span>compfiti Workshop &middot; Moi Avenue, Nairobi</span>
+            <span>Laptops &amp; desktop computers &middot; Nairobi</span>
           </div>
         </div>
       </div>
@@ -1249,8 +1322,8 @@ aside.drawer.open{transform:translateX(0)}
           <div class="trust-desc" id="cmsTrust2Desc">Courier dispatch across Kenya in 1&ndash;4 days</div>
         </div>
         <div class="trust-item">
-          <div class="trust-label" id="cmsTrust3Label">Parts Warranty</div>
-          <div class="trust-desc" id="cmsTrust3Desc">6-month replacement cover on core parts</div>
+          <div class="trust-label" id="cmsTrust3Label">Product warranty</div>
+          <div class="trust-desc" id="cmsTrust3Desc">Warranty details listed with each computer</div>
         </div>
         <div class="trust-item">
           <div class="trust-label" id="cmsTrust4Label">Free Delivery</div>
@@ -1265,8 +1338,8 @@ aside.drawer.open{transform:translateX(0)}
       <div class="section-head">
         <div>
           <p class="eyebrow">Built for better setups</p>
-          <h2>Featured upgrades</h2>
-          <p>Workshop-picked essentials, with the specs and fit details up front.</p>
+          <h2>Featured laptops</h2>
+          <p>Explore selected laptops with specifications and pricing up front.</p>
         </div>
         <div class="rail-controls" aria-label="Featured products controls">
           <button type="button" class="btn" data-rail-scroll="featuredRail" data-direction="-1" aria-label="Previous featured products">&larr;</button>
@@ -1281,8 +1354,8 @@ aside.drawer.open{transform:translateX(0)}
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2 id="cmsDeptHeading">Shop by department</h2>
-          <p id="cmsDeptSub">Browse by category, or jump straight to the parts list below.</p>
+          <h2 id="cmsDeptHeading">Shop computers</h2>
+          <p id="cmsDeptSub">Browse laptops and desktop computers.</p>
         </div>
       </div>
       <div class="dept-grid" id="deptGrid"></div>
@@ -1293,11 +1366,11 @@ aside.drawer.open{transform:translateX(0)}
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Good picks for your next upgrade</p>
-          <h2>Trending now</h2>
-          <p>Popular parts and accessories selected by our workshop team.</p>
+          <p class="eyebrow">Customer favourites</p>
+          <h2>Popular computers</h2>
+          <p>Discover popular laptops and desktop computers.</p>
         </div>
-        <a href="#catalog" class="text-link">Browse all parts</a>
+        <a href="#catalog" class="text-link">Browse all computers</a>
       </div>
       <div class="product-rail" id="trendingRail" aria-label="Trending products"></div>
     </div>
@@ -1307,8 +1380,8 @@ aside.drawer.open{transform:translateX(0)}
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2 id="cmsCatalogHeading">Parts catalog</h2>
-          <p id="cmsCatalogSub">Shelf pricing in Kenyan Shillings with specs listed upfront.</p>
+          <h2 id="cmsCatalogHeading">Laptops &amp; desktop computers</h2>
+          <p id="cmsCatalogSub">Compare available computers, specifications, and prices in Kenyan Shillings.</p>
         </div>
       </div>
 
@@ -1316,7 +1389,7 @@ aside.drawer.open{transform:translateX(0)}
         <div class="toolbar-top">
           <div class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="q" type="search" placeholder="Search by part, socket, wattage, or SKU (e.g. DDR4, 65W, NVMe)" aria-label="Search parts catalog">
+            <input id="q" type="search" placeholder="Search by computer model, brand, or specification" aria-label="Search computers">
             <div class="suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions" hidden></div>
             <button type="button" class="clear-search" id="clearSearch" aria-label="Clear search" hidden>&times;</button>
           </div>
@@ -1340,8 +1413,8 @@ aside.drawer.open{transform:translateX(0)}
             <div class="seg-tabs" id="brandTabs" role="group" aria-label="Filter by laptop brand"></div>
           </div>
           <div class="filter-panel" aria-label="Advanced product filters">
-            <label for="filterCpu">CPU / platform
-              <input id="filterCpu" type="search" placeholder="e.g. Ryzen, LGA1700">
+            <label for="filterCpu">Processor
+              <input id="filterCpu" type="search" placeholder="e.g. Core i5, Ryzen 7">
             </label>
             <label for="filterRam">RAM
               <input id="filterRam" type="search" placeholder="e.g. DDR4, 16GB">
@@ -1364,45 +1437,60 @@ aside.drawer.open{transform:translateX(0)}
     </div>
   </section>
 
-  <section class="band" id="workshop">
+  <section class="band" id="community-marketplace">
     <div class="wrap">
-      <div class="workshop-split">
-        <div class="media-frame">
-          <img src="/src/assets/images/dispatch_nairobi_pack_1796815546461.jpg" alt="Anti-static packed computer memory and SSD in a kraft dispatch parcel on our counter" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-broken')">
-          <div class="media-fallback">
-            <span>ESD-Safe Packing &amp; Courier Dispatch</span>
-          </div>
+      <div class="section-head">
+        <div>
+          <h2>Community computer listings</h2>
+          <p>Browse seller listings reviewed before they are published.</p>
         </div>
-        <div class="workshop-copy">
-          <p class="eyebrow" id="cmsWorkshopEyebrow">Walk-In Counter &amp; Dispatch</p>
-          <h2 id="cmsWorkshopHeading">Bring your laptop in, or let us check the part before it leaves.</h2>
-          <p id="cmsWorkshopPara1">Most returns happen over small mismatches&mdash;a 4.5&times;3.0mm versus 7.4&times;5.0mm charger pin, DDR4 versus DDR3L memory, or a 30-pin versus 40-pin screen cable. Send a photo of your old part or the sticker underneath your laptop before we pack your parcel.</p>
-          <p id="cmsWorkshopPara2">Need it fitted? Drop your laptop at Ground Floor, Reliance Centre on Moi Avenue for screen swaps, keyboard replacements, SSD upgrades with Windows migration, or fan cleaning&mdash;most jobs are ready the same afternoon.</p>
+        <button type="button" class="btn primary" id="openAccountSell">Sell your computer</button>
+      </div>
+      <div class="marketplace-grid" id="marketplaceGrid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="shopping-guide">
+    <div class="wrap">
+      <div class="buying-guide-split">
+        <div class="media-frame">
+          <svg class="device-art" viewBox="0 0 640 420" fill="none" aria-label="Laptop computer">
+            <rect x="132" y="46" width="376" height="274" rx="18" stroke="currentColor" stroke-width="16"/>
+            <path d="M72 354h496l-42 28H114z" fill="currentColor"/>
+            <path d="M258 356h124" stroke="var(--surface)" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="320" cy="64" r="5" fill="var(--copper)"/>
+          </svg>
+        </div>
+        <div class="buying-guide-copy">
+          <p class="eyebrow" id="cmsWorkshopEyebrow">Choose with confidence</p>
+          <h2 id="cmsWorkshopHeading">A computer for work, study, and everything in between.</h2>
+          <p id="cmsWorkshopPara1">Explore laptops for flexible everyday use and desktop computers for a dedicated workspace.</p>
+          <p id="cmsWorkshopPara2">Each listing includes the key specifications, current price, and availability to help you choose the right computer.</p>
           <div class="bench-points">
             <div class="bench-point">
-              <strong id="cmsBench1Title">Proper 3-pin power cords</strong>
-              <span id="cmsBench1Desc">Every laptop charger ships with a fused Kenyan Type G cable.</span>
+              <strong id="cmsBench1Title">Clear specifications</strong>
+              <span id="cmsBench1Desc">Review processor, memory, storage, and display details on each listing.</span>
             </div>
             <div class="bench-point">
-              <strong id="cmsBench2Title">Direct workshop desk</strong>
-              <span id="cmsBench2Desc">Call or email before 3:00pm for same-day Nairobi dispatch.</span>
+              <strong id="cmsBench2Title">Delivery across Kenya</strong>
+              <span id="cmsBench2Desc">Contact our team to confirm delivery options and fees.</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="guide-grid" aria-label="Workshop services and ordering guide">
+      <div class="guide-grid" aria-label="Computer buying guide">
         <div class="guide-card">
-          <h3 id="cmsGuide1Title">Walk-in laptop repairs</h3>
-          <p id="cmsGuide1Desc">Screen and keyboard replacements, charging port repairs, hinge fixes, fresh thermal paste, and Windows or driver setups done at our Moi Avenue counter.</p>
+          <h3 id="cmsGuide1Title">Laptops</h3>
+          <p id="cmsGuide1Desc">Portable computers for work, school, and everyday use.</p>
         </div>
         <div class="guide-card">
-          <h3 id="cmsGuide2Title">Checking compatibility</h3>
-          <p id="cmsGuide2Desc">Type your laptop or motherboard model in the checkout note, or send a photo of your old battery, charger label, or RAM stick to our workshop line.</p>
+          <h3 id="cmsGuide2Title">Desktop computers</h3>
+          <p id="cmsGuide2Desc">Full-size computers for office, home, and dedicated workspaces.</p>
         </div>
         <div class="guide-card">
-          <h3 id="cmsGuide3Title">Warranty &amp; swaps</h3>
-          <p id="cmsGuide3Desc">Unopened parts can be exchanged within 14 days at the shop. RAM, SSDs, batteries, and power adapters carry a 6-month replacement warranty.</p>
+          <h3 id="cmsGuide3Title">Product support</h3>
+          <p id="cmsGuide3Desc">Contact our team with questions about a computer before you order.</p>
         </div>
       </div>
     </div>
@@ -1414,7 +1502,7 @@ aside.drawer.open{transform:translateX(0)}
     <div class="foot-grid">
       <div class="foot-col">
         <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
-          <svg width="64" height="48" viewBox="0 0 120 90" fill="none" aria-hidden="true" style="flex-shrink:0">
+          <svg class="legacy-footer-mark" width="64" height="48" viewBox="0 0 120 90" fill="none" aria-hidden="true" style="display:none;flex-shrink:0">
             <path d="M23 26C16 10 34 2 60 13C43 9 26 12 23 26Z" fill="var(--copper)"/>
             <path d="M46 49L53 19L105 7L96 49H46Z" fill="var(--accent)"/>
             <path d="M106.5 9L109 11L99.5 50.5L97 49.5L106.5 9Z" fill="var(--accent)"/>
@@ -1430,16 +1518,22 @@ aside.drawer.open{transform:translateX(0)}
             <path d="M27 42.5C46 64 78 82 103 65" stroke="var(--bg)" stroke-width="6.5" stroke-linecap="round"/>
             <path d="M25.5 27C28.5 28.2 31 31.5 30.8 35.8C30.7 37.3 31.2 38.8 32.3 40.1C48.5 59.5 76 77.5 96.5 71C100.5 69.7 103 67.5 104 64.5C105.2 71.5 100 78.5 90.5 79.5C72 81.5 47 64.5 27.2 43.2C25.8 41.7 24.3 41.2 22.4 41.2C17.8 41.2 13.8 37.8 13.2 33.2C12.9 30.8 13.6 28.4 15.1 26.7L18.4 31.8L24.2 31.2L25.5 27Z" fill="var(--copper)"/>
           </svg>
+          <svg width="64" height="48" viewBox="0 0 120 90" fill="none" aria-hidden="true" style="flex-shrink:0">
+            <rect x="30" y="10" width="60" height="43" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
+            <circle cx="60" cy="49" r="1.8" fill="var(--copper)"/>
+            <path d="M18 61h84l-8 11H26z" fill="var(--accent)"/>
+            <path d="M42 64h36" stroke="var(--surface)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
           <div>
             <h3 style="margin-bottom:2px;font-family:var(--f-brand);font-style:italic;font-weight:700;font-size:24px;letter-spacing:-0.02em;color:var(--accent);line-height:1.05">compfiti</h3>
-            <div style="font-family:var(--f-body);font-size:13px;font-weight:600;letter-spacing:0.04em;color:var(--copper)">Computer Spares &amp; Repair</div>
-            <div class="brand-tagline js-brand-tagline" style="margin-top:2px">Genuine Parts. Precision Repairs.</div>
+            <div style="font-family:var(--f-body);font-size:13px;font-weight:600;letter-spacing:0.04em;color:var(--copper)">Laptops &amp; Computers</div>
+            <div class="brand-tagline js-brand-tagline" style="margin-top:2px">Computers for the way you work.</div>
           </div>
         </div>
-        <p id="cmsShopAddress">Ground Floor, Reliance Centre, Moi Avenue, Nairobi CBD. Walk in for spare parts, laptop diagnostics, upgrades, and order pickups.</p>
+        <p id="cmsShopAddress">Ground Floor, Reliance Centre, Moi Avenue, Nairobi CBD.</p>
       </div>
       <div class="foot-col">
-        <h3>Delivery &amp; Exchanges</h3>
+        <h3>Delivery options</h3>
         <p id="cmsDeliverySummary">Nairobi &amp; environs: KES 250 (same day or next morning). Mombasa, Kisumu, Nakuru &amp; Eldoret: KES 450 (1&ndash;2 days). Other counties: KES 700 (2&ndash;4 days). Free delivery on orders over KES 15,000.</p>
       </div>
       <div class="foot-col">
@@ -1452,9 +1546,9 @@ aside.drawer.open{transform:translateX(0)}
       </div>
     </div>
     <div class="foot-bottom">
-      <span>compfiti Computer Spares and Repair &middot; Reliance Centre, Moi Avenue, Nairobi</span>
+      <span>compfiti Laptops &amp; Computers &middot; Reliance Centre, Moi Avenue, Nairobi</span>
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-        <a href="/admin" class="text-link" style="font-size:13px">Admin Portal</a>
+        <button type="button" class="text-link" id="openAccountFooter" style="background:none;border:0;cursor:pointer;font:inherit">Log in or create an account</button>
         <button type="button" class="btn ghost" id="themeToggle" style="min-height:32px;padding:4px 10px;font-size:13px">Dark mode</button>
       </div>
     </div>
@@ -1463,12 +1557,12 @@ aside.drawer.open{transform:translateX(0)}
 
 <div class="shade" id="shade"></div>
 
-<a href="https://wa.me/254705319250?text=Hello%20compfiti%20Computer%20Spares,%20I%20would%20like%20to%20inquire%20about%20a%20part%20or%20repair." class="whatsapp-fab js-wa-link" target="_blank" rel="noopener noreferrer" aria-label="Chat and Order on WhatsApp">
+<a href="https://wa.me/254705319250?text=Hello%20compfiti,%20I%20would%20like%20to%20ask%20about%20a%20laptop%20or%20desktop%20computer." class="whatsapp-fab js-wa-link" target="_blank" rel="noopener noreferrer" aria-label="Chat with our computer sales team">
   <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.482 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-  <span>Chat &amp; Order on WhatsApp</span>
+  <span>Chat with our team</span>
 </a>
 
-<aside class="drawer" id="drawer" aria-label="Shopping bag and checkout" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Computer enquiry bag" aria-hidden="true">
   <div class="dh">
     <h2 id="dtitle">Your bag</h2>
     <button type="button" class="btn ghost" id="closeCart">Close</button>
@@ -1477,7 +1571,7 @@ aside.drawer.open{transform:translateX(0)}
   <div class="df" id="dfoot"></div>
 </aside>
 
-<div class="modal" id="partModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
   <div class="modal-card">
     <div class="modal-visual modal-gallery" id="pmVisual"></div>
     <div class="modal-body">
@@ -1491,13 +1585,6 @@ aside.drawer.open{transform:translateX(0)}
       <table class="spec-table" aria-label="Technical specifications"><tbody id="pmSpec"></tbody></table>
       <p id="pmNote" style="font-size:14px;color:var(--ink);margin-top:4px"></p>
       <ul class="modal-list" id="pmTips"></ul>
-      <form class="compat-check" id="compatForm">
-        <strong>Compatibility check</strong>
-        <label class="field-label" for="compatModel">Your laptop, motherboard, or system model</label>
-        <input class="field" id="compatModel" autocomplete="off" placeholder="e.g. ThinkPad T480 or MSI B450M">
-        <button type="submit" class="btn" style="margin-top:8px">Check compatibility</button>
-        <p class="compat-result" id="compatResult" aria-live="polite"></p>
-      </form>
       <div class="modal-foot">
         <span class="price" id="pmPrice" style="font-size:18px"></span>
         <button type="button" class="btn primary" id="pmAdd">Add to bag</button>
@@ -1511,60 +1598,44 @@ import {
   CATS,
   SVGS,
   DEFAULT_SITE_CONTENT,
-  DEFAULT_PRODUCTS,
   loadPublicStorefrontData,
   isSafeProductImageUrl,
-  createCustomerOrder,
-  loadCustomerOrders,
+  createAccountWithEmail,
+  signInWithEmail,
   signInWithGoogle,
+  resendVerificationEmail,
+  refreshVerifiedUser,
+  checkIsAdmin,
+  createSellerListing,
+  loadMySellerListings,
+  uploadProductImage,
   logOut,
   subscribeAuth
-} from './firebase-store.js';
+} from './supabase-store.js';
 
 var DEPTS = [
-  {
-    categories: [0],
-    name: "Components",
-    sub: "Memory, storage, cooling, motherboards and power supplies",
-    img: "/src/assets/images/cat_internal_parts_1796815544383.jpg",
-    alt: "DDR4 desktop memory, NVMe SSD, and ATX power supply on stone surface"
-  },
-  {
-    categories: [1],
-    name: "Systems",
-    sub: "Laptop batteries, chargers, screens, keyboards and docks",
-    img: "/src/assets/images/cat_laptop_parts_1796815545075.jpg",
-    alt: "Replacement laptop battery, 65W power adapter, and USB-C hub"
-  },
-  {
-    categories: [2, 3],
-    name: "Peripherals",
-    sub: "Mice, keyboards, displays, networking and everyday essentials",
-    img: "/src/assets/images/cat_accessories_1796815545567.jpg",
-    alt: "Ergonomic wireless mouse, keyboard, braided HDMI cable, and flash drive"
-  }
+  { categories: [4], name: "Laptops", sub: "Portable computers for work, school, and everyday use", icon: "laptop" },
+  { categories: [5], name: "Desktop computers", sub: "Full-size computers for home and office workspaces", icon: "desktop" }
 ];
 
 var siteContent = { ...DEFAULT_SITE_CONTENT };
-var P = DEFAULT_PRODUCTS.map(function(p){ return { ...p }; });
-var ZONES = [
-  { n: siteContent.zone1Name, f: siteContent.zone1Fee, eta: siteContent.zone1Eta },
-  { n: siteContent.zone2Name, f: siteContent.zone2Fee, eta: siteContent.zone2Eta },
-  { n: siteContent.zone3Name, f: siteContent.zone3Fee, eta: siteContent.zone3Eta }
-];
-var FREE_OVER = siteContent.freeDeliveryOver;
+var P = [];
 
 var $ = function(s){ return document.querySelector(s); };
 var cart = {};
 var cat = -1;
 var view = "cart";
-var lastOrder = null;
 var modalProductId = null;
 var modalGalleryImages = [];
 var currentUser = null;
-var customerOrders = [];
+var sellerListings = [];
+var marketplaceError = "";
+var mySellerListings = [];
+var isAdmin = false;
+var sellerFormOpen = false;
+var accountEmailValue = "";
+var pendingVerificationEmail = "";
 var accountError = "";
-var accountReturnToCheckout = false;
 var BRANDS = [
   { id: "all", name: "All Brands" },
   { id: "hp", name: "HP" },
@@ -1598,11 +1669,12 @@ function phoneHref(raw){
   return "tel:" + digits;
 }
 
-function whatsappHref(raw){
+function whatsappHref(raw, message){
   var digits = String(raw || "").replace(/\D/g, "");
   if (digits.startsWith("0")) digits = "254" + digits.slice(1);
   if (!digits.startsWith("254")) digits = "254" + digits;
-  return "https://wa.me/" + digits + "?text=Hello%20compfiti%20Computer%20Spares,%20I%20would%20like%20to%20inquire%20about%20a%20part%20or%20repair.";
+  var text = message || "Hello compfiti, I would like to ask about a laptop or desktop computer.";
+  return "https://wa.me/" + digits + "?text=" + encodeURIComponent(text);
 }
 
 try { cart = JSON.parse(localStorage.getItem("bb-cart") || "{}") || {}; } catch (e) { cart = {}; }
@@ -1611,6 +1683,17 @@ function kes(n){ return "KES " + Number(n || 0).toLocaleString("en-KE"); }
 function byId(id){ return P.filter(function(x){ return String(x.id) === String(id); })[0]; }
 function count(){ var t = 0; for (var k in cart) t += cart[k]; return t; }
 function sub(){ var t = 0; for (var k in cart){ var p = byId(k); if (p) t += p.price * cart[k]; } return t; }
+function cartInquiryHref(){
+  var items = Object.keys(cart).map(function(id){
+    var p = byId(id);
+    return p ? p.name + " × " + cart[id] + " — " + kes(p.price * cart[id]) : "";
+  }).filter(Boolean);
+  var message = "Hello compfiti, I would like to enquire about:\n" +
+    items.join("\n") +
+    "\nEstimated subtotal: " + kes(sub()) +
+    "\nPlease confirm availability and delivery options.";
+  return whatsappHref(siteContent.phone, message);
+}
 
 /* Theme Toggle */
 function currentTheme(){
@@ -1629,12 +1712,6 @@ applyTheme(currentTheme());
 
 function applySiteContent(c){
   siteContent = { ...DEFAULT_SITE_CONTENT, ...c };
-  ZONES = [
-    { n: siteContent.zone1Name, f: Number(siteContent.zone1Fee), eta: siteContent.zone1Eta },
-    { n: siteContent.zone2Name, f: Number(siteContent.zone2Fee), eta: siteContent.zone2Eta },
-    { n: siteContent.zone3Name, f: Number(siteContent.zone3Fee), eta: siteContent.zone3Eta }
-  ];
-  FREE_OVER = Number(siteContent.freeDeliveryOver);
 
   var setText = function(id, val){
     var el = $(id);
@@ -1656,7 +1733,7 @@ function applySiteContent(c){
 
   var subEl = $("#cmsHeroSubtitle");
   if (subEl){
-    subEl.innerHTML = esc(siteContent.heroSubtitle) + ' &mdash; <a href="' + esc(phoneHref(siteContent.phone)) + '" class="text-link num js-phone-link">' + esc(siteContent.phone) + '</a>';
+    subEl.innerHTML = esc(siteContent.heroSubtitle) + ' Call or WhatsApp <a href="' + esc(phoneHref(siteContent.phone)) + '" class="text-link num js-phone-link">' + esc(siteContent.phone) + '</a> for help choosing.';
   }
   setText("#cmsHeroPrimaryCta", siteContent.heroPrimaryCta);
   setText("#cmsHeroSecondaryCta", siteContent.heroSecondaryCta);
@@ -1705,15 +1782,15 @@ function applySiteContent(c){
 
 /* Department Visual Strip */
 function renderDepartments(){
-  var counts = [0, 0, 0, 0];
-  P.forEach(function(p){ if (counts[p.category] !== undefined) counts[p.category]++; });
+  var counts = {};
+  P.forEach(function(p){ counts[p.category] = (counts[p.category] || 0) + 1; });
   $("#deptGrid").innerHTML = DEPTS.map(function(d){
     var selected = Array.isArray(cat) ? d.categories.every(function(i){ return cat.indexOf(i) > -1; }) : d.categories.length === 1 && cat === d.categories[0];
     var total = d.categories.reduce(function(sum, i){ return sum + counts[i]; }, 0);
     return '<button type="button" class="dept-card" data-dept="' + d.categories.join(",") + '" aria-pressed="' + selected + '">' +
-      '<div class="dept-thumb"><img src="' + d.img + '" alt="' + d.alt + '" referrerpolicy="no-referrer" onerror="this.parentElement.style.display=\'none\'"></div>' +
+      '<div class="dept-thumb"><div class="dept-icon">' + (SVGS[d.icon] || SVGS.laptop) + '</div></div>' +
       '<div class="dept-info">' +
-        '<span class="dept-meta num">' + total + ' parts</span>' +
+        '<span class="dept-meta num">' + total + ' computers</span>' +
         '<span class="dept-title">' + esc(d.name) + '</span>' +
         '<span class="dept-sub">' + esc(d.sub) + '</span>' +
       '</div>' +
@@ -1722,8 +1799,10 @@ function renderDepartments(){
 }
 
 function tabs(){
-  var h = '<button type="button" class="seg-tab" aria-pressed="' + (cat === -1) + '" data-cat="-1">All parts</button>';
-  CATS.forEach(function(c, i){
+  var h = '<button type="button" class="seg-tab" aria-pressed="' + (cat === -1) + '" data-cat="-1">All computers</button>';
+  Object.keys(CATS).forEach(function(category){
+    var i = Number(category);
+    var c = CATS[category];
     var selected = Array.isArray(cat) ? cat.indexOf(i) > -1 : cat === i;
     h += '<button type="button" class="seg-tab" aria-pressed="' + selected + '" data-cat="' + i + '">' + esc(c) + '</button>';
   });
@@ -1736,15 +1815,15 @@ function productCard(p){
     : '<span aria-hidden="true">&middot;</span><span class="ready-text">In stock</span>';
   var hasImg = isSafeProductImageUrl(p.imageUrl);
   var media = hasImg
-    ? '<img class="thumb-img" src="' + esc(p.imageUrl) + '" alt="' + esc(p.name) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove(\'has-img\');this.outerHTML=this.dataset.svg" data-svg="' + esc(SVGS[p.iconType] || SVGS.dimm) + '">'
-    : (SVGS[p.iconType] || SVGS.dimm);
+    ? '<img class="thumb-img" src="' + esc(p.imageUrl) + '" alt="' + esc(p.name) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove(\'has-img\');this.outerHTML=this.dataset.svg" data-svg="' + esc(SVGS[p.iconType] || SVGS.laptop) + '">'
+    : (SVGS[p.iconType] || SVGS.laptop);
   return '<article class="card">' +
     '<div class="thumb' + (hasImg ? ' has-img' : '') + '" data-view="' + esc(p.id) + '" role="button" tabindex="0" aria-label="View specifications for ' + esc(p.name) + '">' +
       media +
       '<span class="sku">' + esc(p.sku) + '</span>' +
     '</div>' +
     '<div class="card-body">' +
-      '<div class="card-meta"><span>' + esc(CATS[p.category] || CATS[0]) + '</span>' + stockMeta + '</div>' +
+      '<div class="card-meta"><span>' + esc(CATS[p.category] || 'Computer') + '</span>' + stockMeta + '</div>' +
       '<button type="button" class="card-title" data-view="' + esc(p.id) + '">' + esc(p.name) + '</button>' +
       '<div class="spec">' + esc(p.spec) + '</div>' +
       '<div class="human-note">' + esc(p.note) + '</div>' +
@@ -1767,6 +1846,37 @@ function renderRails(){
   if (!trending.length) trending = ordered.slice(0, 6);
   $("#featuredRail").innerHTML = featured.map(productCard).join("");
   $("#trendingRail").innerHTML = trending.map(productCard).join("");
+}
+
+function renderMarketplace(){
+  var marketplace = $("#marketplaceGrid");
+  if (marketplaceError){
+    marketplace.innerHTML = '<div class="empty"><p>Community listings are temporarily unavailable. Please try again later.</p></div>';
+    return;
+  }
+  if (!sellerListings.length){
+    marketplace.innerHTML = '<div class="empty"><p>No community computer listings are available yet.</p></div>';
+    return;
+  }
+  marketplace.innerHTML = sellerListings.map(function(listing){
+    var type = listing.computerType === "desktop" ? "Desktop computer" : "Laptop";
+    var image = isSafeProductImageUrl(listing.imageUrl)
+      ? '<img src="' + esc(listing.imageUrl) + '" alt="' + esc(listing.title) + '" loading="lazy" referrerpolicy="no-referrer">'
+      : '';
+    return '<article class="card community-card">' +
+      image +
+      '<div class="card-body">' +
+        '<div class="card-meta"><span>' + type + '</span><span aria-hidden="true">&middot;</span><span>' + esc(listing.location) + '</span></div>' +
+        '<h3 class="card-title">' + esc(listing.title) + '</h3>' +
+        '<p class="human-note">' + esc(listing.specs) + '</p>' +
+        '<div class="card-foot"><span class="price">' + kes(listing.price) + '</span></div>' +
+        '<div class="community-contact">' +
+          '<a class="btn primary" href="' + esc(phoneHref(listing.contactPhone)) + '">Call seller</a>' +
+          '<a class="btn" href="' + esc(whatsappHref(listing.contactPhone)) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
 }
 
 function searchableText(p){
@@ -1811,14 +1921,14 @@ function grid(){
   if (s === "hi") l.sort(function(a, b){ return b.price - a.price; });
   if (s === "az") l.sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); });
 
-  $("#count").textContent = l.length + " part" + (l.length === 1 ? "" : "s") + " available";
-  $("#grid").innerHTML = l.length ? l.map(productCard).join("") : '<div class="empty"><p>No parts match "' + esc(q) + '". Try a shorter keyword like DDR4, 65W, or SATA.</p><button type="button" class="btn" id="resetFilters">Show all parts</button></div>';
+  $("#count").textContent = l.length + " computer" + (l.length === 1 ? "" : "s") + " available";
+  $("#grid").innerHTML = l.length ? l.map(productCard).join("") : '<div class="empty"><p>No computers match "' + esc(q) + '". Try another model or clear your filters.</p><button type="button" class="btn" id="resetFilters">Show all computers</button></div>';
 }
 
 function badge(){ $("#badge").textContent = count(); }
 
 function syncShade(){
-  var open = $("#drawer").classList.contains("open") || $("#partModal").classList.contains("open");
+  var open = $("#drawer").classList.contains("open") || $("#productModal").classList.contains("open");
   $("#shade").classList.toggle("open", open);
 }
 
@@ -1831,7 +1941,6 @@ function closeDrawer(){
   $("#drawer").classList.remove("open");
   $("#drawer").setAttribute("aria-hidden", "true");
   syncShade();
-  if (view === "done"){ view = "cart"; lastOrder = null; drawer(); }
 }
 
 function openModal(id){
@@ -1846,9 +1955,9 @@ function openModal(id){
         return '<button type="button" class="gallery-thumb" data-gallery-index="' + index + '" aria-label="View product image ' + (index + 1) + '">' +
           '<img src="' + esc(src) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></button>';
       }).join("") + '</div>' : '')
-    : '<div class="gallery-main">' + (SVGS[p.iconType] || SVGS.dimm) + '</div>';
+    : '<div class="gallery-main">' + (SVGS[p.iconType] || SVGS.laptop) + '</div>';
   $("#pmVisual").innerHTML = visual + '<span class="num muted">' + esc(p.sku) + '</span>';
-  $("#pmCat").textContent = (CATS[p.category] || CATS[0]) + (p.stock <= 3 ? " · " + p.stock + " left" : " · In stock");
+  $("#pmCat").textContent = (CATS[p.category] || 'Computer') + (p.stock <= 3 ? " · " + p.stock + " left" : " · In stock");
   $("#pmTitle").textContent = p.name;
   var specRows = String(p.spec || "").split(/\s*[·|]\s*/).filter(Boolean);
   specRows.push("SKU: " + p.sku, "Availability: " + (p.stock > 0 ? p.stock + " in stock" : "Currently unavailable"));
@@ -1861,39 +1970,18 @@ function openModal(id){
   $("#pmNote").textContent = p.note;
   $("#pmTips").innerHTML =
     '<li><strong>In the box:</strong> ' + esc(p.box) + '</li>' +
-    '<li><strong>Check before we pack:</strong> Put your laptop or board model in the order note, or call <a href="' + esc(phoneHref(siteContent.phone)) + '" class="text-link num">' + esc(siteContent.phone) + '</a> / email <a href="mailto:' + esc(siteContent.email) + '" class="text-link">' + esc(siteContent.email) + '</a>.</li>' +
-    '<li><strong>Warranty &amp; swaps:</strong> Unopened parts can be exchanged within 14 days at our Moi Avenue counter.</li>';
-  $("#compatModel").value = "";
-  $("#compatResult").textContent = "Enter your laptop, motherboard, or system model to check the published compatibility notes.";
+    '<li><strong>Product support:</strong> Contact <a href="' + esc(phoneHref(siteContent.phone)) + '" class="text-link num">' + esc(siteContent.phone) + '</a> or email <a href="mailto:' + esc(siteContent.email) + '" class="text-link">' + esc(siteContent.email) + '</a> with questions.</li>' +
+    '<li><strong>Warranty:</strong> See the product listing for warranty information.</li>';
   $("#pmPrice").textContent = kes(p.price);
-  $("#partModal").classList.add("open");
-  $("#partModal").setAttribute("aria-hidden", "false");
+  $("#productModal").classList.add("open");
+  $("#productModal").setAttribute("aria-hidden", "false");
   syncShade();
-}
-function checkCompatibility(){
-  var p = byId(modalProductId);
-  var model = $("#compatModel").value.trim();
-  var result = $("#compatResult");
-  if (!model){
-    result.textContent = "Enter a model to compare it with the published product details.";
-    return;
-  }
-  if (!p) return;
-  var published = [p.spec, p.note, p.box, p.name].join(" ").toLowerCase();
-  result.textContent = published.indexOf(model.toLowerCase()) > -1
-    ? "This model appears in the published product details. Please confirm the exact revision with our workshop before ordering."
-    : "No exact match found in the published details. Contact our workshop with your full model number to verify fit before ordering.";
 }
 function closeModal(){
-  $("#partModal").classList.remove("open");
-  $("#partModal").setAttribute("aria-hidden", "true");
+  $("#productModal").classList.remove("open");
+  $("#productModal").setAttribute("aria-hidden", "true");
   modalProductId = null;
   syncShade();
-}
-
-function zoneFee(){
-  var z = ZONES[+($("#zone") ? $("#zone").value : 0)] || ZONES[0];
-  return sub() >= FREE_OVER ? 0 : z.f;
 }
 
 function drawer(){
@@ -1901,56 +1989,79 @@ function drawer(){
   if (view === "account"){
     $("#dtitle").textContent = "Your account";
     if (!currentUser){
-      b.innerHTML = '<div class="ok"><h3>Track your orders</h3>' +
-        '<p class="muted">Sign in with a verified Google account to save orders securely and see their latest status here.</p>' +
-        (accountReturnToCheckout ? '<p class="note">Sign in to continue to checkout and save this order to your account.</p>' : '') +
+      b.innerHTML = '<div class="ok"><h3>Sign in or create an account</h3>' +
+        '<p class="muted">Create an account to list your laptop or desktop computer and manage your seller listings.</p>' +
+        (pendingVerificationEmail ? '<p class="note">Check ' + esc(pendingVerificationEmail) + ' for a confirmation link.</p>' : '') +
+        (accountError ? '<p class="note">' + esc(accountError) + '</p>' : '') +
+        '<form id="accountCredentialsForm" novalidate>' +
+        '<label class="field-label" for="accountEmail">Email address</label>' +
+        '<input class="field" id="accountEmail" type="email" autocomplete="username" required value="' + esc(accountEmailValue) + '">' +
+        '<label class="field-label" for="accountPassword">Password</label>' +
+        '<input class="field" id="accountPassword" type="password" autocomplete="current-password" minlength="6" required>' +
+        '</form>' +
+        '</div>';
+      f.innerHTML = '<button type="submit" class="btn primary" id="accountSignIn" form="accountCredentialsForm">Sign in</button>' +
+        '<button type="button" class="btn" id="accountSignUp">Create account</button>' +
+        (pendingVerificationEmail ? '<button type="button" class="btn" id="resendVerification">Resend confirmation email</button>' : '') +
+        '<button type="button" class="btn" id="signInAccount">Continue with Google</button>' +
+        '<button type="button" class="btn" id="closeAccount">Continue shopping</button>';
+      return;
+    }
+    if (!currentUser.emailVerified){
+      b.innerHTML = '<div class="ok"><h3>Verify your email</h3>' +
+        '<p class="muted">We sent a verification link to ' + esc(currentUser.email || '') + '. Verify your email before submitting a computer listing.</p>' +
         (accountError ? '<p class="note">' + esc(accountError) + '</p>' : '') +
         '</div>';
-      f.innerHTML = '<button type="button" class="btn primary" id="signInAccount">Sign in with Google</button>' +
-        '<button type="button" class="btn" id="closeAccount">Continue shopping</button>';
+      f.innerHTML = '<button type="button" class="btn primary" id="checkEmailVerification">I verified my email</button>' +
+        '<button type="button" class="btn" id="resendVerification">Resend verification</button>' +
+        '<button type="button" class="btn" id="signOutAccount">Sign out</button>';
+      return;
+    }
+    if (sellerFormOpen){
+      b.innerHTML = '<form id="sellerListingForm" novalidate>' +
+        '<p class="muted">Listings are reviewed before publishing. Your contact number and location will be visible to interested buyers after approval.</p>' +
+        '<label class="field-label" for="sellerTitle">Computer model or listing title</label>' +
+        '<input class="field" id="sellerTitle" maxlength="120" required placeholder="e.g. Lenovo ThinkPad T14">' +
+        '<label class="field-label" for="sellerType">Computer type</label>' +
+        '<select class="field" id="sellerType" required><option value="laptop">Laptop</option><option value="desktop">Desktop computer</option></select>' +
+        '<label class="field-label" for="sellerImage">Computer photo</label>' +
+        '<input class="field" id="sellerImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>' +
+        '<label class="field-label" for="sellerSpecs">Specifications and condition</label>' +
+        '<textarea class="field" id="sellerSpecs" minlength="5" maxlength="1000" required placeholder="Processor, RAM, storage, condition, and included items"></textarea>' +
+        '<label class="field-label" for="sellerPrice">Asking price (KES)</label>' +
+        '<input class="field" id="sellerPrice" type="number" min="1" max="10000000" step="1" required>' +
+        '<label class="field-label" for="sellerPhone">Contact phone</label>' +
+        '<input class="field" id="sellerPhone" type="tel" minlength="9" maxlength="24" pattern="[0-9+() -]+" autocomplete="tel" required>' +
+        '<label class="field-label" for="sellerLocation">Location</label>' +
+        '<input class="field" id="sellerLocation" minlength="2" maxlength="160" required placeholder="Town or neighbourhood">' +
+        '<div id="sellerFormError" class="note" hidden></div>' +
+        '</form>';
+      f.innerHTML = '<button type="submit" class="btn primary" id="submitSellerListing" form="sellerListingForm">Submit listing for review</button>' +
+        '<button type="button" class="btn" id="cancelSellerListing">Cancel</button>';
       return;
     }
     b.innerHTML = '<div class="ok"><h3>Welcome back</h3><p class="muted">' + esc(currentUser.displayName || currentUser.email || "Signed-in customer") + '</p>' +
       (accountError ? '<p class="note">' + esc(accountError) + '</p>' : '') +
-      '<h3 style="font-size:18px;margin-top:22px">Your orders</h3>' +
-      (customerOrders.length ? customerOrders.map(function(order){
-        var date = order.createdAt?.toDate ? order.createdAt.toDate().toLocaleDateString("en-KE") : "Recently placed";
+      '<h3 style="font-size:18px;margin-top:22px">Your computer listings</h3>' +
+      (mySellerListings.length ? mySellerListings.map(function(listing){
         return '<article class="order-card">' +
-          '<div class="order-card-head"><strong class="num">' + esc(order.id) + '</strong><span class="order-status">' + esc(order.status || "Received") + '</span></div>' +
-          '<p class="muted">' + esc(date) + ' · ' + kes(order.total) + '</p>' +
-          (order.trackingNumber ? '<p class="muted">Tracking: ' + esc(order.trackingNumber) + '</p>' : '') +
-          '<p class="muted">' + order.items.map(function(item){ return esc(item.name) + ' × ' + esc(item.quantity); }).join(", ") + '</p>' +
+          '<div class="order-card-head"><strong>' + esc(listing.title) + '</strong><span class="listing-status">' + esc(listing.status) + '</span></div>' +
+          '<p class="muted">' + kes(listing.price) + ' · ' + esc(listing.location) + '</p>' +
         '</article>';
-      }).join("") : '<p class="muted" style="margin-top:10px">No saved orders yet. Orders placed while signed in will appear here.</p>') +
+      }).join("") : '<p class="muted" style="margin-top:10px">You have not submitted a computer listing yet.</p>') +
       '</div>';
-    f.innerHTML = '<button type="button" class="btn" id="refreshOrders">Refresh orders</button>' +
+    f.innerHTML = (isAdmin ? '<a href="/admin" class="btn">Admin dashboard</a>' : '') +
+      '<button type="button" class="btn primary" id="openSellerForm">Sell a computer</button>' +
+      '<button type="button" class="btn" id="refreshListings">Refresh listings</button>' +
       '<button type="button" class="btn" id="signOutAccount">Sign out</button>' +
       '<button type="button" class="btn primary" id="closeAccount">Continue shopping</button>';
     return;
   }
-  if (view === "done"){
-    $("#dtitle").textContent = "Order received";
-    b.innerHTML = '<div class="ok">' +
-      '<h3>Thanks, ' + esc(lastOrder.name) + '.</h3>' +
-      '<p class="muted">Your order reference is:</p>' +
-      '<div class="id">' + esc(lastOrder.id) + '</div>' +
-      '<div class="ok-summary">' +
-        '<div><strong>Delivery zone:</strong> ' + esc(lastOrder.zone) + ' (' + esc(lastOrder.eta) + ')</div>' +
-        '<div><strong>Total:</strong> <span class="num">' + kes(lastOrder.total) + '</span> &middot; ' + esc(lastOrder.pay) + '</div>' +
-        (lastOrder.note ? '<div><strong>Machine model / note:</strong> ' + esc(lastOrder.note) + '</div>' : '') +
-      '</div>' +
-      '<p class="muted">We will call or message you shortly to confirm stock and dispatch. Payment is settled via M-Pesa, card, or cash on delivery once confirmed.</p>' +
-      '<p class="muted" style="margin-top:8px">Questions? Call <a href="' + esc(phoneHref(siteContent.phone)) + '" class="text-link num">' + esc(siteContent.phone) + '</a> or email <a href="mailto:' + esc(siteContent.email) + '" class="text-link">' + esc(siteContent.email) + '</a>.</p>' +
-    '</div>';
-    f.innerHTML = '<button type="button" class="btn primary" id="again">Back to catalog</button>';
-    return;
-  }
-
   if (view === "cart"){
     $("#dtitle").textContent = "Your bag";
     var ids = Object.keys(cart);
     if (!ids.length){
-      b.innerHTML = '<p class="muted" style="padding:28px 0">Your bag is empty. Pick any part from the catalog to add it here.</p>';
+      b.innerHTML = '<p class="muted" style="padding:28px 0">Your bag is empty. Choose a laptop or desktop computer to add it here.</p>';
       f.innerHTML = '';
       return;
     }
@@ -1968,120 +2079,12 @@ function drawer(){
         '<button type="button" class="btn ghost" data-rm="' + esc(id) + '" style="min-height:32px;padding:4px 10px;font-size:13px;justify-self:end">Remove</button>' +
       '</div>';
     }).join("");
-    var left = FREE_OVER - sub();
     f.innerHTML =
       '<div class="tot"><span>Subtotal</span><strong class="num">' + kes(sub()) + '</strong></div>' +
-      '<div class="muted">' + (left > 0 ? 'Add ' + kes(left) + ' more for free countrywide delivery.' : 'Qualifies for free countrywide delivery.') + '</div>' +
-      '<button type="button" class="btn primary" id="toCheckout">Checkout</button>';
+      '<p class="muted">Purchases are arranged directly with our team. Seller accounts are for computer listings only.</p>' +
+      '<a class="btn primary" href="' + esc(cartInquiryHref()) + '" target="_blank" rel="noopener noreferrer">Ask about these computers on WhatsApp</a>';
     return;
   }
-
-  $("#dtitle").textContent = "Delivery & contact details";
-  var zopts = ZONES.map(function(z, i){
-    return '<option value="' + i + '">' + esc(z.n) + ' · ' + (sub() >= FREE_OVER ? 'Free' : kes(z.f)) + ' · ' + esc(z.eta) + '</option>';
-  }).join("");
-  var keep = function(id){ var e = $("#" + id); return e ? esc(e.value) : ""; };
-  var vals = {name:keep("f-name"), phone:keep("f-phone"), addr:keep("f-addr"), note:keep("f-note"), zone:keep("zone") || "0"};
-
-  b.innerHTML = '<form id="co" novalidate>' +
-    '<label class="field-label" for="f-name">Your name</label>' +
-    '<input class="field" id="f-name" autocomplete="name" maxlength="100" placeholder="e.g. Samuel Kamau" value="' + vals.name + '">' +
-    '<label class="field-label" for="f-phone">Phone number (for courier or pickup updates)</label>' +
-    '<input class="field" id="f-phone" type="tel" autocomplete="tel" maxlength="24" placeholder="e.g. 0712 345 678" value="' + vals.phone + '">' +
-    '<label class="field-label" for="zone">Delivery region</label>' +
-    '<select class="field" id="zone">' + zopts + '</select>' +
-    '<label class="field-label" for="f-addr">Town, street, or stage landmark</label>' +
-    '<input class="field" id="f-addr" autocomplete="street-address" maxlength="260" placeholder="e.g. Westlands, Ring Rd, near Sarit" value="' + vals.addr + '">' +
-    '<label class="field-label" for="f-note">Laptop or motherboard model (optional)</label>' +
-    '<input class="field" id="f-note" maxlength="400" placeholder="Helps us double-check fit before packing" value="' + vals.note + '">' +
-    '<span class="field-label">How you would like to pay</span>' +
-    '<div class="pay">' +
-      '<label><input type="radio" name="pay" value="M-Pesa" checked><div><b>M-Pesa</b><span>Pay via M-Pesa Till or STK once we confirm stock.</span></div></label>' +
-      '<label><input type="radio" name="pay" value="Card"><div><b>Card</b><span>Visa or Mastercard at the counter or on confirmation.</span></div></label>' +
-      '<label><input type="radio" name="pay" value="Cash on delivery"><div><b>Cash on delivery</b><span>Pay the Nairobi rider in cash or M-Pesa on arrival.</span></div></label>' +
-    '</div>' +
-    '<div id="err" class="note" hidden></div>' +
-  '</form>';
-  $("#zone").value = vals.zone;
-  foot();
-}
-
-function foot(){
-  var fee = zoneFee();
-  var t = sub() + fee;
-  $("#dfoot").innerHTML =
-    '<div class="tot"><span>Subtotal</span><span class="num">' + kes(sub()) + '</span></div>' +
-    '<div class="tot"><span>Delivery</span><span class="num">' + (fee ? kes(fee) : "Free") + '</span></div>' +
-    '<div class="tot big"><span>Total</span><span class="num">' + kes(t) + '</span></div>' +
-    '<button type="button" class="btn primary" id="place">Confirm order</button>' +
-    '<button type="button" class="btn" id="back">Back to bag</button>';
-}
-
-async function place(){
-  var name = $("#f-name").value.trim();
-  var phone = $("#f-phone").value.trim();
-  var addr = $("#f-addr").value.trim();
-  var note = $("#f-note").value.trim();
-  var err = $("#err");
-  var msg = "";
-  if (!name) msg = "Please enter your name so we know who to address the parcel to.";
-  else if (phone.replace(/\D/g, "").length < 9) msg = "Please enter a phone number the courier can call on arrival.";
-  else if (!addr) msg = "Please enter a town, building, or landmark for delivery.";
-  if (msg){ err.textContent = msg; err.hidden = false; return; }
-  if (!currentUser || !currentUser.emailVerified){
-    accountReturnToCheckout = true;
-    view = "account";
-    drawer();
-    return;
-  }
-  var z = ZONES[+$("#zone").value] || ZONES[0];
-  var pay = document.querySelector('input[name="pay"]:checked').value;
-  var submitButton = $("#place");
-  submitButton.disabled = true;
-  submitButton.textContent = "Saving order…";
-  var subtotal = sub();
-  var deliveryFee = zoneFee();
-  try {
-    var orderId = await createCustomerOrder({
-      customerName: name,
-      phone: phone,
-      address: addr,
-      items: Object.keys(cart).map(function(id){
-        var p = byId(id);
-        return p ? { name: p.name, sku: p.sku, quantity: cart[id], unitPrice: p.price } : null;
-      }).filter(Boolean),
-      zone: z.n,
-      deliveryFee: deliveryFee,
-      subtotal: subtotal,
-      total: subtotal + deliveryFee,
-      paymentMethod: pay,
-      note: note
-    });
-    lastOrder = {
-      name: name.split(" ")[0],
-      id: orderId,
-      zone: z.n,
-      eta: String(z.eta || "").toLowerCase(),
-      total: subtotal + deliveryFee,
-      pay: pay,
-      note: note
-    };
-  } catch (error) {
-    var orderError = error instanceof Error ? error.message : String(error);
-    err.textContent = "We couldn't save your order. Your bag is unchanged. " + orderError;
-    err.hidden = false;
-    submitButton.disabled = false;
-    submitButton.textContent = "Confirm order";
-    return;
-  }
-  cart = {};
-  save();
-  badge();
-  loadCustomerOrders().then(function(orders){ customerOrders = orders; }).catch(function(error){
-    console.error("Unable to refresh customer orders:", error);
-  });
-  view = "done";
-  drawer();
 }
 
 function change(id, d){
@@ -2089,7 +2092,6 @@ function change(id, d){
   if (cart[id] <= 0) delete cart[id];
   save();
   badge();
-  if (!Object.keys(cart).length && view === "checkout") view = "cart";
   drawer();
 }
 
@@ -2100,7 +2102,36 @@ function setCategory(nextCat){
   grid();
 }
 
+function setPrimaryMenuOpen(open){
+  var menu = $("#primaryMenu");
+  var toggle = $("#navMenuToggle");
+  menu.hidden = !open;
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+}
+
+document.addEventListener("keydown", function(e){
+  var toggle = $("#navMenuToggle");
+  if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true"){
+    setPrimaryMenuOpen(false);
+    toggle.focus();
+  }
+});
+
 document.addEventListener("click", function(e){
+  var menuToggle = e.target.closest("#navMenuToggle");
+  if (menuToggle){
+    setPrimaryMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+    return;
+  }
+  var menuAction = e.target.closest("#primaryMenu a, #primaryMenu button");
+  if (menuAction){
+    setPrimaryMenuOpen(false);
+    if (menuAction.tagName === "A") return;
+  }
+  var primaryMenu = $("#primaryMenu");
+  if (!primaryMenu.hidden && !e.target.closest(".nav-menu")) setPrimaryMenuOpen(false);
+
   var deptBtn = e.target.closest("[data-dept]");
   if (deptBtn){
     var categories = deptBtn.dataset.dept.split(",").map(Number);
@@ -2145,40 +2176,60 @@ document.addEventListener("click", function(e){
   if (t.dataset.inc){ change(t.dataset.inc, 1); return; }
   if (t.dataset.dec){ change(t.dataset.dec, -1); return; }
   if (t.dataset.rm){ delete cart[t.dataset.rm]; save(); badge(); drawer(); return; }
-  if (t.id === "openCart"){ view = count() || view !== "done" ? "cart" : view; drawer(); openDrawer(); return; }
-  if (t.id === "openAccount"){ view = "account"; accountError = ""; drawer(); openDrawer(); return; }
-  if (t.id === "closeCart"){ closeDrawer(); return; }
-  if (t.id === "toCheckout"){
-    if (!currentUser || !currentUser.emailVerified){
-      accountReturnToCheckout = true;
-      view = "account";
-    } else {
-      view = "checkout";
-    }
+  if (t.id === "openCart"){ view = "cart"; drawer(); openDrawer(); return; }
+  if (t.id === "openAccount" || t.id === "openAccountFooter" || t.id === "openAccountSell"){
+    view = "account";
+    sellerFormOpen = false;
+    accountError = "";
     drawer();
+    openDrawer();
+    return;
+  }
+  if (t.id === "closeCart"){ closeDrawer(); return; }
+  if (t.id === "accountSignIn"){
+    return;
+  }
+  if (t.id === "accountSignUp"){
+    createEmailAccount();
     return;
   }
   if (t.id === "signInAccount"){
     signInCustomer();
     return;
   }
+  if (t.id === "resendVerification"){
+    resendAccountVerification();
+    return;
+  }
+  if (t.id === "checkEmailVerification"){
+    checkAccountVerification();
+    return;
+  }
+  if (t.id === "openSellerForm"){
+    sellerFormOpen = true;
+    accountError = "";
+    drawer();
+    return;
+  }
+  if (t.id === "cancelSellerListing"){
+    sellerFormOpen = false;
+    drawer();
+    return;
+  }
   if (t.id === "signOutAccount"){
     signOutCustomer();
     return;
   }
-  if (t.id === "refreshOrders"){
-    refreshCustomerOrders();
+  if (t.id === "refreshListings"){
+    refreshSellerListings();
     return;
   }
   if (t.id === "closeAccount"){
-    accountReturnToCheckout = false;
+    sellerFormOpen = false;
     view = "cart";
     drawer();
     return;
   }
-  if (t.id === "back"){ view = "cart"; drawer(); return; }
-  if (t.id === "place"){ place(); return; }
-  if (t.id === "again"){ closeDrawer(); return; }
   if (t.id === "pmClose"){ closeModal(); return; }
   if (t.id === "pmAdd" && modalProductId){
     change(modalProductId, 1);
@@ -2223,9 +2274,18 @@ document.addEventListener("click", function(e){
   }
 });
 
+document.addEventListener("submit", function(e){
+  if (e.target && e.target.id === "sellerListingForm") {
+    submitSellerListing(e);
+  } else if (e.target && e.target.id === "accountCredentialsForm") {
+    e.preventDefault();
+    signInWithEmailAccount();
+  }
+});
+
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape"){
-    if ($("#partModal").classList.contains("open")) closeModal();
+    if ($("#productModal").classList.contains("open")) closeModal();
     if ($("#drawer").classList.contains("open")) closeDrawer();
   }
   if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("thumb") && e.target.dataset.view){
@@ -2245,25 +2305,48 @@ $("#shade").addEventListener("click", function(){
   closeModal();
   closeDrawer();
 });
-document.addEventListener("change", function(e){ if (e.target.id === "zone") foot(); });
 $("#q").addEventListener("input", function(){ renderSuggestions(); grid(); });
 ["filterCpu", "filterRam", "filterGpu", "filterMinPrice", "filterMaxPrice"].forEach(function(id){
   $("#" + id).addEventListener("input", grid);
 });
 $("#sort").addEventListener("change", grid);
-$("#compatForm").addEventListener("submit", function(e){ e.preventDefault(); checkCompatibility(); });
 
-async function signInCustomer(){
+async function signInWithEmailAccount(){
+  const form = $("#accountCredentialsForm");
+  if (!form.reportValidity()) return;
+  const email = $("#accountEmail").value.trim();
+  const password = $("#accountPassword").value;
+  accountEmailValue = email;
   accountError = "";
+  if (!email || password.length < 6){
+    accountError = "Enter a valid email address and a password of at least 6 characters.";
+    drawer();
+    return;
+  }
   try {
-    var credential = await signInWithGoogle();
-    currentUser = credential.user;
-    if (!currentUser.emailVerified) throw new Error("Use a verified Google account to save and track orders.");
-    customerOrders = await loadCustomerOrders();
-    if (accountReturnToCheckout){
-      accountReturnToCheckout = false;
-      view = "checkout";
-    }
+    await signInWithEmail(email, password);
+  } catch (error) {
+    accountError = error instanceof Error ? error.message : String(error);
+    drawer();
+  }
+}
+
+async function createEmailAccount(){
+  const form = $("#accountCredentialsForm");
+  if (!form.reportValidity()) return;
+  const email = $("#accountEmail").value.trim();
+  const password = $("#accountPassword").value;
+  accountEmailValue = email;
+  accountError = "";
+  if (!email || password.length < 6){
+    accountError = "Enter a valid email address and a password of at least 6 characters.";
+    drawer();
+    return;
+  }
+  try {
+    await createAccountWithEmail(email, password);
+    pendingVerificationEmail = email;
+    accountError = "Account created. Verify your email before submitting a listing or placing an order.";
     drawer();
   } catch (error) {
     accountError = error instanceof Error ? error.message : String(error);
@@ -2271,12 +2354,124 @@ async function signInCustomer(){
   }
 }
 
+async function signInCustomer(){
+  accountError = "";
+  try {
+    await signInWithGoogle();
+  } catch (error) {
+    accountError = error instanceof Error ? error.message : String(error);
+    drawer();
+  }
+}
+
+async function resendAccountVerification(){
+  accountError = "";
+  try {
+    await resendVerificationEmail(currentUser?.email || pendingVerificationEmail || accountEmailValue);
+    accountError = "Verification email sent. Check your inbox and spam folder.";
+  } catch (error) {
+    accountError = error instanceof Error ? error.message : String(error);
+  }
+  drawer();
+}
+
+async function checkAccountVerification(){
+  accountError = "";
+  try {
+    currentUser = await refreshVerifiedUser();
+    if (currentUser.emailVerified){
+      accountError = "Email verified. Your account is ready.";
+      await refreshAccountData();
+    } else {
+      accountError = "Email is not verified yet. Open the link we sent, then try again.";
+    }
+  } catch (error) {
+    accountError = error instanceof Error ? error.message : String(error);
+  }
+  drawer();
+}
+
+async function refreshAccountData(){
+  if (!currentUser || !currentUser.emailVerified) return;
+  try {
+    isAdmin = await checkIsAdmin(currentUser);
+  } catch (error) {
+    isAdmin = false;
+    console.error("Unable to check store administration access:", error);
+  }
+  if (isAdmin){
+    window.location.replace("/admin");
+    return;
+  }
+  try {
+    mySellerListings = await loadMySellerListings();
+  } catch (error) {
+    accountError = error instanceof Error ? error.message : String(error);
+  }
+}
+
+async function submitSellerListing(event){
+  event.preventDefault();
+  const form = $("#sellerListingForm");
+  if (!form.reportValidity()) return;
+  const errorBox = $("#sellerFormError");
+  const submitButton = $("#submitSellerListing");
+  const imageFile = $("#sellerImage").files[0];
+  if (!imageFile){
+    errorBox.textContent = "Choose a photo of the computer.";
+    errorBox.hidden = false;
+    return;
+  }
+  if (imageFile.size > 4 * 1024 * 1024){
+    errorBox.textContent = "Image must be 4 MB or smaller.";
+    errorBox.hidden = false;
+    return;
+  }
+  errorBox.hidden = true;
+  submitButton.disabled = true;
+  submitButton.textContent = "Uploading photo…";
+  try {
+    const imageUrl = await uploadProductImage(imageFile);
+    submitButton.textContent = "Submitting listing…";
+    const listing = {
+      title: $("#sellerTitle").value,
+      computerType: $("#sellerType").value,
+      imageUrl,
+      specs: $("#sellerSpecs").value,
+      price: $("#sellerPrice").value,
+      contactPhone: $("#sellerPhone").value,
+      location: $("#sellerLocation").value
+    };
+    const listingId = await createSellerListing(listing);
+    mySellerListings = [{
+      ...listing,
+      id: listingId,
+      status: "pending"
+    }, ...mySellerListings];
+    sellerFormOpen = false;
+    accountError = "Listing submitted. It will appear publicly after admin approval.";
+    drawer();
+    loadMySellerListings().then(function(listings){
+      mySellerListings = listings;
+      if (view === "account" && !sellerFormOpen) drawer();
+    }).catch(function(error){
+      console.error("Listing was submitted, but the seller listing list could not be refreshed:", error);
+    });
+  } catch (error) {
+    errorBox.textContent = error instanceof Error ? error.message : String(error);
+    errorBox.hidden = false;
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit listing for review";
+  }
+}
+
 async function signOutCustomer(){
   try {
     await logOut();
     currentUser = null;
-    customerOrders = [];
-    accountReturnToCheckout = false;
+    mySellerListings = [];
+    isAdmin = false;
+    sellerFormOpen = false;
     view = "account";
     drawer();
   } catch (error) {
@@ -2285,13 +2480,9 @@ async function signOutCustomer(){
   }
 }
 
-async function refreshCustomerOrders(){
+async function refreshSellerListings(){
   accountError = "";
-  try {
-    customerOrders = await loadCustomerOrders();
-  } catch (error) {
-    accountError = error instanceof Error ? error.message : String(error);
-  }
+  await refreshAccountData();
   drawer();
 }
 
@@ -2300,23 +2491,22 @@ tabs();
 renderBrands();
 grid();
 renderRails();
+renderMarketplace();
 badge();
 drawer();
 
 subscribeAuth(function(user){
   currentUser = user;
+  if (user?.emailVerified) pendingVerificationEmail = "";
   var accountButton = $("#openAccount");
-  if (accountButton) accountButton.textContent = user ? "My account" : "Account";
+  if (accountButton) accountButton.textContent = user ? "My account" : "Log in / Sign up";
   if (user && user.emailVerified){
-    loadCustomerOrders().then(function(orders){
-      customerOrders = orders;
-      if (view === "account") drawer();
-    }).catch(function(error){
-      accountError = error instanceof Error ? error.message : String(error);
+    refreshAccountData().then(function(){
       if (view === "account") drawer();
     });
   } else {
-    customerOrders = [];
+    mySellerListings = [];
+    isAdmin = false;
   }
   if (view === "account") drawer();
 }).catch(function(error){
@@ -2324,21 +2514,27 @@ subscribeAuth(function(user){
   console.error("Unable to initialize customer account:", error);
 });
 
-// Hydrate storefront with live Firestore siteContent and products
+// Hydrate storefront with live Supabase site content and products
 loadPublicStorefrontData().then(function(data){
-  if (data && data.isBootstrapped){
-    applySiteContent(data.siteContent);
-    P = data.products;
-    renderDepartments();
-    tabs();
-    renderBrands();
-    grid();
-    renderRails();
-    badge();
-    drawer();
-  }
+  if (!data) return;
+  applySiteContent(data.siteContent);
+  P = data.products;
+  sellerListings = data.sellerListings || [];
+  marketplaceError = data.sellerListingError || "";
+  Object.keys(cart).forEach(function(id){
+    if (!byId(id)) delete cart[id];
+  });
+  save();
+  renderDepartments();
+  tabs();
+  renderBrands();
+  grid();
+  renderRails();
+  renderMarketplace();
+  badge();
+  drawer();
 }).catch(function(err){
-  console.warn("Using default storefront catalog:", err);
+  console.warn("Unable to load the computer catalog:", err);
 });
 </script>
 </body>

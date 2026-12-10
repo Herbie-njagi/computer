@@ -2,20 +2,19 @@
   "name": "bytebay-parts",
   "version": "1.0.0",
   "private": true,
-  "description": "Online storefront prototype for a computer spare parts and accessories shop with nationwide delivery.",
+  "description": "Online storefront for laptops and desktop computers with nationwide delivery.",
   "main": "server.js",
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js",
-    "lint": "node --check server.js && npx eslint firestore.rules"
+    "build": "node --check server.js && node --check scripts/migrate-firebase-to-supabase.js",
+    "lint": "node --check server.js && node --check scripts/migrate-firebase-to-supabase.js && node --check --input-type=module < supabase-store.js",
+    "migrate:firebase": "node scripts/migrate-firebase-to-supabase.js"
   },
   "dependencies": {
-    "express": "^4.21.2",
-    "firebase-admin": "^14.6.0"
+    "express": "^4.21.2"
   },
   "devDependencies": {
-    "@firebase/eslint-plugin-security-rules": "^0.0.2",
-    "eslint": "^10.16.0"
+    "firebase-admin": "^14.6.0"
   }
 }

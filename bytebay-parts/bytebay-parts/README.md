@@ -1,20 +1,17 @@
-# Bytebay Parts
+# compfiti Computers
 
-Prototype storefront for selling computer spare parts and accessories.
+Storefront for laptops and desktop computers, backed by Supabase Auth, Postgres, and Storage.
 
-## Open it
-Double-click `index.html`. It runs in any modern browser, with no install or server needed.
+## Run locally
 
-## What it does
-- Browse 24 example products, search, filter by category, sort by price or name
-- Cart (kept in the browser), delivery regions with fees, checkout form
-- Payment options shown: M-Pesa, card, cash on delivery
+Install the project dependencies, then run `npm start`. The browser client reads the project URL and public anon key from `supabase-config.json`. Never put a Supabase service-role key in that file.
 
-## What it does not do yet
-It is a prototype. Products, prices and stock are example data in the `P` array inside `index.html`, and placing an order does not charge anyone or send the order anywhere. Going live needs a hosted shop platform or a backend with a real payment gateway and order handling.
+Before using the site, run [`supabase/schema.sql`](../../supabase/schema.sql) in the Supabase SQL Editor. If the schema was already applied, also run [`supabase/superadmin-analytics.sql`](../../supabase/superadmin-analytics.sql) and [`supabase/seller-only-accounts.sql`](../../supabase/seller-only-accounts.sql). Enable Email authentication and configure Google under **Authentication → Providers**. Add the deployed site URL to Supabase Auth's allowed redirect URLs.
 
-## Easy edits (all inside `index.html`)
-- Shop name: search for `Bytebay Parts`
-- Products: edit the `P` array
-- Delivery regions and fees: edit `ZONES`; free-delivery threshold: `FREE_OVER`
-- Colours and fonts: the `:root` block at the top of the `<style>`
+## Store inventory and seller listings
+
+Manage products and store content through `/admin`. Verified seller accounts can submit a computer listing with a photo, specifications, asking price, phone number, and location. Listings remain private until an admin approves them. Regular accounts are seller-only; buyers contact the store through WhatsApp, and customer accounts cannot place or track online orders.
+
+## Moving data from Firebase
+
+The one-time migration command is `npm run migrate:firebase`. Run it locally after setting `FIREBASE_PROJECT_ID`, `FIREBASE_DATABASE_ID`, `GOOGLE_APPLICATION_CREDENTIALS`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY` in your shell. The service-role key and Firebase service-account credentials must stay local and must never be committed or pasted into chat. Firebase passwords are not migrated; users sign up or confirm their Supabase account with the same email to access their migrated seller listings. Order history remains available only to authorized admins.
