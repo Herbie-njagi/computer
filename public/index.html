@@ -329,14 +329,6 @@ header.top{
   background:transparent;
   mix-blend-mode:multiply;
 }
-.media-frame .device-art{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  padding:12%;
-  color:var(--accent);
-}
 .media-fallback{
   position:absolute;
   inset:0;
@@ -842,73 +834,47 @@ section.band{
 .order-card-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .order-status{display:inline-flex;padding:3px 8px;border-radius:999px;background:var(--tint);font-size:12px}
 
-/* Computer Buying Guide */
-.buying-guide-split{
+/* Frequently Asked Questions */
+.faq-list{
+  max-width:860px;
   display:grid;
-  grid-template-columns:1fr 1.1fr;
-  gap:clamp(24px,4vw,48px);
-  align-items:stretch;
+  gap:10px;
 }
-.buying-guide-copy{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:14px;
-}
-.buying-guide-copy h2{
-  font-size:clamp(24px,3vw,32px);
-  line-height:1.18;
-}
-.buying-guide-copy p{
-  color:var(--muted);
-  font-size:15px;
-  max-width:56ch;
-}
-.bench-points{
-  margin-top:6px;
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-  padding-top:14px;
-  border-top:1px solid var(--line);
-}
-.bench-point strong{
-  display:block;
-  font-family:var(--f-display);
-  font-size:14px;
-  font-weight:600;
-}
-.bench-point span{
-  font-size:13px;
-  color:var(--muted);
-}
-
-.guide-grid{
-  margin-top:28px;
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
-}
-.guide-card{
-  background:var(--surface);
+.faq-item{
   border:1px solid var(--line);
   border-radius:12px;
-  padding:20px;
+  background:var(--surface);
+  overflow:hidden;
+}
+.faq-item summary{
   display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.guide-card h3{
-  font-size:16px;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:16px 18px;
+  cursor:pointer;
+  list-style:none;
+  font-family:var(--f-display);
+  font-size:17px;
   font-weight:700;
-  color:var(--ink);
 }
-.guide-card p{
-  font-size:14px;
-  line-height:1.55;
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:"+";
+  flex-shrink:0;
+  color:var(--copper);
+  font-family:var(--f-body);
+  font-size:22px;
+  line-height:1;
+}
+.faq-item[open] summary::after{content:"−"}
+.faq-item summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.faq-item p{
+  max-width:72ch;
+  padding:0 18px 18px;
   color:var(--muted);
+  font-size:14px;
 }
-
 /* Footer */
 footer.site-foot{
   margin-top:clamp(48px,7vw,76px);
@@ -1183,11 +1149,10 @@ aside.drawer.open{transform:translateX(0)}
 }
 
 @media (max-width:960px){
-  .hero-split,.buying-guide-split{grid-template-columns:1fr}
+  .hero-split{grid-template-columns:1fr}
   .dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .marketplace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .guide-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr}
   .trust-strip{grid-template-columns:repeat(2,1fr)}
   .trust-item:nth-child(3){padding-left:0;border-left:none;border-top:1px solid var(--line)}
@@ -1200,7 +1165,6 @@ aside.drawer.open{transform:translateX(0)}
   .marketplace-grid{grid-template-columns:1fr}
   .trust-strip{grid-template-columns:1fr}
   .trust-item + .trust-item{padding-left:0;border-left:none;border-top:1px solid var(--line)}
-  .bench-points{grid-template-columns:1fr}
   .modal-card{grid-template-columns:1fr}
   .modal-visual{border-right:none;border-bottom:1px solid var(--line)}
   .filter-panel{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1272,7 +1236,7 @@ aside.drawer.open{transform:translateX(0)}
         <a href="#featured">Featured</a>
         <a href="#catalog">All computers</a>
         <a href="#trending">Popular</a>
-        <a href="#shopping-guide">Buying guide</a>
+        <a href="#faqs">FAQs</a>
         <a href="#delivery">Delivery</a>
         <div class="nav-menu-actions">
           <button class="btn primary num" id="openCart" type="button" aria-label="Open shopping bag">Bag (<span id="badge">0</span>)</button>
@@ -1292,7 +1256,7 @@ aside.drawer.open{transform:translateX(0)}
           <h1 id="cmsHeroTitle">Find the right laptop or desktop for your work.</h1>
           <div class="hero-actions">
             <a href="#catalog" class="btn primary" id="cmsHeroPrimaryCta">Shop computers</a>
-            <a href="#shopping-guide" class="text-link" id="cmsHeroSecondaryCta">Contact our team</a>
+            <a href="#faqs" class="text-link">View FAQs</a>
           </div>
         </div>
         <div class="hero-media">
@@ -1407,48 +1371,39 @@ aside.drawer.open{transform:translateX(0)}
     </div>
   </section>
 
-  <section class="band" id="shopping-guide">
+  <section class="band" id="faqs">
     <div class="wrap">
-      <div class="buying-guide-split">
-        <div class="media-frame">
-          <svg class="device-art" viewBox="0 0 640 420" fill="none" aria-label="Laptop computer">
-            <rect x="132" y="46" width="376" height="274" rx="18" stroke="currentColor" stroke-width="16"/>
-            <path d="M72 354h496l-42 28H114z" fill="currentColor"/>
-            <path d="M258 356h124" stroke="var(--surface)" stroke-width="8" stroke-linecap="round"/>
-            <circle cx="320" cy="64" r="5" fill="var(--copper)"/>
-          </svg>
-        </div>
-        <div class="buying-guide-copy">
-          <p class="eyebrow" id="cmsWorkshopEyebrow">Choose with confidence</p>
-          <h2 id="cmsWorkshopHeading">A computer for work, study, and everything in between.</h2>
-          <p id="cmsWorkshopPara1">Explore laptops for flexible everyday use and desktop computers for a dedicated workspace.</p>
-          <p id="cmsWorkshopPara2">Each listing includes the key specifications, current price, and availability to help you choose the right computer.</p>
-          <div class="bench-points">
-            <div class="bench-point">
-              <strong id="cmsBench1Title">Clear specifications</strong>
-              <span id="cmsBench1Desc">Review processor, memory, storage, and display details on each listing.</span>
-            </div>
-            <div class="bench-point">
-              <strong id="cmsBench2Title">Delivery across Kenya</strong>
-              <span id="cmsBench2Desc">Contact our team to confirm delivery options and fees.</span>
-            </div>
-          </div>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">FAQS</p>
+          <h2>Frequently Asked Questions</h2>
         </div>
       </div>
-
-      <div class="guide-grid" aria-label="Computer buying guide">
-        <div class="guide-card">
-          <h3 id="cmsGuide1Title">Laptops</h3>
-          <p id="cmsGuide1Desc">Portable computers for work, school, and everyday use.</p>
-        </div>
-        <div class="guide-card">
-          <h3 id="cmsGuide2Title">Desktop computers</h3>
-          <p id="cmsGuide2Desc">Full-size computers for office, home, and dedicated workspaces.</p>
-        </div>
-        <div class="guide-card">
-          <h3 id="cmsGuide3Title">Product support</h3>
-          <p id="cmsGuide3Desc">Contact our team with questions about a computer before you order.</p>
-        </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How do I buy a computer?</summary>
+          <p>Browse the listings and compare their specifications and prices. Contact the seller using the phone or WhatsApp details on the listing to confirm availability and arrange payment and delivery.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I contact a seller?</summary>
+          <p>Use the contact or WhatsApp option shown on the product listing to reach the seller directly.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I find out about delivery?</summary>
+          <p>Delivery options and fees can vary. Contact the seller directly using the details on the listing to confirm arrangements and cost.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can I list my computer for sale?</summary>
+          <p>Create an account or sign in, verify your email, then submit your listing for review. Listings are published after approval.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What should I include in a seller listing?</summary>
+          <p>Add the computer model, type, specifications and condition, asking price, contact phone, location, and 2–6 photos. Photos can be selected in multiple batches.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Who can I contact about an issue with the site?</summary>
+          <p>Call or WhatsApp 0705319250 for help.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -1714,23 +1669,8 @@ function applySiteContent(c){
   var subEl = $("#cmsHeroSubtitle");
   if (subEl) subEl.style.display = "none";
   setText("#cmsHeroPrimaryCta", siteContent.heroPrimaryCta);
-  setText("#cmsHeroSecondaryCta", siteContent.heroSecondaryCta);
   setText("#cmsCatalogHeading", siteContent.catalogHeading);
   setText("#cmsCatalogSub", siteContent.catalogSub);
-  setText("#cmsWorkshopEyebrow", siteContent.workshopEyebrow);
-  setText("#cmsWorkshopHeading", siteContent.workshopHeading);
-  setText("#cmsWorkshopPara1", siteContent.workshopPara1);
-  setText("#cmsWorkshopPara2", siteContent.workshopPara2);
-  setText("#cmsBench1Title", siteContent.bench1Title);
-  setText("#cmsBench1Desc", siteContent.bench1Desc);
-  setText("#cmsBench2Title", siteContent.bench2Title);
-  setText("#cmsBench2Desc", siteContent.bench2Desc);
-  setText("#cmsGuide1Title", siteContent.guide1Title);
-  setText("#cmsGuide1Desc", siteContent.guide1Desc);
-  setText("#cmsGuide2Title", siteContent.guide2Title);
-  setText("#cmsGuide2Desc", siteContent.guide2Desc);
-  setText("#cmsGuide3Title", siteContent.guide3Title);
-  setText("#cmsGuide3Desc", siteContent.guide3Desc);
   setText("#cmsShopAddress", siteContent.shopAddress);
   document.querySelectorAll(".js-phone-link").forEach(function(a){
     a.href = phoneHref(siteContent.phone);
