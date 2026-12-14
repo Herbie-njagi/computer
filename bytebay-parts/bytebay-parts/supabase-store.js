@@ -166,7 +166,7 @@ export const DEFAULT_SITE_CONTENT = {
   shopHours: 'Monday to Saturday, 8:30am – 6:00pm EAT. Closed Sundays and public holidays.',
   phone: '0705319250',
   email: 'herbiecomp@gmail.com',
-  deliverySummary: 'Contact the seller for the delivery and payment. Reach out to the seller directly via call/whatsapp',
+  deliverySummary: "Get a product and reach out directly to the seller via contact/Whatsapp. The contacts are on each product's listing",
   freeDeliveryOver: 15000,
   zone1Name: 'Nairobi and environs',
   zone1Fee: 250,

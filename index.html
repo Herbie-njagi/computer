@@ -106,23 +106,23 @@ header.top{
 .brand-name-row{
   display:inline-flex;
   align-items:baseline;
-  gap:7px;
+  gap:8px;
   white-space:nowrap;
 }
 .brand-wordmark strong{
   font-family:var(--f-brand);
   font-style:italic;
   font-weight:700;
-  font-size:clamp(20px,2.2vw,25px);
-  letter-spacing:-0.03em;
+  font-size:clamp(20px,2.2vw,24px);
+  letter-spacing:-0.025em;
   color:var(--accent);
 }
 .brand-sub{
   font-family:var(--f-brand);
   font-style:italic;
   font-weight:700;
-  font-size:clamp(17px,1.9vw,22px);
-  letter-spacing:-0.02em;
+  font-size:clamp(20px,2.2vw,24px);
+  letter-spacing:-0.025em;
   color:var(--copper);
 }
 .brand-tagline{
@@ -138,7 +138,6 @@ header.top{
   display:flex;
   align-items:center;
   gap:8px;
-  margin-left:6px;
 }
 .social-icon-btn{
   width:32px;
@@ -165,7 +164,7 @@ header.top{
   height:15px;
   fill:#ffffff;
 }
-.nav-menu{position:relative;flex-shrink:0}
+.nav-menu{position:relative;display:flex;align-items:center;gap:10px;flex-shrink:0}
 .nav-menu-toggle{
   width:40px;
   height:40px;
@@ -210,8 +209,6 @@ header.top{
   width:100%;
   justify-content:flex-start;
 }
-.nav-cta{flex-shrink:0}
-
 /* Buttons */
 .btn{
   display:inline-flex;
@@ -1219,7 +1216,7 @@ aside.drawer.open{transform:translateX(0)}
 
 <header class="top">
   <div class="bar">
-    <a href="#top" class="brand" aria-label="compfiti Computers home">
+    <a href="#top" class="brand" aria-label="compfiti Kenya home">
       <svg class="legacy-brand-mark" viewBox="0 0 120 90" fill="none" aria-hidden="true" style="display:none">
         <!-- Back sweeping orbit -->
         <path d="M23 26C16 10 34 2 60 13C43 9 26 12 23 26Z" fill="var(--copper)"/>
@@ -1255,26 +1252,26 @@ aside.drawer.open{transform:translateX(0)}
         <span class="brand-tagline js-brand-tagline">Computers for the way you work.</span>
       </span>
     </a>
-    <div class="nav-cta">
-      <div class="top-socials" aria-label="Social media channels">
-          <a href="https://wa.me/254705319250" class="social-icon-btn wa js-wa-link" target="_blank" rel="noopener noreferrer" title="WhatsApp">
-            <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.482 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-          </a>
-          <a href="https://facebook.com" class="social-icon-btn fb" target="_blank" rel="noopener noreferrer" title="Facebook">
-            <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
-          </a>
-          <a href="https://instagram.com" class="social-icon-btn ig" target="_blank" rel="noopener noreferrer" title="Instagram">
-            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          </a>
-      </div>
-    </div>
     <div class="nav-menu">
+      <div class="top-socials" aria-label="Social media channels">
+        <a href="https://wa.me/254705319250" class="social-icon-btn wa js-wa-link" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.482 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        </a>
+        <a href="https://facebook.com" class="social-icon-btn fb" target="_blank" rel="noopener noreferrer" title="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+        </a>
+        <a href="https://instagram.com" class="social-icon-btn ig" target="_blank" rel="noopener noreferrer" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+      </div>
       <button class="btn ghost nav-menu-toggle" id="navMenuToggle" type="button" aria-label="Open navigation menu" aria-controls="primaryMenu" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
       </button>
       <nav class="nav-menu-panel" id="primaryMenu" aria-label="Primary navigation" hidden>
+        <a href="#catalog">Shop computers</a>
         <a href="#featured">Featured</a>
         <a href="#catalog">All computers</a>
+        <a href="#trending">Popular</a>
         <a href="#shopping-guide">Buying guide</a>
         <a href="#delivery">Delivery</a>
         <div class="nav-menu-actions">
@@ -1302,8 +1299,6 @@ aside.drawer.open{transform:translateX(0)}
           <img class="site-hero-image" id="cmsHeroImage" alt="Laptop and desktop computers" hidden referrerpolicy="no-referrer">
         </div>
       </div>
-
-
     </div>
   </section>
 
@@ -1324,9 +1319,19 @@ aside.drawer.open{transform:translateX(0)}
     </div>
   </section>
 
-
-
-
+  <section class="band trending-band" id="trending">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Customer favourites</p>
+          <h2>Popular computers</h2>
+          <p>Discover popular laptops and desktop computers.</p>
+        </div>
+        <a href="#catalog" class="text-link">Browse all computers</a>
+      </div>
+      <div class="product-rail" id="trendingRail" aria-label="Trending products"></div>
+    </div>
+  </section>
 
   <section class="band" id="catalog">
     <div class="wrap">
@@ -1485,19 +1490,14 @@ aside.drawer.open{transform:translateX(0)}
       </div>
       <div class="foot-col">
         <h3>Delivery options</h3>
-        <p id="cmsDeliverySummary">Contact the seller for the delivery and payment. Reach out to the seller directly via call/whatsapp</p>
-      </div>
-      <div class="foot-col">
-        <p>
-          <strong style="color:var(--ink)">Phone / WhatsApp:</strong> <a href="tel:+254705319250" class="text-link num js-phone-link">0705319250</a><br>
-          <strong style="color:var(--ink)">Email:</strong> <a href="mailto:herbiecomp@gmail.com" class="text-link js-email-link">herbiecomp@gmail.com</a>
-        </p>
+        <p>Get a product and reach out directly to the seller via contact/Whatsapp. The contacts are on each product&apos;s listing</p>
       </div>
     </div>
     <div class="foot-bottom">
       <span>&copy; 2026 compfiti Kenya</span>
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;margin-left:auto;text-align:right">
         <button type="button" class="text-link" id="openAccountFooter" style="background:none;border:0;cursor:pointer;font:inherit">Log in or create an account</button>
+        <span>Contact for any issue: <a href="tel:+254705319250" class="text-link num">0705319250</a></span>
       </div>
     </div>
   </div>
@@ -1581,11 +1581,6 @@ import {
   subscribeAuth
 } from './supabase-store.js';
 
-var DEPTS = [
-  { categories: [4], name: "Laptops", sub: "Portable computers for work, school, and everyday use", icon: "laptop" },
-  { categories: [5], name: "Desktop computers", sub: "Full-size computers for home and office workspaces", icon: "desktop" }
-];
-
 var siteContent = { ...DEFAULT_SITE_CONTENT };
 var P = [];
 
@@ -1602,6 +1597,7 @@ var marketplaceError = "";
 var mySellerListings = [];
 var isAdmin = false;
 var sellerFormOpen = false;
+var sellerImageFiles = [];
 var accountEmailValue = "";
 var pendingVerificationEmail = "";
 var accountError = "";
@@ -1664,8 +1660,6 @@ function cartInquiryHref(){
   return whatsappHref(siteContent.phone, message);
 }
 
-try { localStorage.removeItem("bb-theme"); } catch (e) {}
-
 function applyManagedImage(image, url){
   var fallback = document.getElementById(image.dataset.fallback);
   var showFallback = function(){
@@ -1721,16 +1715,6 @@ function applySiteContent(c){
   if (subEl) subEl.style.display = "none";
   setText("#cmsHeroPrimaryCta", siteContent.heroPrimaryCta);
   setText("#cmsHeroSecondaryCta", siteContent.heroSecondaryCta);
-  setText("#cmsTrust1Label", siteContent.trust1Label);
-  setText("#cmsTrust1Desc", siteContent.trust1Desc);
-  setText("#cmsTrust2Label", siteContent.trust2Label);
-  setText("#cmsTrust2Desc", siteContent.trust2Desc);
-  setText("#cmsTrust3Label", siteContent.trust3Label);
-  setText("#cmsTrust3Desc", siteContent.trust3Desc);
-  setText("#cmsTrust4Label", siteContent.trust4Label);
-  setText("#cmsTrust4Desc", siteContent.trust4Desc);
-  setText("#cmsDeptHeading", siteContent.deptHeading);
-  setText("#cmsDeptSub", siteContent.deptSub);
   setText("#cmsCatalogHeading", siteContent.catalogHeading);
   setText("#cmsCatalogSub", siteContent.catalogSub);
   setText("#cmsWorkshopEyebrow", siteContent.workshopEyebrow);
@@ -1748,9 +1732,6 @@ function applySiteContent(c){
   setText("#cmsGuide3Title", siteContent.guide3Title);
   setText("#cmsGuide3Desc", siteContent.guide3Desc);
   setText("#cmsShopAddress", siteContent.shopAddress);
-  setText("#cmsDeliverySummary", siteContent.deliverySummary);
-  setText("#cmsShopHours", siteContent.shopHours);
-
   document.querySelectorAll(".js-phone-link").forEach(function(a){
     a.href = phoneHref(siteContent.phone);
     a.textContent = siteContent.phone;
@@ -1762,26 +1743,6 @@ function applySiteContent(c){
     a.href = "mailto:" + siteContent.email;
     a.textContent = siteContent.email;
   });
-}
-
-/* Department Visual Strip */
-function renderDepartments(){
-  var dg = $("#deptGrid");
-  if (!dg) return;
-  var counts = {};
-  P.forEach(function(p){ counts[p.category] = (counts[p.category] || 0) + 1; });
-  dg.innerHTML = DEPTS.map(function(d){
-    var selected = Array.isArray(cat) ? d.categories.every(function(i){ return cat.indexOf(i) > -1; }) : d.categories.length === 1 && cat === d.categories[0];
-    var total = d.categories.reduce(function(sum, i){ return sum + counts[i]; }, 0);
-    return '<button type="button" class="dept-card" data-dept="' + d.categories.join(",") + '" aria-pressed="' + selected + '">' +
-      '<div class="dept-thumb"><div class="dept-icon">' + (SVGS[d.icon] || SVGS.laptop) + '</div></div>' +
-      '<div class="dept-info">' +
-        '<span class="dept-meta num">' + total + ' computers</span>' +
-        '<span class="dept-title">' + esc(d.name) + '</span>' +
-        '<span class="dept-sub">' + esc(d.sub) + '</span>' +
-      '</div>' +
-    '</button>';
-  }).join("");
 }
 
 function tabs(){
@@ -2011,6 +1972,25 @@ function closeListingGallery(){
   syncShade();
 }
 
+function renderSellerImageSelection(){
+  var summary = $("#sellerImageSelection");
+  var list = $("#sellerImageList");
+  if (!summary || !list) return;
+  if (!sellerImageFiles.length){
+    summary.textContent = "No photos selected yet. You can add photos in separate selections.";
+  } else if (sellerImageFiles.length > 6){
+    summary.textContent = sellerImageFiles.length + " photos selected. Remove photos until you have no more than six.";
+  } else {
+    summary.textContent = sellerImageFiles.length + " of 6 photos selected.";
+  }
+  list.innerHTML = sellerImageFiles.map(function(file, index){
+    return '<p class="muted" style="display:flex;align-items:center;justify-content:space-between;gap:12px">' +
+      '<span>' + esc(file.name) + '</span>' +
+      '<button type="button" class="btn ghost" data-remove-seller-image="' + index + '" style="min-height:32px;padding:4px 10px;font-size:13px">Remove</button>' +
+      '</p>';
+  }).join("");
+}
+
 function drawer(){
   var b = $("#dbody"), f = $("#dfoot");
   if (view === "account"){
@@ -2052,8 +2032,10 @@ function drawer(){
         '<label class="field-label" for="sellerType">Computer type</label>' +
         '<select class="field" id="sellerType" required><option value="laptop">Laptop</option><option value="desktop">Desktop computer</option></select>' +
         '<label class="field-label" for="sellerImages">Computer photos (2–6)</label>' +
-        '<input class="field" id="sellerImages" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple required>' +
-        '<p class="muted">Select 2–6 photos. Show the front, back, screen, ports, and keyboard, plus a full-computer view. Upload clear photos from different angles.</p>' +
+        '<input class="field" id="sellerImages" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>' +
+        '<p class="muted" id="sellerImageSelection" aria-live="polite"></p>' +
+        '<div id="sellerImageList" aria-label="Selected photos"></div>' +
+        '<p class="muted">Add 2–6 photos, in one or more selections. Show the front, back, screen, ports, and keyboard, plus a full-computer view.</p>' +
         '<label class="field-label" for="sellerSpecs">Specifications and condition</label>' +
         '<textarea class="field" id="sellerSpecs" minlength="5" maxlength="1000" required placeholder="Processor, RAM, storage, condition, and included items"></textarea>' +
         '<label class="field-label" for="sellerPrice">Asking price (KES)</label>' +
@@ -2066,6 +2048,7 @@ function drawer(){
         '</form>';
       f.innerHTML = '<button type="submit" class="btn primary" id="submitSellerListing" form="sellerListingForm">Submit listing for review</button>' +
         '<button type="button" class="btn" id="cancelSellerListing">Cancel</button>';
+      renderSellerImageSelection();
       return;
     }
     b.innerHTML = '<div class="ok"><h3>Welcome back</h3><p class="muted">' + esc(currentUser.displayName || currentUser.email || "Signed-in customer") + '</p>' +
@@ -2125,7 +2108,6 @@ function change(id, d){
 
 function setCategory(nextCat){
   cat = nextCat;
-  renderDepartments();
   tabs();
   grid();
 }
@@ -2160,14 +2142,6 @@ document.addEventListener("click", function(e){
   var primaryMenu = $("#primaryMenu");
   if (!primaryMenu.hidden && !e.target.closest(".nav-menu")) setPrimaryMenuOpen(false);
 
-  var deptBtn = e.target.closest("[data-dept]");
-  if (deptBtn){
-    var categories = deptBtn.dataset.dept.split(",").map(Number);
-    var selected = Array.isArray(cat) ? categories.every(function(i){ return cat.indexOf(i) > -1; }) : categories.length === 1 && cat === categories[0];
-    setCategory(selected ? -1 : (categories.length === 1 ? categories[0] : categories));
-    $("#catalog").scrollIntoView({behavior:"smooth", block:"start"});
-    return;
-  }
   var suggestion = e.target.closest("[data-suggest-id]");
   if (suggestion){
     var suggestedProduct = byId(suggestion.dataset.suggestId);
@@ -2235,13 +2209,20 @@ document.addEventListener("click", function(e){
   }
   if (t.id === "openSellerForm"){
     sellerFormOpen = true;
+    sellerImageFiles = [];
     accountError = "";
     drawer();
     return;
   }
   if (t.id === "cancelSellerListing"){
     sellerFormOpen = false;
+    sellerImageFiles = [];
     drawer();
+    return;
+  }
+  if (t.dataset.removeSellerImage !== undefined){
+    sellerImageFiles.splice(Number(t.dataset.removeSellerImage), 1);
+    renderSellerImageSelection();
     return;
   }
   if (t.id === "signOutAccount"){
@@ -2254,6 +2235,7 @@ document.addEventListener("click", function(e){
   }
   if (t.id === "closeAccount"){
     sellerFormOpen = false;
+    sellerImageFiles = [];
     view = "cart";
     drawer();
     return;
@@ -2310,6 +2292,15 @@ document.addEventListener("click", function(e){
     }
     return;
   }
+});
+
+document.addEventListener("change", function(e){
+  if (!e.target || e.target.id !== "sellerImages") return;
+  Array.from(e.target.files || []).forEach(function(file){
+    sellerImageFiles.push(file);
+  });
+  e.target.value = "";
+  renderSellerImageSelection();
 });
 
 document.addEventListener("submit", function(e){
@@ -2456,7 +2447,7 @@ async function submitSellerListing(event){
   if (!form.reportValidity()) return;
   const errorBox = $("#sellerFormError");
   const submitButton = $("#submitSellerListing");
-  const imageFiles = Array.from($("#sellerImages").files || []);
+  const imageFiles = sellerImageFiles.slice();
   if (imageFiles.length < 2){
     errorBox.textContent = "Choose at least two photos of the computer, showing different angles.";
     errorBox.hidden = false;
@@ -2499,6 +2490,7 @@ async function submitSellerListing(event){
       status: "pending"
     }, ...mySellerListings];
     sellerFormOpen = false;
+    sellerImageFiles = [];
     accountError = "Listing submitted. It will appear publicly after admin approval.";
     drawer();
     loadMySellerListings().then(function(listings){
@@ -2536,7 +2528,6 @@ async function refreshSellerListings(){
   drawer();
 }
 
-renderDepartments();
 tabs();
 renderBrands();
 grid();
@@ -2575,7 +2566,6 @@ loadPublicStorefrontData().then(function(data){
     if (!byId(id)) delete cart[id];
   });
   save();
-  renderDepartments();
   tabs();
   renderBrands();
   grid();

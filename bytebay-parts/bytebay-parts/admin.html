@@ -1088,9 +1088,6 @@ function kes(n) {
   return 'KES ' + Number(n || 0).toLocaleString('en-KE');
 }
 
-/* Theme toggle */
-try { localStorage.removeItem('bb-theme'); } catch (e) {}
-
 /* Status banners */
 let toastTimer = null;
 function showOk(msg) {
