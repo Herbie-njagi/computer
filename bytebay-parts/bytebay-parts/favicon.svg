@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">compfiti Computers</title>
+  <desc id="description">Laptops and desktop computers</desc>
+  <rect width="512" height="512" rx="56" fill="#17345f"/>
+  <g fill="none" stroke="#f4f7fb" stroke-linecap="round" stroke-linejoin="round" stroke-width="14">
+    <rect x="177" y="77" width="158" height="105" rx="10"/>
+    <path d="M151 201h210l-18 25H169z"/>
+  </g>
+  <circle cx="256" cy="194" r="4" fill="#e99a68"/>
+  <text x="256" y="310" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700" text-anchor="middle">compfiti</text>
+  <text x="256" y="354" fill="#d8e2f0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="2" text-anchor="middle">LAPTOPS &amp; COMPUTERS</text>
+</svg>
