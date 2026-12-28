@@ -68,6 +68,14 @@ app.get('/admin', (_req, res) => {
   res.status(404).send('Admin page not found');
 });
 
+app.get('/spare-parts', (_req, res) => {
+  const partsFile = resolveExistingFile('spare-parts.html');
+  if (partsFile) {
+    return res.sendFile(partsFile);
+  }
+  res.status(404).send('Spare parts page not found');
+});
+
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) return next();
   const indexFile = resolveExistingFile('index.html');

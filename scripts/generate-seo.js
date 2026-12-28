@@ -92,6 +92,12 @@ function buildSitemapXml(siteUrl, options = {}) {
     '    <priority>1.0</priority>',
     imageTags,
     '  </url>',
+    '  <url>',
+    `    <loc>${escapeXml(siteUrl)}/spare-parts</loc>`,
+    `    <lastmod>${escapeXml(lastmod)}</lastmod>`,
+    '    <changefreq>weekly</changefreq>',
+    '    <priority>0.9</priority>',
+    '  </url>',
     '</urlset>',
     ''
   ].join('\n');

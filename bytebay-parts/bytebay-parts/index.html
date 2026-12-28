@@ -50,18 +50,9 @@
       },
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Ground Floor, Reliance Centre, Moi Avenue",
         "addressLocality": "Nairobi",
         "addressCountry": "KE"
       },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          "opens": "08:30",
-          "closes": "18:00"
-        }
-      ],
       "image": "https://jptrccxhlqevmuwarnpb.supabase.co/storage/v1/object/public/computer-images/99966287-3f99-45dc-be9c-5915f2efef8a/products/fa3d3b8a-ef3f-468f-a7a2-0da13cba4690.png"
     }
   ]
@@ -544,38 +535,15 @@ section.band{
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:20px;
 }
-.dept-grid.parts-dept-grid{
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px;
-}
-.parts-toolbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-  margin:24px 0 18px;
-}
-.parts-empty{
-  grid-column:1 / -1;
+.hero-parts-btn{
+  border-color:var(--copper);
+  color:var(--copper);
   background:var(--surface);
-  border:1px dashed var(--line);
-  border-radius:12px;
-  padding:28px 24px;
-  text-align:center;
-  display:grid;
-  gap:12px;
-  justify-items:center;
 }
-.parts-empty p{
-  color:var(--muted);
-  max-width:48ch;
-}
-@media (max-width:960px){
-  .dept-grid.parts-dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:560px){
-  .dept-grid.parts-dept-grid{grid-template-columns:1fr}
+.hero-parts-btn:hover{
+  background:var(--copper-bg);
+  border-color:var(--copper);
+  color:var(--copper);
 }
 .dept-card{
   text-align:left;
@@ -1539,7 +1507,7 @@ aside.drawer.open{transform:translateX(0)}
         <a href="#catalog">Shop computers</a>
         <a href="#featured">Featured</a>
         <a href="#catalog">All computers</a>
-        <a href="#spare-parts">Spare parts</a>
+        <a href="/spare-parts">Spare Parts &amp; Accessories</a>
         <a href="#trending">Popular</a>
         <a href="#faqs">FAQs</a>
         <a href="#delivery">Delivery</a>
@@ -1561,6 +1529,7 @@ aside.drawer.open{transform:translateX(0)}
           <h1 id="cmsHeroTitle">Find the right laptop or desktop for your work.</h1>
           <div class="hero-actions">
             <a href="#catalog" class="btn primary" id="cmsHeroPrimaryCta">Shop computers</a>
+            <a href="/spare-parts" class="btn hero-parts-btn">Spare Parts &amp; Accessories</a>
             <a href="#faqs" class="text-link">View FAQs</a>
           </div>
         </div>
@@ -1685,65 +1654,6 @@ aside.drawer.open{transform:translateX(0)}
       </div>
 
       <div class="grid" id="grid"></div>
-    </div>
-  </section>
-
-  <section class="band" id="spare-parts">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Upgrades &amp; replacements</p>
-          <h2>Spare parts &amp; accessories</h2>
-          <p>Shop replacement laptop parts, internal upgrades, accessories, and networking essentials.</p>
-        </div>
-        <a href="https://wa.me/254705319250?text=Hello%20compfiti,%20I%20am%20looking%20for%20a%20computer%20spare%20part." class="btn js-wa-link" target="_blank" rel="noopener noreferrer">Request a part on WhatsApp</a>
-      </div>
-
-      <div class="dept-grid parts-dept-grid" id="partsDeptCards" aria-label="Spare parts departments">
-        <button type="button" class="dept-card" data-part-cat="1" aria-pressed="false">
-          <div class="dept-thumb">
-            <img src="/src/assets/images/cat_laptop_parts_1796815545075.jpg" alt="Laptop batteries, chargers, screens, and keyboards" loading="lazy">
-          </div>
-          <div class="dept-info">
-            <h3>Laptop parts</h3>
-            <p>Batteries, chargers, screens, and replacement keyboards.</p>
-          </div>
-        </button>
-        <button type="button" class="dept-card" data-part-cat="0" aria-pressed="false">
-          <div class="dept-thumb">
-            <img src="/src/assets/images/cat_internal_parts_1796815544383.jpg" alt="Desktop and laptop internal parts including RAM, SSDs, and PSUs" loading="lazy">
-          </div>
-          <div class="dept-info">
-            <h3>Internal parts</h3>
-            <p>RAM, NVMe &amp; SATA SSDs, hard drives, PSUs, coolers, and motherboards.</p>
-          </div>
-        </button>
-        <button type="button" class="dept-card" data-part-cat="2" aria-pressed="false">
-          <div class="dept-thumb">
-            <img src="/src/assets/images/cat_accessories_1796815545567.jpg" alt="Computer accessories including USB-C hubs, mice, keyboards, and headsets" loading="lazy">
-          </div>
-          <div class="dept-info">
-            <h3>Accessories</h3>
-            <p>USB-C hubs, mice, keyboards, headsets, webcams, and cooling pads.</p>
-          </div>
-        </button>
-        <button type="button" class="dept-card" data-part-cat="3" aria-pressed="false">
-          <div class="dept-thumb">
-            <img src="/src/assets/images/cat_networking_1796815545362.jpg" alt="Networking and office peripherals including Wi-Fi routers and Ethernet cables" loading="lazy">
-          </div>
-          <div class="dept-info">
-            <h3>Networking &amp; peripherals</h3>
-            <p>Wi-Fi routers, Cat6 Ethernet cables, and printer toner.</p>
-          </div>
-        </button>
-      </div>
-
-      <div class="parts-toolbar">
-        <div class="seg-tabs" id="partsTabs" role="group" aria-label="Filter spare parts by department"></div>
-        <span class="result-count num" id="partsCount"></span>
-      </div>
-
-      <div class="grid" id="partsGrid"></div>
     </div>
   </section>
 
@@ -1970,7 +1880,6 @@ aside.drawer.open{transform:translateX(0)}
 import {
   CATS,
   COMPUTER_CATEGORY_IDS,
-  SPARE_PARTS_CATEGORY_IDS,
   SVGS,
   DEFAULT_SITE_CONTENT,
   loadPublicStorefrontData,
@@ -1997,7 +1906,6 @@ var P = [];
 var $ = function(s){ return document.querySelector(s); };
 var cart = {};
 var cat = -1;
-var partCat = -1;
 var view = "cart";
 var modalProductId = null;
 var modalGalleryImages = [];
@@ -2266,7 +2174,6 @@ function applySiteContent(c){
   setText("#cmsHeroPrimaryCta", siteContent.heroPrimaryCta);
   setText("#cmsCatalogHeading", siteContent.catalogHeading);
   setText("#cmsCatalogSub", siteContent.catalogSub);
-  setText("#cmsShopAddress", siteContent.shopAddress);
   document.querySelectorAll(".js-phone-link").forEach(function(a){
     a.href = phoneHref(siteContent.phone);
     a.textContent = siteContent.phone;
@@ -2284,10 +2191,6 @@ function computerProducts(){
   return P.filter(function(p){ return COMPUTER_CATEGORY_IDS.indexOf(Number(p.category)) > -1; });
 }
 
-function sparePartProducts(){
-  return P.filter(function(p){ return SPARE_PARTS_CATEGORY_IDS.indexOf(Number(p.category)) > -1; });
-}
-
 function tabs(){
   var h = '<button type="button" class="seg-tab" aria-pressed="' + (cat === -1) + '" data-cat="-1">All computers</button>';
   COMPUTER_CATEGORY_IDS.forEach(function(i){
@@ -2297,49 +2200,6 @@ function tabs(){
     h += '<button type="button" class="seg-tab" aria-pressed="' + selected + '" data-cat="' + i + '">' + esc(c) + '</button>';
   });
   $("#tabs").innerHTML = h;
-}
-
-function renderPartsTabs(){
-  var container = $("#partsTabs");
-  if (!container) return;
-  var h = '<button type="button" class="seg-tab" aria-pressed="' + (partCat === -1) + '" data-part-cat="-1">All parts</button>';
-  [1, 0, 2, 3].forEach(function(i){
-    var c = CATS[i];
-    if (!c) return;
-    h += '<button type="button" class="seg-tab" aria-pressed="' + (partCat === i) + '" data-part-cat="' + i + '">' + esc(c) + '</button>';
-  });
-  container.innerHTML = h;
-  document.querySelectorAll("#partsDeptCards .dept-card").forEach(function(card){
-    card.setAttribute("aria-pressed", String(Number(card.dataset.partCat) === partCat));
-  });
-}
-
-function renderPartsGrid(){
-  var partsGrid = $("#partsGrid");
-  var partsCount = $("#partsCount");
-  if (!partsGrid) return;
-  var list = sparePartProducts().filter(function(p){
-    return partCat === -1 || Number(p.category) === partCat;
-  });
-  if (partsCount){
-    partsCount.textContent = list.length + " part" + (list.length === 1 ? "" : "s") + " available";
-  }
-  if (!list.length){
-    var categoryLabel = partCat === -1 ? "spare parts" : String(CATS[partCat] || "parts").toLowerCase();
-    partsGrid.innerHTML = '<div class="parts-empty">' +
-      '<strong>No ' + esc(categoryLabel) + ' listed yet</strong>' +
-      '<p>Need a specific battery, charger, screen, RAM stick, SSD, or accessory? Send us your computer model and we will check stock for you.</p>' +
-      '<a class="btn primary js-wa-link" href="' + esc(whatsappHref(siteContent.phone)) + '" target="_blank" rel="noopener noreferrer">Ask about a part on WhatsApp</a>' +
-      '</div>';
-    return;
-  }
-  partsGrid.innerHTML = list.map(productCard).join("");
-}
-
-function setPartCategory(next){
-  partCat = Number(next);
-  renderPartsTabs();
-  renderPartsGrid();
 }
 
 function productCard(p){
@@ -2787,15 +2647,6 @@ document.addEventListener("click", function(e){
   var t = e.target.closest("button");
   if (!t) return;
   if (t.dataset.cat !== undefined){ setCategory(+t.dataset.cat); return; }
-  if (t.dataset.partCat !== undefined){
-    var clickedPartCat = Number(t.dataset.partCat);
-    setPartCategory(t.classList.contains("dept-card") && partCat === clickedPartCat ? -1 : clickedPartCat);
-    if (t.classList.contains("dept-card")){
-      var pt = $("#partsTabs");
-      if (pt) pt.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-    return;
-  }
   if (t.dataset.brand !== undefined){ currentBrand = t.dataset.brand; renderBrands(); grid(); return; }
   if (t.dataset.add){
     change(t.dataset.add, 1);
@@ -3284,8 +3135,6 @@ tabs();
 renderBrands();
 grid();
 renderRails();
-renderPartsTabs();
-renderPartsGrid();
 renderMarketplace();
 badge();
 drawer();
@@ -3344,8 +3193,6 @@ loadPublicStorefrontData().then(function(data){
   renderBrands();
   grid();
   renderRails();
-  renderPartsTabs();
-  renderPartsGrid();
   renderMarketplace();
   badge();
   drawer();
