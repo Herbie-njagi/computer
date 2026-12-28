@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://computer-k8vho9x66-herbert-s-projects-1585c11f.vercel.app/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://jptrccxhlqevmuwarnpb.supabase.co/storage/v1/object/public/computer-images/99966287-3f99-45dc-be9c-5915f2efef8a/products/fa3d3b8a-ef3f-468f-a7a2-0da13cba4690.png</image:loc>
+      <image:title>compfiti Kenya featured laptop and desktop computers</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://computer-k8vho9x66-herbert-s-projects-1585c11f.vercel.app/favicon.png</image:loc>
+      <image:title>compfiti Kenya — Laptops and Desktop Computers</image:title>
+    </image:image>
+  </url>
+</urlset>

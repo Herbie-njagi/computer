@@ -1,10 +1,21 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const { buildRobotsTxt, buildSitemapXml, normalizeBaseUrl } = require('./scripts/generate-seo');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
+
+function getRequestOrigin(req) {
+  if (process.env.SITE_URL || process.env.APP_URL) {
+    return normalizeBaseUrl(process.env.SITE_URL || process.env.APP_URL);
+  }
+  const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+  const proto = forwardedProto || req.protocol || 'http';
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || `localhost:${PORT}`).split(',')[0].trim();
+  return normalizeBaseUrl(`${proto}://${host}`);
+}
 
 function resolveExistingFile(relPath) {
   const candidates = [
@@ -22,6 +33,20 @@ function resolveExistingFile(relPath) {
   }
   return null;
 }
+
+// SEO & crawler endpoints (dynamic origin-aware)
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain; charset=utf-8').send(buildRobotsTxt(getRequestOrigin(req)));
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml; charset=utf-8').send(buildSitemapXml(getRequestOrigin(req)));
+});
+
+app.use(['/admin', '/admin.html'], (_req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  next();
+});
 
 const assetsDir = path.join(__dirname, 'src', 'assets', 'images');
 

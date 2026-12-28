@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /supabase-config.json
+Disallow: /scripts/
+Disallow: /supabase/
+Disallow: /api/
+
+Sitemap: https://computer-k8vho9x66-herbert-s-projects-1585c11f.vercel.app/sitemap.xml
