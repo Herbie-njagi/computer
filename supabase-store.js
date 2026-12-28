@@ -128,7 +128,7 @@ export const SVGS = {
 };
 
 export const DEFAULT_SITE_CONTENT = {
-  brandTagline: 'Computers for the way you work.',
+  brandTagline: 'All Computers in one Marketplace',
   heroImageUrl: '',
   brandLogoUrl: '',
   heroEyebrow: '',
@@ -193,6 +193,7 @@ const STOREFRONT_COPY_FIELDS = [
 const LEGACY_STORE_COPY = /\b(?:spare\s+parts?|parts?|repairs?|workshop|components?|accessories|upgrades?|compatibility|checkout|ram|ssd|chargers?|batter(?:y|ies)|screens?)\b/i;
 
 const LEGACY_DELIVERY_SUMMARY = /Nairobi\s*&\s*environs:\s*KES\s*250/i;
+const LEGACY_BRAND_TAGLINE = /^computers for the way you work\.?$/i;
 
 function normalizeSiteContent(raw) {
   const content = { ...DEFAULT_SITE_CONTENT, ...raw };
@@ -201,6 +202,9 @@ function normalizeSiteContent(raw) {
       content[key] = DEFAULT_SITE_CONTENT[key];
     }
   });
+  if (LEGACY_BRAND_TAGLINE.test(String(content.brandTagline || '').trim())) {
+    content.brandTagline = DEFAULT_SITE_CONTENT.brandTagline;
+  }
   if (LEGACY_DELIVERY_SUMMARY.test(String(content.deliverySummary || ''))) {
     content.deliverySummary = DEFAULT_SITE_CONTENT.deliverySummary;
   }
