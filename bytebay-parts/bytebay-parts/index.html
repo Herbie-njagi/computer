@@ -259,6 +259,7 @@ header.top{
 /* Hero Section */
 .hero{
   padding:clamp(28px,5vw,56px) 0 0;
+  overflow-x:clip;
 }
 .hero-split{
   display:grid;
@@ -320,15 +321,65 @@ header.top{
   object-fit:cover;
 }
 .hero-media{
-  min-height:300px;
+  position:relative;
+  min-height:clamp(280px,34vw,430px);
   display:grid;
   place-items:center;
   background:transparent;
+  padding:clamp(10px,2vw,20px);
+}
+.hero-orbit-stage{
+  position:relative;
+  width:min(100%,420px);
+  aspect-ratio:1/1;
+  display:grid;
+  place-items:center;
+}
+.hero-orbit-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:visible;
+}
+.hero-orbit-outer{
+  transform-box:view-box;
+  transform-origin:210px 210px;
+  animation:heroOrbitCW 30s linear infinite;
+}
+.hero-orbit-mid{
+  transform-box:view-box;
+  transform-origin:210px 210px;
+  animation:heroOrbitDash 18s linear infinite;
+}
+.hero-orbit-inner{
+  transform-box:view-box;
+  transform-origin:210px 210px;
+  animation:heroOrbitCCW 22s linear infinite;
+}
+@keyframes heroOrbitCW{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@keyframes heroOrbitCCW{
+  from{transform:rotate(360deg)}
+  to{transform:rotate(0deg)}
+}
+@keyframes heroOrbitDash{
+  from{stroke-dashoffset:0;transform:rotate(0deg)}
+  to{stroke-dashoffset:-128;transform:rotate(360deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-orbit-outer,.hero-orbit-mid,.hero-orbit-inner{animation:none}
 }
 .hero-media .site-hero-image{
+  position:relative;
+  z-index:2;
   display:block;
-  width:100%;
-  max-height:440px;
+  width:76%;
+  max-width:330px;
+  max-height:310px;
   height:auto;
   object-fit:contain;
   background:transparent;
@@ -1265,7 +1316,32 @@ aside.drawer.open{transform:translateX(0)}
           </div>
         </div>
         <div class="hero-media">
-          <img class="site-hero-image" id="cmsHeroImage" alt="Laptop and desktop computers" hidden referrerpolicy="no-referrer">
+          <div class="hero-orbit-stage">
+            <svg class="hero-orbit-svg" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="heroOrbitGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#e8eef7" stop-opacity="0.85"/>
+                  <stop offset="68%" stop-color="#faefe6" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#f6f6f4" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="210" cy="210" r="168" fill="url(#heroOrbitGlow)"/>
+              <g class="hero-orbit-outer">
+                <circle cx="210" cy="210" r="196" stroke="#1d3b72" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 14"/>
+                <circle cx="210" cy="14" r="5" fill="#1d3b72"/>
+                <circle cx="210" cy="14" r="9.5" stroke="#1d3b72" stroke-opacity="0.35" stroke-width="1.5"/>
+                <circle cx="210" cy="406" r="3.5" fill="#b45a14"/>
+              </g>
+              <circle class="hero-orbit-mid" cx="210" cy="210" r="176" stroke="#1d3b72" stroke-opacity="0.22" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="48 68 8 68 24 104"/>
+              <g class="hero-orbit-inner">
+                <circle cx="210" cy="210" r="156" stroke="#b45a14" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13"/>
+                <circle cx="366" cy="210" r="4.5" fill="#b45a14"/>
+                <circle cx="366" cy="210" r="8.5" stroke="#b45a14" stroke-opacity="0.35" stroke-width="1.2"/>
+                <circle cx="54" cy="210" r="3.5" fill="#1d3b72"/>
+              </g>
+            </svg>
+            <img class="site-hero-image" id="cmsHeroImage" alt="Laptop and desktop computers" hidden referrerpolicy="no-referrer">
+          </div>
         </div>
       </div>
     </div>
