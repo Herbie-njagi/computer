@@ -1,4 +1,7 @@
 {
+  "framework": null,
+  "installCommand": "npm install --omit=dev",
+  "buildCommand": null,
   "outputDirectory": "public",
   "cleanUrls": true,
   "rewrites": [
