@@ -433,8 +433,13 @@ header.top{
   from{stroke-dashoffset:0;transform:rotate(0deg)}
   to{stroke-dashoffset:-128;transform:rotate(360deg)}
 }
+@keyframes heroImageFloat{
+  0%,100%{transform:translateY(0px) rotate(0deg)}
+  50%{transform:translateY(-10px) rotate(-0.8deg)}
+}
 @media (prefers-reduced-motion:reduce){
-  .hero-orbit-outer,.hero-orbit-mid,.hero-orbit-inner{animation:none}
+  .hero-orbit-outer,.hero-orbit-mid,.hero-orbit-inner,.hero-media .site-hero-image.is-loaded{animation:none}
+  .hero-media .site-hero-image{opacity:1;transform:none;filter:none;transition:none}
 }
 .hero-media .site-hero-image{
   position:relative;
@@ -447,6 +452,25 @@ header.top{
   object-fit:contain;
   background:transparent;
   mix-blend-mode:multiply;
+  opacity:0;
+  transform:translateY(22px) scale(0.92);
+  filter:blur(6px);
+  transition:
+    opacity .85s cubic-bezier(0.22,1,0.36,1),
+    transform .95s cubic-bezier(0.22,1,0.36,1),
+    filter .85s cubic-bezier(0.22,1,0.36,1),
+    scale .45s cubic-bezier(0.22,1,0.36,1),
+    translate .45s cubic-bezier(0.22,1,0.36,1);
+}
+.hero-media .site-hero-image.is-loaded{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  filter:blur(0px);
+  animation:heroImageFloat 5.5s ease-in-out 0.95s infinite;
+}
+.hero-orbit-stage:hover .site-hero-image.is-loaded{
+  scale:1.05;
+  translate:0 -5px;
 }
 .media-fallback{
   position:absolute;
@@ -2175,18 +2199,31 @@ function cartInquiryHref(){
 
 function applyManagedImage(image, url){
   var fallback = document.getElementById(image.dataset.fallback);
+  var markLoaded = function(){
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        image.classList.add("is-loaded");
+      });
+    });
+  };
   var showFallback = function(){
     image.hidden = true;
+    image.classList.remove("is-loaded");
     if (fallback) fallback.hidden = false;
   };
   var showImage = function(){
     image.hidden = false;
     if (fallback) fallback.hidden = true;
+    markLoaded();
   };
   if (!isSafeProductImageUrl(url)){
     image.removeAttribute("src");
     showFallback();
     return;
+  }
+  var srcChanged = image.getAttribute("src") !== url;
+  if (srcChanged){
+    image.classList.remove("is-loaded");
   }
   image.onload = showImage;
   image.onerror = showFallback;
