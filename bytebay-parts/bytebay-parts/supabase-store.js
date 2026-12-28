@@ -12,12 +12,24 @@ export const OperationType = {
 };
 
 export const CATS = {
+  0: 'Internal parts',
+  1: 'Laptop parts',
+  2: 'Accessories',
+  3: 'Networking & peripherals',
   4: 'Laptops',
   5: 'Desktop computers'
 };
-export const PRODUCT_CATEGORY_IDS = [4, 5];
+export const COMPUTER_CATEGORY_IDS = [4, 5];
+export const SPARE_PARTS_CATEGORY_IDS = [0, 1, 2, 3];
+export const PRODUCT_CATEGORY_IDS = [0, 1, 2, 3, 4, 5];
 
-export const ICON_TYPES = ['laptop', 'desktop'];
+export const ICON_TYPES = [
+  'laptop', 'desktop',
+  'dimm', 'sodimm', 'ssd25', 'nvme', 'hdd', 'psu', 'cooler', 'mobo', 'paste',
+  'battery', 'charger', 'screen', 'lkey',
+  'hub', 'coolpad', 'mouse', 'keyboard', 'hdmi', 'flash', 'headset', 'webcam',
+  'router', 'cat6', 'toner'
+];
 
 export const ICON_LABELS = {
   laptop: 'Laptop',
@@ -821,7 +833,7 @@ export function sanitizeProductPayload(raw, uid) {
 
   if (name.length < L.name.min) throw new Error('Product name must be at least 2 characters.');
   if (!PRODUCT_CATEGORY_IDS.includes(category)) {
-    throw new Error('Choose a laptop or desktop computer category.');
+    throw new Error('Choose a valid computer or spare part category.');
   }
   if (sku.length < L.sku.min || !L.sku.pattern.test(sku)) {
     throw new Error('SKU must be 2–32 characters using only letters, numbers, hyphens, or underscores.');

@@ -520,6 +520,39 @@ section.band{
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:20px;
 }
+.dept-grid.parts-dept-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+.parts-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:24px 0 18px;
+}
+.parts-empty{
+  grid-column:1 / -1;
+  background:var(--surface);
+  border:1px dashed var(--line);
+  border-radius:12px;
+  padding:28px 24px;
+  text-align:center;
+  display:grid;
+  gap:12px;
+  justify-items:center;
+}
+.parts-empty p{
+  color:var(--muted);
+  max-width:48ch;
+}
+@media (max-width:960px){
+  .dept-grid.parts-dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .dept-grid.parts-dept-grid{grid-template-columns:1fr}
+}
 .dept-card{
   text-align:left;
   background:var(--surface);
@@ -1482,6 +1515,7 @@ aside.drawer.open{transform:translateX(0)}
         <a href="#catalog">Shop computers</a>
         <a href="#featured">Featured</a>
         <a href="#catalog">All computers</a>
+        <a href="#spare-parts">Spare parts</a>
         <a href="#trending">Popular</a>
         <a href="#faqs">FAQs</a>
         <a href="#delivery">Delivery</a>
@@ -1627,6 +1661,65 @@ aside.drawer.open{transform:translateX(0)}
       </div>
 
       <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="spare-parts">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Upgrades &amp; replacements</p>
+          <h2>Spare parts &amp; accessories</h2>
+          <p>Shop replacement laptop parts, internal upgrades, accessories, and networking essentials.</p>
+        </div>
+        <a href="https://wa.me/254705319250?text=Hello%20compfiti,%20I%20am%20looking%20for%20a%20computer%20spare%20part." class="btn js-wa-link" target="_blank" rel="noopener noreferrer">Request a part on WhatsApp</a>
+      </div>
+
+      <div class="dept-grid parts-dept-grid" id="partsDeptCards" aria-label="Spare parts departments">
+        <button type="button" class="dept-card" data-part-cat="1" aria-pressed="false">
+          <div class="dept-thumb">
+            <img src="/src/assets/images/cat_laptop_parts_1796815545075.jpg" alt="Laptop batteries, chargers, screens, and keyboards" loading="lazy">
+          </div>
+          <div class="dept-info">
+            <h3>Laptop parts</h3>
+            <p>Batteries, chargers, screens, and replacement keyboards.</p>
+          </div>
+        </button>
+        <button type="button" class="dept-card" data-part-cat="0" aria-pressed="false">
+          <div class="dept-thumb">
+            <img src="/src/assets/images/cat_internal_parts_1796815544383.jpg" alt="Desktop and laptop internal parts including RAM, SSDs, and PSUs" loading="lazy">
+          </div>
+          <div class="dept-info">
+            <h3>Internal parts</h3>
+            <p>RAM, NVMe &amp; SATA SSDs, hard drives, PSUs, coolers, and motherboards.</p>
+          </div>
+        </button>
+        <button type="button" class="dept-card" data-part-cat="2" aria-pressed="false">
+          <div class="dept-thumb">
+            <img src="/src/assets/images/cat_accessories_1796815545567.jpg" alt="Computer accessories including USB-C hubs, mice, keyboards, and headsets" loading="lazy">
+          </div>
+          <div class="dept-info">
+            <h3>Accessories</h3>
+            <p>USB-C hubs, mice, keyboards, headsets, webcams, and cooling pads.</p>
+          </div>
+        </button>
+        <button type="button" class="dept-card" data-part-cat="3" aria-pressed="false">
+          <div class="dept-thumb">
+            <img src="/src/assets/images/cat_networking_1796815545362.jpg" alt="Networking and office peripherals including Wi-Fi routers and Ethernet cables" loading="lazy">
+          </div>
+          <div class="dept-info">
+            <h3>Networking &amp; peripherals</h3>
+            <p>Wi-Fi routers, Cat6 Ethernet cables, and printer toner.</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="parts-toolbar">
+        <div class="seg-tabs" id="partsTabs" role="group" aria-label="Filter spare parts by department"></div>
+        <span class="result-count num" id="partsCount"></span>
+      </div>
+
+      <div class="grid" id="partsGrid"></div>
     </div>
   </section>
 
@@ -1852,6 +1945,8 @@ aside.drawer.open{transform:translateX(0)}
 <script type="module">
 import {
   CATS,
+  COMPUTER_CATEGORY_IDS,
+  SPARE_PARTS_CATEGORY_IDS,
   SVGS,
   DEFAULT_SITE_CONTENT,
   loadPublicStorefrontData,
@@ -1878,6 +1973,7 @@ var P = [];
 var $ = function(s){ return document.querySelector(s); };
 var cart = {};
 var cat = -1;
+var partCat = -1;
 var view = "cart";
 var modalProductId = null;
 var modalGalleryImages = [];
@@ -2147,15 +2243,66 @@ function applySiteContent(c){
   });
 }
 
+function computerProducts(){
+  return P.filter(function(p){ return COMPUTER_CATEGORY_IDS.indexOf(Number(p.category)) > -1; });
+}
+
+function sparePartProducts(){
+  return P.filter(function(p){ return SPARE_PARTS_CATEGORY_IDS.indexOf(Number(p.category)) > -1; });
+}
+
 function tabs(){
   var h = '<button type="button" class="seg-tab" aria-pressed="' + (cat === -1) + '" data-cat="-1">All computers</button>';
-  Object.keys(CATS).forEach(function(category){
-    var i = Number(category);
-    var c = CATS[category];
+  COMPUTER_CATEGORY_IDS.forEach(function(i){
+    var c = CATS[i];
+    if (!c) return;
     var selected = Array.isArray(cat) ? cat.indexOf(i) > -1 : cat === i;
     h += '<button type="button" class="seg-tab" aria-pressed="' + selected + '" data-cat="' + i + '">' + esc(c) + '</button>';
   });
   $("#tabs").innerHTML = h;
+}
+
+function renderPartsTabs(){
+  var container = $("#partsTabs");
+  if (!container) return;
+  var h = '<button type="button" class="seg-tab" aria-pressed="' + (partCat === -1) + '" data-part-cat="-1">All parts</button>';
+  [1, 0, 2, 3].forEach(function(i){
+    var c = CATS[i];
+    if (!c) return;
+    h += '<button type="button" class="seg-tab" aria-pressed="' + (partCat === i) + '" data-part-cat="' + i + '">' + esc(c) + '</button>';
+  });
+  container.innerHTML = h;
+  document.querySelectorAll("#partsDeptCards .dept-card").forEach(function(card){
+    card.setAttribute("aria-pressed", String(Number(card.dataset.partCat) === partCat));
+  });
+}
+
+function renderPartsGrid(){
+  var partsGrid = $("#partsGrid");
+  var partsCount = $("#partsCount");
+  if (!partsGrid) return;
+  var list = sparePartProducts().filter(function(p){
+    return partCat === -1 || Number(p.category) === partCat;
+  });
+  if (partsCount){
+    partsCount.textContent = list.length + " part" + (list.length === 1 ? "" : "s") + " available";
+  }
+  if (!list.length){
+    var categoryLabel = partCat === -1 ? "spare parts" : String(CATS[partCat] || "parts").toLowerCase();
+    partsGrid.innerHTML = '<div class="parts-empty">' +
+      '<strong>No ' + esc(categoryLabel) + ' listed yet</strong>' +
+      '<p>Need a specific battery, charger, screen, RAM stick, SSD, or accessory? Send us your computer model and we will check stock for you.</p>' +
+      '<a class="btn primary js-wa-link" href="' + esc(whatsappHref(siteContent.phone)) + '" target="_blank" rel="noopener noreferrer">Ask about a part on WhatsApp</a>' +
+      '</div>';
+    return;
+  }
+  partsGrid.innerHTML = list.map(productCard).join("");
+}
+
+function setPartCategory(next){
+  partCat = Number(next);
+  renderPartsTabs();
+  renderPartsGrid();
 }
 
 function productCard(p){
@@ -2172,7 +2319,7 @@ function productCard(p){
       '<span class="sku">' + esc(p.sku) + '</span>' +
     '</div>' +
     '<div class="card-body">' +
-      '<div class="card-meta"><span>' + esc(CATS[p.category] || 'Computer') + '</span>' + stockMeta + '</div>' +
+      '<div class="card-meta"><span>' + esc(CATS[p.category] || 'Product') + '</span>' + stockMeta + '</div>' +
       '<button type="button" class="card-title" data-view="' + esc(p.id) + '">' + esc(p.name) + '</button>' +
       '<div class="spec">' + esc(p.spec) + '</div>' +
       '<div class="human-note">' + esc(p.note) + '</div>' +
@@ -2188,14 +2335,16 @@ function productCard(p){
 }
 
 function renderRails(){
-  var ordered = P.slice().sort(function(a, b){ return (a.sortOrder || 9999) - (b.sortOrder || 9999); });
+  var ordered = computerProducts().slice().sort(function(a, b){ return (a.sortOrder || 9999) - (b.sortOrder || 9999); });
   var featured = ordered.slice(0, 6);
   var fr = $("#featuredRail");
   if (fr) fr.innerHTML = featured.map(productCard).join("");
   var tr = $("#trendingRail");
   if (tr){
     var trendingIds = ["4", "11", "16", "22", "2", "7"];
-    var trending = trendingIds.map(byId).filter(Boolean);
+    var trending = trendingIds.map(byId).filter(function(item){
+      return item && COMPUTER_CATEGORY_IDS.indexOf(Number(item.category)) > -1;
+    });
     if (!trending.length) trending = ordered.slice(0, 6);
     tr.innerHTML = trending.map(productCard).join("");
   }
@@ -2249,7 +2398,7 @@ function renderSuggestions(){
     box.innerHTML = "";
     return;
   }
-  var results = P.filter(function(p){ return searchableText(p).indexOf(q) > -1; }).slice(0, 6);
+  var results = computerProducts().filter(function(p){ return searchableText(p).indexOf(q) > -1; }).slice(0, 6);
   box.innerHTML = results.map(function(p){
     return '<button type="button" role="option" data-suggest-id="' + esc(p.id) + '">' +
       '<strong>' + esc(p.name) + '</strong><span class="muted"> · ' + esc(p.sku) + ' · ' + kes(p.price) + '</span></button>';
@@ -2261,7 +2410,7 @@ function grid(){
   var q = $("#q").value.trim().toLowerCase();
   var s = $("#sort").value;
   $("#clearSearch").hidden = !q;
-  var l = P.filter(function(p){
+  var l = computerProducts().filter(function(p){
     var text = searchableText(p);
     var matchCat = (cat === -1 || (Array.isArray(cat) ? cat.indexOf(p.category) > -1 : p.category === cat));
     var matchQuery = (!q || text.indexOf(q) > -1);
@@ -2601,6 +2750,15 @@ document.addEventListener("click", function(e){
   var t = e.target.closest("button");
   if (!t) return;
   if (t.dataset.cat !== undefined){ setCategory(+t.dataset.cat); return; }
+  if (t.dataset.partCat !== undefined){
+    var clickedPartCat = Number(t.dataset.partCat);
+    setPartCategory(t.classList.contains("dept-card") && partCat === clickedPartCat ? -1 : clickedPartCat);
+    if (t.classList.contains("dept-card")){
+      var pt = $("#partsTabs");
+      if (pt) pt.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    return;
+  }
   if (t.dataset.brand !== undefined){ currentBrand = t.dataset.brand; renderBrands(); grid(); return; }
   if (t.dataset.add){
     change(t.dataset.add, 1);
@@ -3089,6 +3247,8 @@ tabs();
 renderBrands();
 grid();
 renderRails();
+renderPartsTabs();
+renderPartsGrid();
 renderMarketplace();
 badge();
 drawer();
@@ -3147,6 +3307,8 @@ loadPublicStorefrontData().then(function(data){
   renderBrands();
   grid();
   renderRails();
+  renderPartsTabs();
+  renderPartsGrid();
   renderMarketplace();
   badge();
   drawer();

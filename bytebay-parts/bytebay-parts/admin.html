@@ -670,7 +670,7 @@ tr:last-child td{border-bottom:none}
     <div class="page-head">
       <div>
         <h1>Products &amp; Pricing</h1>
-        <p>Manage laptop and desktop computer prices, stock, photos, and storefront visibility.</p>
+        <p>Manage laptops, desktop computers, and spare parts prices, stock, photos, and storefront visibility.</p>
       </div>
       <button type="button" class="btn primary" id="newProductBtn">+ Add product</button>
     </div>
@@ -699,8 +699,16 @@ tr:last-child td{border-bottom:none}
         <input type="search" id="adminSearch" class="field search-input" placeholder="Search products by name, SKU, or spec">
         <select id="adminCatFilter" aria-label="Filter by department">
           <option value="-1">All departments</option>
-          <option value="4">Laptops</option>
-          <option value="5">Desktop computers</option>
+          <optgroup label="Computers">
+            <option value="4">Laptops</option>
+            <option value="5">Desktop computers</option>
+          </optgroup>
+          <optgroup label="Spare parts &amp; accessories">
+            <option value="1">Laptop parts</option>
+            <option value="0">Internal parts</option>
+            <option value="2">Accessories</option>
+            <option value="3">Networking &amp; peripherals</option>
+          </optgroup>
         </select>
       </div>
       <span class="num" style="font-size:13px;color:var(--muted)" id="adminProdCount"></span>
@@ -712,7 +720,7 @@ tr:last-child td{border-bottom:none}
           <tr>
             <th>Product</th>
             <th>SKU</th>
-            <th>Computer type</th>
+            <th>Category</th>
             <th>Price (KES)</th>
             <th>Stock</th>
             <th>Status</th>
@@ -995,11 +1003,19 @@ tr:last-child td{border-bottom:none}
         </div>
 
         <div class="f-group">
-          <label for="p-cat">Computer type</label>
+          <label for="p-cat">Category</label>
           <select id="p-cat">
-            <option value="" disabled>Select computer type</option>
-            <option value="4">Laptops</option>
-            <option value="5">Desktop computers</option>
+            <option value="" disabled>Select category</option>
+            <optgroup label="Computers">
+              <option value="4">Laptops</option>
+              <option value="5">Desktop computers</option>
+            </optgroup>
+            <optgroup label="Spare parts &amp; accessories">
+              <option value="1">Laptop parts</option>
+              <option value="0">Internal parts</option>
+              <option value="2">Accessories</option>
+              <option value="3">Networking &amp; peripherals</option>
+            </optgroup>
           </select>
         </div>
 
@@ -1050,7 +1066,7 @@ tr:last-child td{border-bottom:none}
 
         <div class="f-group span-2">
           <label for="p-note">Product description</label>
-          <textarea class="field" id="p-note" maxlength="400" placeholder="Key details to help customers choose this computer"></textarea>
+          <textarea class="field" id="p-note" maxlength="400" placeholder="Key details or compatibility notes to help customers choose this item"></textarea>
         </div>
 
         <div class="f-group span-2">

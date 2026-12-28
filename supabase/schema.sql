@@ -3,12 +3,20 @@ create extension if not exists pgcrypto;
 create table if not exists public.products (
   id text primary key,
   name text not null check (char_length(name) between 2 and 140),
-  category integer not null check (category in (4, 5)),
+  category integer not null check (category in (0, 1, 2, 3, 4, 5)),
   price numeric not null check (price between 0 and 10000000),
   spec text not null default '' check (char_length(spec) <= 220),
   sku text not null check (char_length(sku) between 2 and 32 and sku ~ '^[A-Za-z0-9_-]+$'),
   stock integer not null check (stock between 0 and 100000),
-  icon_type text not null check (icon_type in ('laptop', 'desktop')),
+  icon_type text not null check (
+    icon_type in (
+      'laptop', 'desktop',
+      'dimm', 'sodimm', 'ssd25', 'nvme', 'hdd', 'psu', 'cooler', 'mobo', 'paste',
+      'battery', 'charger', 'screen', 'lkey',
+      'hub', 'coolpad', 'mouse', 'keyboard', 'hdmi', 'flash', 'headset', 'webcam',
+      'router', 'cat6', 'toner'
+    )
+  ),
   image_url text not null default '' check (
     char_length(image_url) <= 500 and (
       image_url = '' or image_url ~* '^https?://[^[:space:]]+$' or
