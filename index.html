@@ -1226,6 +1226,134 @@ aside.drawer.open{transform:translateX(0)}
   .filter-panel{grid-template-columns:repeat(2,minmax(0,1fr))}
   .feature-band{margin-left:-4px;margin-right:-4px;padding:20px 16px}
 }
+/* Cookie Consent Banner & Preferences Modal */
+.cookie-banner{
+  position:fixed;
+  left:clamp(12px,3vw,24px);
+  bottom:clamp(12px,3vw,24px);
+  z-index:45;
+  width:min(460px,calc(100vw - 32px));
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 20px;
+  box-shadow:0 16px 40px rgba(22,25,31,0.16);
+  display:grid;
+  gap:12px;
+}
+.cookie-banner-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.cookie-banner h3{
+  font-size:17px;
+  color:var(--ink);
+}
+.cookie-banner p{
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.5;
+}
+.cookie-banner-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.cookie-banner-actions .btn{
+  min-height:36px;
+  padding:7px 14px;
+  font-size:13.5px;
+}
+.cookie-modal-card{
+  grid-template-columns:1fr;
+  max-width:520px;
+  width:min(520px,calc(100vw - 24px));
+}
+.cookie-pref-list{
+  display:grid;
+  gap:10px;
+  margin:6px 0;
+}
+.cookie-pref-item{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--bg);
+}
+.cookie-pref-item strong{
+  display:block;
+  font-size:14.5px;
+  color:var(--ink);
+}
+.cookie-pref-item span{
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.4;
+  margin-top:2px;
+}
+.cookie-toggle{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  flex-shrink:0;
+  margin-top:2px;
+  cursor:pointer;
+}
+.cookie-toggle input{
+  width:40px;
+  height:22px;
+  appearance:none;
+  background:#cfd2d9;
+  border-radius:999px;
+  position:relative;
+  cursor:pointer;
+  transition:background 180ms var(--ease);
+  margin:0;
+}
+.cookie-toggle input::after{
+  content:"";
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,0.22);
+  transition:transform 180ms var(--ease);
+}
+.cookie-toggle input:checked{
+  background:var(--accent);
+}
+.cookie-toggle input:checked::after{
+  transform:translateX(18px);
+}
+.cookie-toggle input:disabled{
+  opacity:0.65;
+  cursor:not-allowed;
+}
+@media (max-width:680px){
+  body.has-cookie-banner .whatsapp-fab{
+    opacity:0;
+    pointer-events:none;
+  }
+  .cookie-banner{
+    left:12px;
+    right:12px;
+    bottom:12px;
+    width:auto;
+    padding:16px;
+  }
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   aside.drawer,.shade,.modal,.card,.dept-card{transition:none}
@@ -1532,6 +1660,7 @@ aside.drawer.open{transform:translateX(0)}
     <div class="foot-bottom">
       <span>&copy; 2026 compfiti Kenya</span>
       <div style="display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;margin-left:auto;text-align:right">
+        <button type="button" class="text-link" id="openCookieSettingsFooter" style="background:none;border:0;cursor:pointer;font:inherit">Cookie settings</button>
         <button type="button" class="text-link" id="openAccountFooter" style="background:none;border:0;cursor:pointer;font:inherit">Log in or create an account</button>
         <span>Contact for any issue: <a href="tel:+254705319250" class="text-link num">0705319250</a></span>
       </div>
@@ -1545,6 +1674,66 @@ aside.drawer.open{transform:translateX(0)}
   <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.482 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
   <span>Chat with our team</span>
 </a>
+
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie preferences" hidden>
+  <div class="cookie-banner-head">
+    <h3>Cookies on compfiti</h3>
+  </div>
+  <p>We use essential cookies to keep sign-in working smoothly and optional cookies to remember your bag and browsing preferences.</p>
+  <div class="cookie-banner-actions">
+    <button type="button" class="btn primary" id="cookieAcceptAll">Accept all</button>
+    <button type="button" class="btn" id="cookieEssentialOnly">Essential only</button>
+    <button type="button" class="btn ghost" id="cookieOpenSettings">Cookie settings</button>
+  </div>
+</div>
+
+<div class="modal" id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle" aria-hidden="true">
+  <div class="modal-card cookie-modal-card">
+    <div class="modal-body">
+      <div class="modal-head">
+        <div>
+          <div class="muted">Privacy preferences</div>
+          <h3 id="cookieModalTitle" style="font-size:20px;margin-top:2px">Cookie settings</h3>
+        </div>
+        <button type="button" class="btn ghost" id="cookieModalClose" aria-label="Close cookie settings">Close</button>
+      </div>
+      <p style="font-size:14px;color:var(--muted)">Choose which cookies this site is allowed to store in your browser. You can update this anytime from the footer.</p>
+      <div class="cookie-pref-list">
+        <div class="cookie-pref-item">
+          <div>
+            <strong>Essential cookies</strong>
+            <span>Required for account sign-in, security, and saving your cookie choice.</span>
+          </div>
+          <label class="cookie-toggle" aria-label="Essential cookies always active">
+            <input type="checkbox" checked disabled>
+          </label>
+        </div>
+        <div class="cookie-pref-item">
+          <div>
+            <strong>Preference cookies</strong>
+            <span>Remembers your shopping bag across visits.</span>
+          </div>
+          <label class="cookie-toggle" aria-label="Allow preference cookies">
+            <input type="checkbox" id="cookiePrefToggle">
+          </label>
+        </div>
+        <div class="cookie-pref-item">
+          <div>
+            <strong>Analytics cookies</strong>
+            <span>Allows optional site usage preferences to help improve the storefront.</span>
+          </div>
+          <label class="cookie-toggle" aria-label="Allow analytics cookies">
+            <input type="checkbox" id="cookieAnalyticsToggle">
+          </label>
+        </div>
+      </div>
+      <div class="modal-foot" style="gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="cookieSavePrefs">Save preferences</button>
+        <button type="button" class="btn primary" id="cookieModalAcceptAll">Accept all</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <aside class="drawer" id="drawer" aria-label="Computer enquiry bag" aria-hidden="true">
   <div class="dh">
@@ -1684,8 +1873,131 @@ function whatsappHref(raw, message){
   return "https://wa.me/" + digits + "?text=" + encodeURIComponent(text);
 }
 
-try { cart = JSON.parse(localStorage.getItem("bb-cart") || "{}") || {}; } catch (e) { cart = {}; }
-function save(){ try { localStorage.setItem("bb-cart", JSON.stringify(cart)); } catch (e) {} }
+var COOKIE_CONSENT_NAME = "compfiti_cookie_consent";
+var COOKIE_BAG_NAME = "compfiti_bag";
+
+function getCookie(name){
+  var prefix = encodeURIComponent(name) + "=";
+  var parts = document.cookie ? document.cookie.split(";") : [];
+  for (var i = 0; i < parts.length; i++){
+    var item = parts[i].trim();
+    if (item.indexOf(prefix) === 0){
+      try { return decodeURIComponent(item.slice(prefix.length)); } catch (e) { return ""; }
+    }
+  }
+  return "";
+}
+
+function setCookie(name, value, days){
+  var maxAge = Math.max(0, Math.round((days || 180) * 86400));
+  var parts = [
+    encodeURIComponent(name) + "=" + encodeURIComponent(value),
+    "Path=/",
+    "Max-Age=" + maxAge,
+    "SameSite=Lax"
+  ];
+  if (window.location.protocol === "https:") parts.push("Secure");
+  document.cookie = parts.join("; ");
+}
+
+function deleteCookie(name){
+  var parts = [
+    encodeURIComponent(name) + "=",
+    "Path=/",
+    "Max-Age=0",
+    "SameSite=Lax"
+  ];
+  if (window.location.protocol === "https:") parts.push("Secure");
+  document.cookie = parts.join("; ");
+}
+
+function readCookieConsent(){
+  var raw = getCookie(COOKIE_CONSENT_NAME);
+  if (!raw) return null;
+  try {
+    var parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return null;
+    return {
+      necessary: true,
+      preferences: Boolean(parsed.preferences),
+      analytics: Boolean(parsed.analytics),
+      updatedAt: parsed.updatedAt || ""
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
+var cookieConsent = readCookieConsent();
+
+function applyCookieConsent(prefs){
+  cookieConsent = {
+    necessary: true,
+    preferences: Boolean(prefs.preferences),
+    analytics: Boolean(prefs.analytics),
+    updatedAt: new Date().toISOString()
+  };
+  setCookie(COOKIE_CONSENT_NAME, JSON.stringify(cookieConsent), 180);
+  if (cookieConsent.preferences){
+    save();
+  } else {
+    deleteCookie(COOKIE_BAG_NAME);
+  }
+  var banner = $("#cookieBanner");
+  if (banner) banner.hidden = true;
+  document.body.classList.remove("has-cookie-banner");
+  closeCookieModal();
+}
+
+function initCookieBanner(){
+  var banner = $("#cookieBanner");
+  if (!banner) return;
+  var hasChoice = Boolean(cookieConsent);
+  banner.hidden = hasChoice;
+  document.body.classList.toggle("has-cookie-banner", !hasChoice);
+}
+
+function openCookieModal(){
+  var modal = $("#cookieModal");
+  if (!modal) return;
+  var current = cookieConsent || { preferences: true, analytics: false };
+  var prefToggle = $("#cookiePrefToggle");
+  var analyticsToggle = $("#cookieAnalyticsToggle");
+  if (prefToggle) prefToggle.checked = Boolean(current.preferences);
+  if (analyticsToggle) analyticsToggle.checked = Boolean(current.analytics);
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  syncShade();
+}
+
+function closeCookieModal(){
+  var modal = $("#cookieModal");
+  if (!modal) return;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  syncShade();
+}
+
+try {
+  var bagCookie = getCookie(COOKIE_BAG_NAME);
+  if (bagCookie){
+    cart = JSON.parse(bagCookie) || {};
+  } else {
+    cart = JSON.parse(localStorage.getItem("bb-cart") || "{}") || {};
+  }
+} catch (e) { cart = {}; }
+
+function save(){
+  try { localStorage.setItem("bb-cart", JSON.stringify(cart)); } catch (e) {}
+  if (cookieConsent && cookieConsent.preferences){
+    try {
+      var serialized = JSON.stringify(cart);
+      if (serialized.length <= 3500){
+        setCookie(COOKIE_BAG_NAME, serialized, 30);
+      }
+    } catch (e) {}
+  }
+}
 function kes(n){ return "KES " + Number(n || 0).toLocaleString("en-KE"); }
 function byId(id){ return P.filter(function(x){ return String(x.id) === String(id); })[0]; }
 function count(){ var t = 0; for (var k in cart) t += cart[k]; return t; }
@@ -1910,9 +2222,11 @@ function grid(){
 function badge(){ $("#badge").textContent = count(); }
 
 function syncShade(){
+  var cookieModal = $("#cookieModal");
   var open = $("#drawer").classList.contains("open") ||
     $("#productModal").classList.contains("open") ||
-    $("#listingGalleryModal").classList.contains("open");
+    $("#listingGalleryModal").classList.contains("open") ||
+    Boolean(cookieModal && cookieModal.classList.contains("open"));
   $("#shade").classList.toggle("open", open);
 }
 
@@ -2319,6 +2633,23 @@ document.addEventListener("click", function(e){
     drawer();
     return;
   }
+  if (t.id === "openCookieSettingsFooter" || t.id === "cookieOpenSettings"){ openCookieModal(); return; }
+  if (t.id === "cookieModalClose"){ closeCookieModal(); return; }
+  if (t.id === "cookieAcceptAll" || t.id === "cookieModalAcceptAll"){
+    applyCookieConsent({ preferences: true, analytics: true });
+    return;
+  }
+  if (t.id === "cookieEssentialOnly"){
+    applyCookieConsent({ preferences: false, analytics: false });
+    return;
+  }
+  if (t.id === "cookieSavePrefs"){
+    applyCookieConsent({
+      preferences: Boolean($("#cookiePrefToggle")?.checked),
+      analytics: Boolean($("#cookieAnalyticsToggle")?.checked)
+    });
+    return;
+  }
   if (t.id === "pmClose"){ closeModal(); return; }
   if (t.id === "closeListingGallery"){ closeListingGallery(); return; }
   if (t.dataset.marketplaceIndex !== undefined){
@@ -2399,6 +2730,7 @@ document.addEventListener("submit", function(e){
 
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape"){
+    if ($("#cookieModal")?.classList.contains("open")) closeCookieModal();
     if ($("#productModal").classList.contains("open")) closeModal();
     if ($("#listingGalleryModal").classList.contains("open")) closeListingGallery();
     if ($("#drawer").classList.contains("open")) closeDrawer();
@@ -2417,6 +2749,7 @@ document.addEventListener("keydown", function(e){
 });
 
 $("#shade").addEventListener("click", function(){
+  closeCookieModal();
   closeModal();
   closeListingGallery();
   closeDrawer();
@@ -2696,6 +3029,7 @@ renderRails();
 renderMarketplace();
 badge();
 drawer();
+initCookieBanner();
 
 subscribeAuth(function(user, event){
   currentUser = user;
