@@ -1527,6 +1527,9 @@ import {
   signInWithEmail,
   signInWithGoogle,
   resendVerificationEmail,
+  sendPasswordResetEmail,
+  updateUserPassword,
+  isPasswordRecoveryUrl,
   refreshVerifiedUser,
   checkIsAdmin,
   createSellerListing,
@@ -1556,6 +1559,8 @@ var sellerImageFiles = [];
 var accountEmailValue = "";
 var pendingVerificationEmail = "";
 var accountError = "";
+var forgotPasswordMode = false;
+var resetPasswordMode = isPasswordRecoveryUrl();
 var BRANDS = [
   { id: "all", name: "All Brands" },
   { id: "hp", name: "HP" },
@@ -1935,7 +1940,35 @@ function drawer(){
   var b = $("#dbody"), f = $("#dfoot");
   if (view === "account"){
     $("#dtitle").textContent = "Your account";
+    if (resetPasswordMode){
+      b.innerHTML = '<div class="ok"><h3>Set a new password</h3>' +
+        '<p class="muted">Choose a new password for your account (at least 6 characters).</p>' +
+        (accountError ? '<p class="note">' + esc(accountError) + '</p>' : '') +
+        '<form id="accountResetPasswordForm" novalidate>' +
+        '<label class="field-label" for="accountNewPassword">New password</label>' +
+        '<input class="field" id="accountNewPassword" type="password" autocomplete="new-password" minlength="6" required>' +
+        '<label class="field-label" for="accountConfirmPassword">Confirm new password</label>' +
+        '<input class="field" id="accountConfirmPassword" type="password" autocomplete="new-password" minlength="6" required>' +
+        '</form>' +
+        '</div>';
+      f.innerHTML = '<button type="submit" class="btn primary" id="accountSaveNewPassword" form="accountResetPasswordForm">Update password</button>' +
+        '<button type="button" class="btn" id="cancelAccountReset">Cancel</button>';
+      return;
+    }
     if (!currentUser){
+      if (forgotPasswordMode){
+        b.innerHTML = '<div class="ok"><h3>Reset your password</h3>' +
+          '<p class="muted">Enter your account email address and we will send you a password reset link.</p>' +
+          (accountError ? '<p class="note">' + esc(accountError) + '</p>' : '') +
+          '<form id="accountForgotForm" novalidate>' +
+          '<label class="field-label" for="forgotAccountEmail">Email address</label>' +
+          '<input class="field" id="forgotAccountEmail" type="email" autocomplete="email" required value="' + esc(accountEmailValue) + '">' +
+          '</form>' +
+          '</div>';
+        f.innerHTML = '<button type="submit" class="btn primary" id="accountSendReset" form="accountForgotForm">Send reset link</button>' +
+          '<button type="button" class="btn" id="backToAccountSignIn">Back to sign in</button>';
+        return;
+      }
       b.innerHTML = '<div class="ok"><h3>Sign in or create an account</h3>' +
         '<p class="muted">Create an account to list your laptop or desktop computer and manage your seller listings.</p>' +
         (pendingVerificationEmail ? '<p class="note">Check ' + esc(pendingVerificationEmail) + ' for a confirmation link.</p>' : '') +
@@ -1946,6 +1979,7 @@ function drawer(){
         '<label class="field-label" for="accountPassword">Password</label>' +
         '<input class="field" id="accountPassword" type="password" autocomplete="current-password" minlength="6" required>' +
         '</form>' +
+        '<button type="button" class="btn ghost" id="openAccountForgot" style="margin-top:8px;padding-left:0">Forgot password?</button>' +
         '</div>';
       f.innerHTML = '<button type="submit" class="btn primary" id="accountSignIn" form="accountCredentialsForm">Sign in</button>' +
         '<button type="button" class="btn" id="accountSignUp">Create account</button>' +
@@ -2122,6 +2156,7 @@ document.addEventListener("click", function(e){
   if (t.id === "openAccount" || t.id === "openAccountFooter" || t.id === "openAccountSell"){
     view = "account";
     sellerFormOpen = false;
+    if (!resetPasswordMode) forgotPasswordMode = false;
     accountError = "";
     drawer();
     openDrawer();
@@ -2129,6 +2164,24 @@ document.addEventListener("click", function(e){
   }
   if (t.id === "closeCart"){ closeDrawer(); return; }
   if (t.id === "accountSignIn"){
+    return;
+  }
+  if (t.id === "openAccountForgot"){
+    var existingEmail = $("#accountEmail");
+    if (existingEmail && existingEmail.value.trim()) accountEmailValue = existingEmail.value.trim();
+    forgotPasswordMode = true;
+    accountError = "";
+    drawer();
+    return;
+  }
+  if (t.id === "backToAccountSignIn"){
+    forgotPasswordMode = false;
+    accountError = "";
+    drawer();
+    return;
+  }
+  if (t.id === "cancelAccountReset"){
+    cancelAccountPasswordReset();
     return;
   }
   if (t.id === "accountSignUp"){
@@ -2249,6 +2302,12 @@ document.addEventListener("submit", function(e){
   } else if (e.target && e.target.id === "accountCredentialsForm") {
     e.preventDefault();
     signInWithEmailAccount();
+  } else if (e.target && e.target.id === "accountForgotForm") {
+    e.preventDefault();
+    requestAccountPasswordReset();
+  } else if (e.target && e.target.id === "accountResetPasswordForm") {
+    e.preventDefault();
+    submitAccountPasswordReset();
   }
 });
 
@@ -2362,7 +2421,77 @@ async function checkAccountVerification(){
   drawer();
 }
 
+function clearRecoveryHash(){
+  if (window.location.hash || /[?&]type=recovery/i.test(window.location.search)){
+    window.history.replaceState(null, "", window.location.pathname);
+  }
+}
+
+async function requestAccountPasswordReset(){
+  const form = $("#accountForgotForm");
+  if (!form || !form.reportValidity()) return;
+  const email = $("#forgotAccountEmail").value.trim();
+  const btn = $("#accountSendReset");
+  accountEmailValue = email;
+  accountError = "";
+  if (btn){ btn.disabled = true; btn.textContent = "Sending link…"; }
+  try {
+    await sendPasswordResetEmail(email, window.location.origin);
+    accountError = "If an account exists for " + email + ", we sent a password reset link. Check your inbox and spam folder.";
+  } catch (error) {
+    accountError = error instanceof Error ? error.message : String(error);
+  }
+  drawer();
+}
+
+async function submitAccountPasswordReset(){
+  const form = $("#accountResetPasswordForm");
+  if (!form || !form.reportValidity()) return;
+  const newPassword = $("#accountNewPassword").value;
+  const confirmPassword = $("#accountConfirmPassword").value;
+  const btn = $("#accountSaveNewPassword");
+  accountError = "";
+  if (newPassword.length < 6){
+    accountError = "Password must be at least 6 characters.";
+    drawer();
+    return;
+  }
+  if (newPassword !== confirmPassword){
+    accountError = "Passwords do not match.";
+    drawer();
+    return;
+  }
+  if (btn){ btn.disabled = true; btn.textContent = "Updating…"; }
+  try {
+    const updatedUser = await updateUserPassword(newPassword);
+    resetPasswordMode = false;
+    forgotPasswordMode = false;
+    clearRecoveryHash();
+    currentUser = updatedUser || currentUser;
+    accountError = "Password updated successfully.";
+    await refreshAccountData();
+  } catch (error) {
+    accountError = error instanceof Error ? error.message : String(error);
+  }
+  drawer();
+}
+
+async function cancelAccountPasswordReset(){
+  resetPasswordMode = false;
+  forgotPasswordMode = false;
+  accountError = "";
+  clearRecoveryHash();
+  try {
+    await logOut();
+  } catch (_) {}
+  currentUser = null;
+  mySellerListings = [];
+  isAdmin = false;
+  drawer();
+}
+
 async function refreshAccountData(){
+  if (resetPasswordMode) return;
   if (!currentUser || !currentUser.emailVerified) return;
   try {
     isAdmin = await checkIsAdmin(currentUser);
@@ -2476,8 +2605,27 @@ renderMarketplace();
 badge();
 drawer();
 
-subscribeAuth(function(user){
+subscribeAuth(function(user, event){
   currentUser = user;
+  if (event === "PASSWORD_RECOVERY"){
+    resetPasswordMode = true;
+    forgotPasswordMode = false;
+    accountError = "";
+    clearRecoveryHash();
+    view = "account";
+    drawer();
+    openDrawer();
+    return;
+  }
+  if (resetPasswordMode && user){
+    view = "account";
+    drawer();
+    openDrawer();
+    return;
+  }
+  if (resetPasswordMode && !user){
+    resetPasswordMode = false;
+  }
   if (user?.emailVerified) pendingVerificationEmail = "";
   var accountButton = $("#openAccount");
   if (accountButton) accountButton.textContent = user ? "My account" : "Log in / Sign up";

@@ -584,6 +584,7 @@ tr:last-child td{border-bottom:none}
   <div class="auth-card" id="authSignedOut" hidden>
     <h1>compfiti Admin Sign-In</h1>
     <p>Sign in with your authorized store account to manage computers, seller listings, orders, and store content.</p>
+    <div class="alert ok" id="authNotice" hidden></div>
     <div class="alert err" id="authError" hidden></div>
     <form id="adminEmailForm">
       <div class="f-group">
@@ -595,10 +596,45 @@ tr:last-child td{border-bottom:none}
         <input class="field" id="adminPassword" type="password" autocomplete="current-password" required>
       </div>
       <button type="submit" class="btn primary">Sign in with email</button>
+      <button type="button" class="btn ghost" id="openForgotBtn" style="align-self:flex-start;padding-left:0">Forgot password?</button>
     </form>
     <p class="panel-sub">Or continue with Google.</p>
     <button type="button" class="btn" id="signInBtn">Sign in with Google</button>
     <a href="/" class="btn ghost" style="align-self:flex-start;padding-left:0">Back to storefront</a>
+  </div>
+
+  <div class="auth-card" id="authForgot" hidden>
+    <h1>Reset your password</h1>
+    <p>Enter your account email and we will send you a password reset link.</p>
+    <div class="alert ok" id="forgotNotice" hidden></div>
+    <div class="alert err" id="forgotError" hidden></div>
+    <form id="adminForgotForm">
+      <div class="f-group">
+        <label for="forgotEmail">Email</label>
+        <input class="field" id="forgotEmail" type="email" autocomplete="email" required>
+      </div>
+      <button type="submit" class="btn primary" id="sendResetBtn">Send reset link</button>
+      <button type="button" class="btn" id="backToSignInBtn">Back to sign in</button>
+    </form>
+  </div>
+
+  <div class="auth-card" id="authResetPassword" hidden>
+    <h1>Set a new password</h1>
+    <p>Choose a new password for your account (at least 6 characters).</p>
+    <div class="alert ok" id="resetNotice" hidden></div>
+    <div class="alert err" id="resetError" hidden></div>
+    <form id="adminResetForm">
+      <div class="f-group">
+        <label for="newPassword">New password</label>
+        <input class="field" id="newPassword" type="password" autocomplete="new-password" minlength="6" required>
+      </div>
+      <div class="f-group">
+        <label for="confirmNewPassword">Confirm new password</label>
+        <input class="field" id="confirmNewPassword" type="password" autocomplete="new-password" minlength="6" required>
+      </div>
+      <button type="submit" class="btn primary" id="updatePasswordBtn">Update password</button>
+      <button type="button" class="btn" id="cancelResetBtn">Cancel</button>
+    </form>
   </div>
 
   <div class="auth-card" id="authDenied" hidden>
@@ -1047,6 +1083,9 @@ import {
   subscribeAuth,
   signInWithGoogle,
   signInWithEmail,
+  sendPasswordResetEmail,
+  updateUserPassword,
+  isPasswordRecoveryUrl,
   logOut,
   checkIsAdmin,
   checkIsSuperadmin,
@@ -1756,44 +1795,69 @@ $('#seedBtn').addEventListener('click', async () => {
 });
 
 /* Auth UI wiring */
-async function handleGoogleLogin() {
+let recoveryMode = isPasswordRecoveryUrl();
+
+function hideAuthCards() {
+  $('#authLoading').hidden = true;
+  $('#authSignedOut').hidden = true;
+  $('#authForgot').hidden = true;
+  $('#authResetPassword').hidden = true;
+  $('#authDenied').hidden = true;
+}
+
+function showForgotCard() {
+  hideAuthCards();
+  $('#authGate').hidden = false;
+  $('#authForgot').hidden = false;
+  $('#forgotNotice').hidden = true;
+  $('#forgotError').hidden = true;
+  if (!$('#forgotEmail').value && $('#adminEmail').value) {
+    $('#forgotEmail').value = $('#adminEmail').value.trim();
+  }
+  $('#forgotEmail').focus();
+}
+
+function showSignInCard(noticeMessage = '') {
+  hideAuthCards();
+  $('#authGate').hidden = false;
+  $('#authSignedOut').hidden = false;
   $('#authError').hidden = true;
-  try {
-    await signInWithGoogle();
-  } catch (err) {
-    $('#authError').textContent = err.message || 'Google sign-in failed.';
-    $('#authError').hidden = false;
+  if (noticeMessage) {
+    $('#authNotice').textContent = noticeMessage;
+    $('#authNotice').hidden = false;
+  } else {
+    $('#authNotice').hidden = true;
   }
 }
 
-$('#signInBtn').addEventListener('click', handleGoogleLogin);
-$('#adminEmailForm').addEventListener('submit', async (event) => {
-  event.preventDefault();
-  $('#authError').hidden = true;
-  try {
-    await signInWithEmail($('#adminEmail').value, $('#adminPassword').value);
-  } catch (err) {
-    $('#authError').textContent = err.message || 'Email sign-in failed.';
-    $('#authError').hidden = false;
+function showResetPasswordCard() {
+  hideAuthCards();
+  $('#authGate').hidden = false;
+  $('#authResetPassword').hidden = false;
+  $('#resetNotice').hidden = true;
+  $('#resetError').hidden = true;
+  $('#workspace').hidden = true;
+  $('#adminNav').hidden = true;
+  $('#signOutBtn').hidden = true;
+  $('#newPassword').value = '';
+  $('#confirmNewPassword').value = '';
+  $('#newPassword').focus();
+}
+
+function clearAuthHash() {
+  if (window.location.hash || /[?&]type=recovery/i.test(window.location.search)) {
+    const cleanUrl = window.location.pathname;
+    window.history.replaceState(null, '', cleanUrl);
   }
-});
-$('#switchAccountBtn').addEventListener('click', async () => {
-  await logOut();
-});
-$('#signOutBtn').addEventListener('click', () => logOut());
+}
 
-subscribeAuth(async (user) => {
-  currentUser = user;
-  $('#authLoading').hidden = true;
-
+async function renderAdminAuthState(user) {
   if (!user) {
     isSuperadmin = false;
     $('#analyticsTabBtn').hidden = true;
     $('#siteImagesTabBtn').hidden = true;
     $('#adminRoleLabel').textContent = 'Admin Portal';
-    $('#authGate').hidden = false;
-    $('#authSignedOut').hidden = false;
-    $('#authDenied').hidden = true;
+    showSignInCard($('#authNotice').hidden ? '' : $('#authNotice').textContent);
     $('#workspace').hidden = true;
     $('#adminNav').hidden = true;
     $('#signOutBtn').hidden = true;
@@ -1813,8 +1877,8 @@ subscribeAuth(async (user) => {
     $('#siteImagesTabBtn').hidden = true;
     $('#adminRoleLabel').textContent = 'Admin Portal';
     $('#deniedEmail').textContent = user.email || user.uid;
+    hideAuthCards();
     $('#authGate').hidden = false;
-    $('#authSignedOut').hidden = true;
     $('#authDenied').hidden = false;
     $('#workspace').hidden = true;
     $('#adminNav').hidden = true;
@@ -1833,6 +1897,126 @@ subscribeAuth(async (user) => {
   switchTab(isSuperadmin ? 'analytics' : 'products');
   await refreshWorkspace();
   if (isSuperadmin) await refreshSuperadminAnalytics();
+}
+
+async function handleGoogleLogin() {
+  $('#authError').hidden = true;
+  $('#authNotice').hidden = true;
+  try {
+    await signInWithGoogle();
+  } catch (err) {
+    $('#authError').textContent = err.message || 'Google sign-in failed.';
+    $('#authError').hidden = false;
+  }
+}
+
+$('#signInBtn').addEventListener('click', handleGoogleLogin);
+$('#openForgotBtn').addEventListener('click', showForgotCard);
+$('#backToSignInBtn').addEventListener('click', () => showSignInCard());
+
+$('#adminEmailForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  $('#authError').hidden = true;
+  $('#authNotice').hidden = true;
+  try {
+    await signInWithEmail($('#adminEmail').value, $('#adminPassword').value);
+  } catch (err) {
+    $('#authError').textContent = err.message || 'Email sign-in failed.';
+    $('#authError').hidden = false;
+  }
+});
+
+$('#adminForgotForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const email = $('#forgotEmail').value.trim();
+  const btn = $('#sendResetBtn');
+  $('#forgotError').hidden = true;
+  $('#forgotNotice').hidden = true;
+  btn.disabled = true;
+  btn.textContent = 'Sending link…';
+  try {
+    await sendPasswordResetEmail(email, `${window.location.origin}/admin`);
+    $('#adminEmail').value = email;
+    $('#forgotNotice').textContent = `If an account exists for ${email}, we sent a password reset link. Check your inbox and spam folder.`;
+    $('#forgotNotice').hidden = false;
+  } catch (err) {
+    $('#forgotError').textContent = err.message || 'Could not send reset email.';
+    $('#forgotError').hidden = false;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Send reset link';
+  }
+});
+
+$('#adminResetForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const newPassword = $('#newPassword').value;
+  const confirmPassword = $('#confirmNewPassword').value;
+  const btn = $('#updatePasswordBtn');
+  $('#resetError').hidden = true;
+  $('#resetNotice').hidden = true;
+  if (newPassword.length < 6) {
+    $('#resetError').textContent = 'Password must be at least 6 characters.';
+    $('#resetError').hidden = false;
+    return;
+  }
+  if (newPassword !== confirmPassword) {
+    $('#resetError').textContent = 'Passwords do not match.';
+    $('#resetError').hidden = false;
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'Updating…';
+  try {
+    const updatedUser = await updateUserPassword(newPassword);
+    recoveryMode = false;
+    clearAuthHash();
+    currentUser = updatedUser || currentUser;
+    if (currentUser) {
+      await renderAdminAuthState(currentUser);
+      if (!$('#workspace').hidden) showOk('Password updated successfully.');
+    } else {
+      showSignInCard('Password updated. Sign in with your new password.');
+    }
+  } catch (err) {
+    $('#resetError').textContent = err.message || 'Could not update password. Request a new reset link if this one expired.';
+    $('#resetError').hidden = false;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Update password';
+  }
+});
+
+$('#cancelResetBtn').addEventListener('click', async () => {
+  recoveryMode = false;
+  clearAuthHash();
+  try {
+    await logOut();
+  } catch (_) {}
+  showSignInCard();
+});
+
+$('#switchAccountBtn').addEventListener('click', async () => {
+  await logOut();
+});
+$('#signOutBtn').addEventListener('click', () => logOut());
+
+subscribeAuth(async (user, event) => {
+  currentUser = user;
+  if (event === 'PASSWORD_RECOVERY') {
+    recoveryMode = true;
+    clearAuthHash();
+    showResetPasswordCard();
+    return;
+  }
+  if (recoveryMode && user) {
+    showResetPasswordCard();
+    return;
+  }
+  if (recoveryMode && !user) {
+    recoveryMode = false;
+  }
+  await renderAdminAuthState(user);
 });
 </script>
 </body>

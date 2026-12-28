@@ -357,6 +357,34 @@ export async function resendVerificationEmail(email) {
   if (error) throw error;
 }
 
+export async function sendPasswordResetEmail(email, redirectTo) {
+  const client = await getSupabaseClient();
+  const cleanEmail = String(email || '').trim();
+  if (!cleanEmail) throw new Error('Enter your email address first.');
+  const target = redirectTo || `${window.location.origin}${window.location.pathname}`;
+  const { error } = await client.auth.resetPasswordForEmail(cleanEmail, {
+    redirectTo: target
+  });
+  if (error) throw error;
+}
+
+export async function updateUserPassword(newPassword) {
+  const client = await getSupabaseClient();
+  const password = String(newPassword || '');
+  if (password.length < 6) {
+    throw new Error('Password must be at least 6 characters.');
+  }
+  const { data, error } = await client.auth.updateUser({ password });
+  if (error) throw error;
+  return normalizeUser(data.user);
+}
+
+export function isPasswordRecoveryUrl() {
+  const hash = String(window.location.hash || '');
+  const search = String(window.location.search || '');
+  return /(?:^|[#?&])type=recovery(?:&|$)/i.test(hash) || /(?:^|[?&])type=recovery(?:&|$)/i.test(search);
+}
+
 export async function refreshVerifiedUser() {
   const client = await getSupabaseClient();
   const user = await getCurrentUser(client);
@@ -372,8 +400,8 @@ export async function logOut() {
 
 export function subscribeAuth(callback) {
   return getSupabaseClient().then((client) => {
-    const { data, error } = client.auth.onAuthStateChange((_event, session) => {
-      queueMicrotask(() => callback(normalizeUser(session?.user || null)));
+    const { data, error } = client.auth.onAuthStateChange((event, session) => {
+      queueMicrotask(() => callback(normalizeUser(session?.user || null), event));
     });
     if (error) throw error;
     return () => data.subscription.unsubscribe();
