@@ -1,9 +1,21 @@
 {
+  "outputDirectory": "public",
   "cleanUrls": true,
   "rewrites": [
     {
       "source": "/admin",
       "destination": "/admin.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/supabase-config.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ]
 }

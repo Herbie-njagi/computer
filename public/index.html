@@ -1561,6 +1561,7 @@ var pendingVerificationEmail = "";
 var accountError = "";
 var forgotPasswordMode = false;
 var resetPasswordMode = isPasswordRecoveryUrl();
+var googleOAuthUrl = "";
 var BRANDS = [
   { id: "all", name: "All Brands" },
   { id: "hp", name: "HP" },
@@ -1985,6 +1986,7 @@ function drawer(){
         '<button type="button" class="btn" id="accountSignUp">Create account</button>' +
         (pendingVerificationEmail ? '<button type="button" class="btn" id="resendVerification">Resend confirmation email</button>' : '') +
         '<button type="button" class="btn" id="signInAccount">Continue with Google</button>' +
+        (googleOAuthUrl ? '<a class="btn primary" id="googleOAuthNewTab" href="' + esc(googleOAuthUrl) + '" target="_blank" rel="noopener noreferrer">Open Google Sign-In in new tab</a>' : '') +
         '<button type="button" class="btn" id="closeAccount">Continue shopping</button>';
       return;
     }
@@ -2157,6 +2159,7 @@ document.addEventListener("click", function(e){
     view = "account";
     sellerFormOpen = false;
     if (!resetPasswordMode) forgotPasswordMode = false;
+    googleOAuthUrl = "";
     accountError = "";
     drawer();
     openDrawer();
@@ -2170,12 +2173,14 @@ document.addEventListener("click", function(e){
     var existingEmail = $("#accountEmail");
     if (existingEmail && existingEmail.value.trim()) accountEmailValue = existingEmail.value.trim();
     forgotPasswordMode = true;
+    googleOAuthUrl = "";
     accountError = "";
     drawer();
     return;
   }
   if (t.id === "backToAccountSignIn"){
     forgotPasswordMode = false;
+    googleOAuthUrl = "";
     accountError = "";
     drawer();
     return;
@@ -2386,8 +2391,14 @@ async function createEmailAccount(){
 
 async function signInCustomer(){
   accountError = "";
+  googleOAuthUrl = "";
   try {
-    await signInWithGoogle();
+    const result = await signInWithGoogle(window.location.origin);
+    if (result?.openInNewTab && result.url) {
+      googleOAuthUrl = result.url;
+      accountError = "Google sign-in cannot open inside an embedded preview. Click Open Google Sign-In in new tab below.";
+    }
+    drawer();
   } catch (error) {
     accountError = error instanceof Error ? error.message : String(error);
     drawer();

@@ -1803,6 +1803,8 @@ function hideAuthCards() {
   $('#authForgot').hidden = true;
   $('#authResetPassword').hidden = true;
   $('#authDenied').hidden = true;
+  const existingLink = $('#googleSignInLink');
+  if (existingLink) existingLink.remove();
 }
 
 function showForgotCard() {
@@ -1902,8 +1904,22 @@ async function renderAdminAuthState(user) {
 async function handleGoogleLogin() {
   $('#authError').hidden = true;
   $('#authNotice').hidden = true;
+  const existingLink = $('#googleSignInLink');
+  if (existingLink) existingLink.remove();
   try {
-    await signInWithGoogle();
+    const result = await signInWithGoogle(`${window.location.origin}/admin`);
+    if (result?.openInNewTab && result.url) {
+      const link = document.createElement('a');
+      link.id = 'googleSignInLink';
+      link.href = result.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'btn primary';
+      link.textContent = 'Continue to Google in a new tab';
+      $('#signInBtn').insertAdjacentElement('afterend', link);
+      $('#authNotice').textContent = 'Google sign-in cannot open inside an embedded preview. Use the button below to continue in a full tab.';
+      $('#authNotice').hidden = false;
+    }
   } catch (err) {
     $('#authError').textContent = err.message || 'Google sign-in failed.';
     $('#authError').hidden = false;

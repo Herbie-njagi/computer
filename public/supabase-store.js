@@ -315,13 +315,54 @@ function mapOrder(row) {
   };
 }
 
-export async function signInWithGoogle() {
+export async function signInWithGoogle(redirectTo) {
   const client = await getSupabaseClient();
-  const { error } = await client.auth.signInWithOAuth({
+  const target = redirectTo || `${window.location.origin}${window.location.pathname}`;
+  const inIframe = (() => {
+    try {
+      return window.self !== window.top;
+    } catch (_) {
+      return true;
+    }
+  })();
+
+  try {
+    const cfgRes = await fetch('/supabase-config.json', { cache: 'no-store' });
+    if (cfgRes.ok) {
+      const cfg = await cfgRes.json();
+      const url = String(cfg.url || '').trim().replace(/\/+$/, '');
+      const anonKey = String(cfg.anonKey || '').trim();
+      if (url && anonKey) {
+        const settingsRes = await fetch(`${url}/auth/v1/settings`, {
+          headers: { apikey: anonKey }
+        });
+        if (settingsRes.ok) {
+          const settings = await settingsRes.json();
+          if (settings?.external && settings.external.google === false) {
+            throw new Error('Google sign-in is not enabled yet in Supabase. Turn on Google under Authentication → Sign In / Providers → Google and add your Google OAuth Client ID and Secret.');
+          }
+        }
+      }
+    }
+  } catch (err) {
+    if (err instanceof Error && /not enabled yet in Supabase/i.test(err.message)) {
+      throw err;
+    }
+  }
+
+  const { data, error } = await client.auth.signInWithOAuth({
     provider: 'google',
-    options: { redirectTo: window.location.href }
+    options: {
+      redirectTo: target,
+      queryParams: { prompt: 'select_account' },
+      skipBrowserRedirect: inIframe
+    }
   });
   if (error) throw error;
+  if (inIframe && data?.url) {
+    return { url: data.url, openInNewTab: true };
+  }
+  return { url: data?.url || '', openInNewTab: false };
 }
 
 export async function signInWithEmail(email, password) {
